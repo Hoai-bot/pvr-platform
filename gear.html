@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verified Gear Exchange - Chợ Thanh Lý & Trao Đổi Dụng Cụ Xác Thực</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-lime: #a3e635;
+      --accent-gold: #facc15;
+      --accent-orange: #f97316;
+      --accent-red: #ef4444;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 16px;
+    }
+    a { text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    /* GLOBAL NAV */
+    .global-nav {
+      width: 100%;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .nav-home { background: #0f172a; color: #38bdf8 !important; border: 1px solid #38bdf8; }
+    .nav-ai { background: #facc15; color: #000 !important; }
+    .nav-hub { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff !important; }
+    .nav-coach { background: #0369a1; color: #e0f2fe !important; border: 1px solid #38bdf8; }
+    .nav-doubles { background: #064e3b; color: #6ee7b7 !important; border: 1px solid #10b981; }
+    .nav-athlete { background: #1e293b; color: #facc15 !important; border: 1px solid #facc15; }
+    .nav-ladder { background: #4c1d95; color: #f3e8ff !important; border: 1px solid #c084fc; }
+    .nav-timeline { background: #065f46; color: #a7f3d0 !important; border: 1px solid #34d399; }
+    .nav-gear { background: linear-gradient(135deg, #ea580c, #eab308); color: #000 !important; border: 1px solid #fff; box-shadow: 0 0 0 2px #fff; }
+
+    /* HERO */
+    .gear-hero {
+      background: linear-gradient(135deg, #431407 0%, #0f172a 55%, #064e3b 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .gear-hero h1 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .gear-hero h1 span { color: var(--accent-gold); }
+    .gear-hero p { font-size: 13px; color: #cbd5e1; max-width: 750px; margin: 0 auto 12px auto; }
+    .trust-strip {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-lime);
+    }
+
+    /* TOOLBAR */
+    .toolbar-box {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-input {
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-input:focus { border-color: var(--accent-gold); outline: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ea580c, #eab308);
+      color: #000;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* GEAR CARDS GRID */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .gear-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gear-card:hover { transform: translateY(-3px); border-color: var(--accent-gold); }
+    .gear-card.is-sold { opacity: 0.65; }
+
+    .gear-thumb {
+      width: 100%;
+      height: 195px;
+      background: #0f172a;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid #334155;
+    }
+    .gear-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cond-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--accent-lime);
+      color: var(--accent-lime);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+    .cat-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(56, 189, 248, 0.9);
+      color: #000;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ef4444;
+      letter-spacing: 1px;
+    }
+
+    .gear-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .seller-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-size: 11.5px;
+    }
+
+    .btn-zalo {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+    }
+    .btn-sold {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: #1e293b;
+      border: 2px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-lime); margin-bottom: 4px; }
+
+    #toast-msg {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 12px;
+      z-index: 999999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-msg"></div>
+
+  <div class="container">
+    <!-- GLOBAL NAV -->
+    <nav class="global-nav">
+      <a href="/" class="nav-pill nav-home">🏠 Trang Chủ</a>
+      <a href="/ai-passport" class="nav-pill nav-ai">🚀 AI Chấm Trình</a>
+      <a href="/live-hub" class="nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
+      <a href="/coaches" class="nav-pill nav-coach">🎓 HLV & Lớp Tập</a>
+      <a href="/doubles" class="nav-pill nav-doubles">🤝 Ghép Cặp & Kèo Sân</a>
+      <a href="/athletes" class="nav-pill nav-athlete">🪪 Hồ Sơ & BXH</a>
+      <a href="/ladder" class="nav-pill nav-ladder">⚔️ Thang CLB & Huy Hiệu</a>
+      <a href="/timeline" class="nav-pill nav-timeline">📈 Tiến Độ & Highlight</a>
+      <a href="/gear" class="nav-pill nav-gear">🛍️ Chợ Dụng Cụ Xác Thực</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="gear-hero">
+      <h1>🛍️ CHỢ THANH LÝ & TRAO ĐỔI <span>DỤNG CỤ XÁC THỰC</span></h1>
+      <p id="heroGearDesc">
+        Góc giao lưu & sang nhượng vợt, giày, túi chính hãng dành riêng cho cộng đồng VĐV đã định danh. Kiểm tra hàng & giao dịch trực tiếp tại sân khi đi đánh giao lưu!
+      </p>
+      <div class="trust-strip">
+        <span>✅ 100% Người bán định danh ID thật</span>
+        <span>🏟️ Hẹn giao dịch trực tiếp tại sân</span>
+        <span>🚫 Nói không với cọc ảo & hàng nhái</span>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar-box">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
+        <select id="catFilterSelect" class="form-input" onchange="renderGearMarket()">
+          <option value="ALL">📦 Tất cả dụng cụ</option>
+          <option value="Vợt / Paddle">🏓🎾 Vợt / Paddle</option>
+          <option value="Giày thi đấu">👟 Giày thi đấu</option>
+          <option value="Túi / Balo">🎒 Túi / Balo vợt</option>
+          <option value="Phụ kiện">🧢 Phụ kiện & Bóng</option>
+        </select>
+
+        <input type="text" id="gearSearchInput" class="form-input" style="min-width:220px; flex:1;" placeholder="🔍 Tìm tên vợt, hãng (Joola, Selkirk, Wilson, Babolat) hoặc sân..." oninput="renderGearMarket()">
+      </div>
+
+      <button type="button" class="btn-primary" onclick="openPostGearModal()">
+        ➕ Đăng Thanh Lý Dụng Cụ Mới
+      </button>
+    </div>
+
+    <!-- DANH SÁCH TIN ĐĂNG -->
+    <div class="gear-grid" id="gearMarketGrid"></div>
+  </div>
+
+  <!-- MODAL ĐĂNG TIN THANH LÝ DỤNG CỤ -->
+  <div class="modal-overlay" id="postGearModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">🛍️ ĐĂNG THANH LÝ / TRAO ĐỔI DỤNG CỤ XÁC THỰC</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="document.getElementById('postGearModal').style.display='none'">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label id="lblSellerId">Mã định danh ID *</label>
+          <input type="text" id="grSellerId" class="form-input" style="width:100%;" placeholder="VD: NMC83H">
+        </div>
+        <div class="form-group">
+          <label>Họ và Tên VĐV *</label>
+          <input type="text" id="grSellerName" class="form-input" style="width:100%;" placeholder="Tên trên thẻ VĐV">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>SĐT Zalo nhận tin *</label>
+          <input type="tel" id="grSellerPhone" class="form-input" style="width:100%;" placeholder="091xxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>Danh mục dụng cụ *</label>
+          <select id="grCategory" class="form-input" style="width:100%;">
+            <option value="Vợt / Paddle">Vợt / Paddle</option>
+            <option value="Giày thi đấu">Giày thi đấu</option>
+            <option value="Túi / Balo">Túi / Balo</option>
+            <option value="Phụ kiện">Phụ kiện</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tên sản phẩm & Thông số chi tiết *</label>
+        <input type="text" id="grTitle" class="form-input" style="width:100%;" placeholder="VD: Vợt Joola Perseus 3S 16mm chính hãng còn chip NFC">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Độ mới thực tế (%) *</label>
+          <input type="number" min="50" max="100" id="grCondition" class="form-input" style="width:100%;" value="95">
+        </div>
+        <div class="form-group">
+          <label>Giá sang nhượng (VNĐ) *</label>
+          <input type="number" step="50000" id="grPrice" class="form-input" style="width:100%;" placeholder="VD: 3200000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Cụm sân hẹn giao lưu & kiểm tra hàng trực tiếp *</label>
+        <input type="text" id="grVenue" class="form-input" style="width:100%;" placeholder="VD: Sân Trung Tâm Đà Lạt (17h-20h hàng ngày)">
+      </div>
+
+      <div class="form-group">
+        <label>Ảnh chụp thực tế dụng cụ (Tải từ máy hoặc dán Link ảnh)</label>
+        <input type="file" id="grPhotoFile" accept="image/*" class="form-input" style="width:100%; margin-bottom:6px;" onchange="handleGearPhotoUpload(event)">
+        <input type="url" id="grPhotoUrl" class="form-input" style="width:100%;" placeholder="Hoặc dán URL ảnh sản phẩm (tùy chọn)">
+      </div>
+
+      <div class="form-group">
+        <label>Ghi chú tình trạng (Trầy xước, dây đan, quấn cán, nhận giao lưu đổi vợt...)</label>
+        <textarea id="grDesc" rows="2" class="form-input" style="width:100%;" placeholder="VD: Đánh được 5 buổi, mặt vợt còn nhám nguyên, bao check tại sân."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="submitPostGear()">
+        🚀 ĐĂNG TIN LÊN CHỢ XÁC THỰC NGAY
+      </button>
+    </div>
+  </div>
+
+<script>
+  const IS_TENNIS = window.location.hostname.includes('tvr') || document.title.includes('TPR');
+  const SPORT_LABEL = IS_TENNIS ? 'TPR' : 'PVR';
+  const ID_LABEL = IS_TENNIS ? 'TENN-ID' : 'PICK-ID';
+  const GOOGLE_SCRIPT_BACKEND = IS_TENNIS
+    ? 'https://script.google.com/macros/s/AKfycbxgBJiIWDho6w__NFXlSCtqw5eREbERk39joznTlAP6hW4Bb3tVgSvc6KYezID7c8Wc/exec'
+    : 'https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec';
+
+  let uploadedPhotoBase64 = '';
+
+  let GEAR_LISTINGS = IS_TENNIS ? [
+    {
+      id: 'GEAR_TVR_01',
+      sellerId: 'TENN-8821-DL1',
+      sellerName: 'Hoài IC Đà Lạt',
+      sellerRating: '3.10 TPR',
+      sellerPhone: '0919853146',
+      category: 'Vợt / Paddle',
+      title: 'Wilson Blade 98 V9 (16x19) - 305g Cán 2 Chính Hãng',
+      conditionPct: 96,
+      priceVnd: 3450000,
+      meetupVenue: 'Cụm Sân Tennis Trung Tâm Đà Lạt (Lâm Đồng)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Mới đan lưới Luxilon ALU Power 23.5kg, khung không trầy xước, nhận giao lưu đổi sang Babolat Pure Aero 98.',
+      createdAt: '08/12/2026'
+    },
+    {
+      id: 'GEAR_TVR_02',
+      sellerId: 'TENN-8901-452',
+      sellerName: 'Nguyễn Minh Khôi',
+      sellerRating: '3.35 TPR',
+      sellerPhone: '0909888777',
+      category: 'Giày thi đấu',
+      title: 'Asics Court FF 3 Novak - Size 42 (26.5cm)',
+      conditionPct: 92,
+      priceVnd: 2100000,
+      meetupVenue: 'CLB Tennis Hoàng Thiên Q.7 (TP.HCM)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Đế còn rãnh sâu 95%, đi ôm chân cực chắc. Hẹn thử giày trực tiếp tại sân Hoàng Thiên buổi tối.',
+      createdAt: '07/12/2026'
+    },
+    {
+      id: 'GEAR_TVR_03',
+      sellerId: 'TENN-4410-B82',
+      sellerName: 'Trần Minh Quân',
+      sellerRating: '3.65 TPR',
+      sellerPhone: '0908111222',
+      category: 'Túi / Balo',
+      title: 'Bao Vợt Babolat Pure Drive 12R Ngăn Cách Nhiệt',
+      conditionPct: 94,
+      priceVnd: 1650000,
+      meetupVenue: 'Sân Tennis Mỹ Đình (Hà Nội)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Đựng thoải mái 6-8 cây vợt + 2 đôi giày, khóa kéo mượt nguyên bản.',
+      createdAt: '06/12/2026'
+    }
+  ] : [
+    {
+      id: 'GEAR_PVR_01',
+      sellerId: 'NMC83H',
+      sellerName: 'Hoài IC Đà Lạt',
+      sellerRating: '2.74 PVR',
+      sellerPhone: '0919853146',
+      category: 'Vợt / Paddle',
+      title: 'Joola Ben Johns Perseus 3S 16mm (Bao Check NFC Chính Hãng)',
+      conditionPct: 97,
+      priceVnd: 3850000,
+      meetupVenue: 'Sân Pickleball Trung Tâm Đà Lạt (Lâm Đồng)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Mới đánh 4 buổi giao lưu, mặt carbon còn nhám nguyên, viền đã dán băng bảo vệ từ lúc bóc hộp.',
+      createdAt: '08/12/2026'
+    },
+    {
+      id: 'GEAR_PVR_02',
+      sellerId: 'PICK-9439-BNM',
+      sellerName: 'Bùi Nguyễn Minh Quân',
+      sellerRating: '2.65 PVR',
+      sellerPhone: '0869953561',
+      category: 'Vợt / Paddle',
+      title: 'Selkirk Vanguard Power Air Invikta - Bản Đỏ Đen',
+      conditionPct: 93,
+      priceVnd: 3100000,
+      meetupVenue: 'Sân Pickleball D-Joy Quận 7 (TP.HCM)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Vợt thiên công, xoáy cực gắt. Cho test thử 1 set giao lưu tại sân D-Joy trước khi chốt.',
+      createdAt: '07/12/2026'
+    },
+    {
+      id: 'GEAR_PVR_03',
+      sellerId: 'PICK-3907-TDH',
+      sellerName: 'Trần Đình Hùng',
+      sellerRating: '2.58 PVR',
+      sellerPhone: '0986042117',
+      category: 'Giày thi đấu',
+      title: 'Giày Pickleball Skechers Viper Court Pro - Size 41.5',
+      conditionPct: 95,
+      priceVnd: 1850000,
+      meetupVenue: 'Cụm Sân Pickleball Mỹ Đình (Hà Nội)',
+      status: 'AVAILABLE',
+      photoUrl: '',
+      description: 'Đế Goodyear chuyên sân cứng ngoài trời, mới mang 3 trận.',
+      createdAt: '06/12/2026'
+    }
+  ];
+
+  function showToast(msg, isError = false) {
+    const el = document.getElementById('toast-msg');
+    el.innerText = msg;
+    el.style.background = isError ? '#ef4444' : '#16a34a';
+    el.style.display = 'block';
+    clearTimeout(window._tTimer);
+    window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+
+  function formatVnd(num) {
+    return Number(num || 0).toLocaleString('vi-VN') + 'đ';
+  }
+
+  function getCategoryFallbackIcon(cat) {
+    if (cat.includes('Giày')) return '👟';
+    if (cat.includes('Túi')) return '🎒';
+    if (cat.includes('Phụ kiện')) return '🧢';
+    return IS_TENNIS ? '🎾' : '🏓';
+  }
+
+  async function syncRemoteGearList() {
+    try {
+      const res = await fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getVerifiedGearList`).then(r => r.json());
+      if (res && res.success && Array.isArray(res.items) && res.items.length > 0) {
+        res.items.forEach(item => {
+          const idx = GEAR_LISTINGS.findIndex(x => x.id === item.id);
+          if (idx > -1) GEAR_LISTINGS[idx] = item;
+          else GEAR_LISTINGS.unshift(item);
+        });
+        renderGearMarket();
+      }
+    } catch (e) {}
+  }
+
+  window.renderGearMarket = function() {
+    const cat = document.getElementById('catFilterSelect').value;
+    const kw = document.getElementById('gearSearchInput').value.trim().toLowerCase();
+    const grid = document.getElementById('gearMarketGrid');
+
+    const filtered = GEAR_LISTINGS.filter(item => {
+      const matchCat = (cat === 'ALL') || item.category === cat;
+      const matchKw = !kw || `${item.title} ${item.sellerName} ${item.sellerId} ${item.meetupVenue} ${item.description}`.toLowerCase().includes(kw);
+      return matchCat && matchKw;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1; background:#1e293b; border:1px dashed #475569; border-radius:16px; padding:28px; text-align:center; color:#94a3b8;">
+          Chưa tìm thấy dụng cụ phù hợp. Bạn có thể bấm <strong style="color:#facc15;">"➕ Đăng Thanh Lý Dụng Cụ Mới"</strong> để đăng tin ngay!
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const isSold = item.status === 'SOLD';
+      const cleanPhone = String(item.sellerPhone || '').replace(/[^0-9]/g, '');
+      const zaloMsg = encodeURIComponent(`Chào ${item.sellerName} (${item.sellerId}), mình thấy tin đăng "${item.title}" (${formatVnd(item.priceVnd)}) trên Chợ Dụng Cụ Xác Thực ${SPORT_LABEL}. Mình muốn hẹn xem & giao dịch trực tiếp tại ${item.meetupVenue}!`);
+      const zaloLink = cleanPhone ? `https://zalo.me/${cleanPhone}?text=${zaloMsg}` : '#';
+
+      return `
+        <div class="gear-card ${isSold ? 'is-sold' : ''}">
+          <div class="gear-thumb">
+            ${item.photoUrl
+              ? `<img src="${item.photoUrl}" alt="${item.title}">`
+              : `<div style="font-size:56px;">${getCategoryFallbackIcon(item.category)}</div>`}
+            <span class="cond-badge">✨ Độ mới ${item.conditionPct}%</span>
+            <span class="cat-badge">${item.category}</span>
+            ${isSold ? `<div class="sold-overlay">ĐÃ BÁN / ĐÃ ĐỔI</div>` : ''}
+          </div>
+
+          <div class="gear-body">
+            <div>
+              <div style="font-size:15px; font-weight:800; color:#fff; margin-bottom:4px;">${item.title}</div>
+              <div style="font-size:18px; font-weight:800; color:var(--accent-gold); margin-bottom:6px;">${formatVnd(item.priceVnd)}</div>
+              <div style="font-size:12px; color:#cbd5e1; margin-bottom:8px;">${item.description}</div>
+
+              <div class="seller-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                  <strong style="color:#a3e635;">🪪 ${item.sellerName}</strong>
+                  <span style="background:rgba(56,189,248,0.18); color:#38bdf8; padding:1px 7px; border-radius:8px; font-weight:800; font-size:10.5px;">${item.sellerId} • ${item.sellerRating}</span>
+                </div>
+                <div style="color:#94a3b8; font-size:11px;">🏟️ Giao dịch tại: <strong style="color:#e2e8f0;">${item.meetupVenue}</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              ${!isSold
+                ? `<a href="${zaloLink}" target="_blank" class="btn-zalo">💬 Chốt Kèo Zalo Tại Sân</a>
+                   <button type="button" class="btn-sold" onclick="markItemSold('${item.id}')">Đã Bán</button>`
+                : `<button type="button" class="btn-sold" style="width:100%;" disabled>✅ Đã Giao Dịch Thành Công</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.handleGearPhotoUpload = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 640;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+        showToast('📸 Đã nén ảnh thực tế sẵn sàng đăng tin!');
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.openPostGearModal = function() {
+    uploadedPhotoBase64 = '';
+    document.getElementById('lblSellerId').innerText = `Mã ${ID_LABEL} xác thực *`;
+    document.getElementById('postGearModal').style.display = 'flex';
+  };
+
+  window.submitPostGear = function() {
+    const sellerId = document.getElementById('grSellerId').value.trim().toUpperCase();
+    const sellerName = document.getElementById('grSellerName').value.trim();
+    const sellerPhone = document.getElementById('grSellerPhone').value.trim();
+    const category = document.getElementById('grCategory').value;
+    const title = document.getElementById('grTitle').value.trim();
+    const conditionPct = parseInt(document.getElementById('grCondition').value) || 95;
+    const priceVnd = parseInt(document.getElementById('grPrice').value) || 0;
+    const meetupVenue = document.getElementById('grVenue').value.trim();
+    const photoUrl = uploadedPhotoBase64 || document.getElementById('grPhotoUrl').value.trim();
+    const description = document.getElementById('grDesc').value.trim();
+
+    if (!sellerId || !sellerName || sellerPhone.length < 9 || !title || priceVnd <= 0 || !meetupVenue) {
+      showToast(`⚠️ Vui lòng nhập đầy đủ Mã ${ID_LABEL}, Tên, SĐT Zalo, Tên sản phẩm, Giá và Sân giao dịch!`, true);
+      return;
+    }
+
+    const newItem = {
+      id: `GEAR_${Date.now().toString().slice(-6)}`,
+      sellerId,
+      sellerName,
+      sellerRating: `2.75 ${SPORT_LABEL}`,
+      sellerPhone,
+      category,
+      title,
+      conditionPct,
+      priceVnd,
+      meetupVenue,
+      status: 'AVAILABLE',
+      photoUrl,
+      description: description || 'Hàng chính hãng, hẹn kiểm tra trực tiếp tại sân khi giao lưu.',
+      createdAt: new Date().toLocaleDateString('vi-VN')
+    };
+
+    GEAR_LISTINGS.unshift(newItem);
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'postVerifiedGear', ...newItem })
+    }).catch(() => {});
+
+    document.getElementById('postGearModal').style.display = 'none';
+    renderGearMarket();
+    showToast(`🛍️ Đã đăng "${title}" lên Chợ Dụng Cụ Xác Thực!`);
+  };
+
+  window.markItemSold = function(gearId) {
+    const item = GEAR_LISTINGS.find(x => x.id === gearId);
+    if (!item) return;
+    item.status = 'SOLD';
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'markGearSold', id: gearId })
+    }).catch(() => {});
+    renderGearMarket();
+    showToast('✅ Đã đánh dấu dụng cụ là ĐÃ BÁN!');
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderGearMarket();
+    syncRemoteGearList();
+  });
+</script>
+</body>
+</html>

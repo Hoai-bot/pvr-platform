@@ -775,6 +775,28 @@
     run();
   }
 })();
+</script><script>
+(function injectGearNavButton() {
+  function run() {
+    if (document.querySelector('a[href="/gear"], a[href="gear.html"]')) return;
+    const refLink = document.querySelector('a[href="/timeline"], a[href="timeline.html"], a[href="/ladder"], a[href="ladder.html"], a[href="/athletes"]');
+    if (!refLink || !refLink.parentElement) return;
+
+    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
+    const gearLink = document.createElement('a');
+    gearLink.href = isHtmlExt ? 'gear.html' : '/gear';
+    gearLink.className = refLink.className;
+    gearLink.style.cssText = 'background:linear-gradient(135deg, #ea580c, #eab308); color:#000 !important; border:1px solid #fff;';
+    gearLink.innerHTML = '🛍️ Chợ Dụng Cụ';
+
+    refLink.parentElement.insertBefore(gearLink, refLink.nextSibling);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
 </script>
 </body>
 </html>
