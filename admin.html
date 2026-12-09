@@ -972,6 +972,28 @@
     run();
   }
 })();
+</script><script>
+(function injectTimelineNavButton() {
+  function run() {
+    if (document.querySelector('a[href="/timeline"], a[href="timeline.html"]')) return;
+    const refLink = document.querySelector('a[href="/ladder"], a[href="ladder.html"], a[href="/athletes"], a[href="athletes.html"]');
+    if (!refLink || !refLink.parentElement) return;
+
+    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
+    const tlLink = document.createElement('a');
+    tlLink.href = isHtmlExt ? 'timeline.html' : '/timeline';
+    tlLink.className = refLink.className;
+    tlLink.style.cssText = 'background:linear-gradient(135deg, #059669, #0284c7); color:#fff !important; border:1px solid #a3e635;';
+    tlLink.innerHTML = '📈 Tiến Độ & Highlight';
+
+    refLink.parentElement.insertBefore(tlLink, refLink.nextSibling);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
 </script>
 </body>
 </html>

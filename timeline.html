@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Timeline & Video Highlights - Biểu Đồ Tiến Bộ & Kho Video Cá Nhân</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-lime: #a3e635;
+      --accent-gold: #facc15;
+      --accent-purple: #c084fc;
+      --accent-red: #ef4444;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 16px;
+    }
+    a { text-decoration: none; }
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    /* GLOBAL NAV */
+    .global-nav {
+      width: 100%;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+    .nav-pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .nav-home { background: #0f172a; color: #38bdf8 !important; border: 1px solid #38bdf8; }
+    .nav-ai { background: #facc15; color: #000 !important; }
+    .nav-hub { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff !important; }
+    .nav-coach { background: #0369a1; color: #e0f2fe !important; border: 1px solid #38bdf8; }
+    .nav-doubles { background: #064e3b; color: #6ee7b7 !important; border: 1px solid #10b981; }
+    .nav-athlete { background: #1e293b; color: #facc15 !important; border: 1px solid #facc15; }
+    .nav-ladder { background: #4c1d95; color: #f3e8ff !important; border: 1px solid #c084fc; }
+    .nav-timeline { background: linear-gradient(135deg, #059669, #0284c7); color: #fff !important; border: 1px solid #a3e635; box-shadow: 0 0 0 2px #fff; }
+
+    /* HERO */
+    .hero-box {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e1b4b 100%);
+      border: 2px solid var(--accent-blue);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-box h1 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .hero-box h1 span { color: var(--accent-lime); }
+    .hero-box p { font-size: 13px; color: #cbd5e1; max-width: 740px; margin: 0 auto; }
+
+    /* TOOLBAR */
+    .toolbar-box {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-input {
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-input:focus { border-color: var(--accent-blue); outline: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a, #0284c7);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: #fff; margin: 4px 0; }
+    .kpi-sub { font-size: 11.5px; color: var(--accent-lime); font-weight: 700; }
+
+    /* CHART CARD */
+    .chart-panel {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    /* BIOMECHANICS BARS */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .bio-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .prog-track {
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px 0;
+      border: 1px solid #334155;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* VIDEO HIGHLIGHT TIMELINE */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .vid-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vid-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #1e293b;
+      border: 2px solid var(--accent-blue);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-lime); margin-bottom: 4px; }
+
+    #toast-msg {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 12px;
+      z-index: 999999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-msg"></div>
+
+  <div class="container">
+    <!-- GLOBAL NAV -->
+    <nav class="global-nav">
+      <a href="/" class="nav-pill nav-home">🏠 Trang Chủ</a>
+      <a href="/ai-passport" class="nav-pill nav-ai">🚀 AI Chấm Trình</a>
+      <a href="/live-hub" class="nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
+      <a href="/coaches" class="nav-pill nav-coach">🎓 HLV & Lớp Tập</a>
+      <a href="/doubles" class="nav-pill nav-doubles">🤝 Ghép Cặp & Kèo Sân</a>
+      <a href="/athletes" class="nav-pill nav-athlete">🪪 Hồ Sơ & BXH</a>
+      <a href="/ladder" class="nav-pill nav-ladder">⚔️ Thang CLB & Huy Hiệu</a>
+      <a href="/timeline" class="nav-pill nav-timeline">📈 Tiến Độ & Highlight</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero-box">
+      <h1>📈 KHO VIDEO HIGHLIGHT & <span>PHÂN TÍCH TIẾN BỘ THEO THỜI GIAN</span></h1>
+      <p id="heroSubtitle">
+        Theo dõi trực quan đường tăng trưởng điểm trình thực tế, chỉ số kỹ thuật Biomechanics (Biên độ mở vợt & Tải trọng gối) và lưu trữ các video highlight qua từng lần kiểm định AI.
+      </p>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar-box">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
+        <label style="font-size:12px; font-weight:800; color:var(--accent-gold);">🪪 Chọn hoặc nhập Mã VĐV:</label>
+        <select id="athleteProfileSelect" class="form-input" style="min-width:240px;" onchange="renderAthleteTimeline()"></select>
+        <input type="text" id="customIdSearch" class="form-input" style="width:175px;" placeholder="Nhập mã ID khác...">
+        <button type="button" class="btn-primary" style="background:#334155;" onclick="lookupCustomAthlete()">🔍 Tra Cứu</button>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="openAddCheckpointModal()">
+        ➕ Lưu Video Highlight & Mốc Kiểm Định Mới
+      </button>
+    </div>
+
+    <!-- KPI TỔNG QUAN TĂNG TRƯỞNG -->
+    <div class="kpi-grid" id="kpiSummaryGrid"></div>
+
+    <!-- BIỂU ĐỒ ĐƯỜNG PROGRESS TIMELINE -->
+    <div class="chart-panel">
+      <div class="chart-header">
+        <div>
+          <h3 style="font-size:15px; font-weight:800; color:#fff;">📊 BIỂU ĐỒ BIẾN THIÊN ĐIỂM TRÌNH & KHÓA SÀN CHỐNG RỬA ĐIỂM</h3>
+          <div style="font-size:11.5px; color:var(--text-muted);">Đường nét liền: Điểm trình thực tế • Đường nét đứt màu vàng: Điểm khóa sàn bảo vệ (Peak - 0.15)</div>
+        </div>
+        <span id="growthBadge" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid #10b981; padding:4px 12px; border-radius:12px; font-size:12px; font-weight:800;"></span>
+      </div>
+      <div class="svg-wrap" id="timelineChartWrap"></div>
+    </div>
+
+    <!-- PHÂN TÍCH TIẾN BỘ CHỈ SỐ KỸ THUẬT (BIOMECHANICS) -->
+    <div class="bio-grid" id="biomechanicsComparisonGrid"></div>
+
+    <!-- KHO VIDEO HIGHLIGHT CÁ NHÂN QUA CÁC MỐC THỜI GIAN -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:15.5px; font-weight:800; color:var(--accent-gold);">🎬 KHO VIDEO HIGHLIGHT & NHẬT KÝ KIỂM ĐỊNH KỸ THUẬT</h3>
+      <span style="font-size:11.5px; color:var(--text-muted);">Lưu trữ theo dòng thời gian</span>
+    </div>
+    <div class="video-grid" id="videoHighlightsGrid"></div>
+  </div>
+
+  <!-- MODAL LƯU MỐC KIỂM ĐỊNH & VIDEO HIGHLIGHT MỚI -->
+  <div class="modal-overlay" id="checkpointModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">🎬 LƯU VIDEO HIGHLIGHT & CẬP NHẬT MỐC TIẾN BỘ</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="document.getElementById('checkpointModal').style.display='none'">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label id="lblModalId">Mã VĐV *</label>
+          <input type="text" id="cpAthleteId" class="form-input" style="width:100%;" placeholder="VD: NMC83H">
+        </div>
+        <div class="form-group">
+          <label>Họ và Tên VĐV *</label>
+          <input type="text" id="cpFullName" class="form-input" style="width:100%;" placeholder="Họ tên đầy đủ">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label id="lblModalRating">Điểm trình mới *</label>
+          <input type="number" step="0.01" id="cpRating" class="form-input" style="width:100%;" value="2.85">
+        </div>
+        <div class="form-group">
+          <label>Biên độ mở vợt (0-100)</label>
+          <input type="number" min="40" max="100" id="cpRacket" class="form-input" style="width:100%;" value="86">
+        </div>
+        <div class="form-group">
+          <label>Tải trọng gối (0-100)</label>
+          <input type="number" min="40" max="100" id="cpKnee" class="form-input" style="width:100%;" value="88">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Link Video Highlight (YouTube / Google Drive / TikTok) *</label>
+        <input type="url" id="cpVideoUrl" class="form-input" style="width:100%;" placeholder="https://youtu.be/...">
+      </div>
+
+      <div class="form-group">
+        <label>Ghi chú bài tập / Trận đấu cột mốc</label>
+        <input type="text" id="cpNote" class="form-input" style="width:100%;" placeholder="VD: Hoàn thành khóa 8 buổi HLV, cải thiện độ sâu cú đánh">
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="submitTimelineCheckpoint()">
+        🚀 LƯU VÀO BIỂU ĐỒ TIẾN ĐỘ & KHO VIDEO
+      </button>
+    </div>
+  </div>
+
+<script>
+  const IS_TENNIS = window.location.hostname.includes('tvr') || document.title.includes('TPR');
+  const SPORT_LABEL = IS_TENNIS ? 'TPR' : 'PVR';
+  const ID_LABEL = IS_TENNIS ? 'TENN-ID' : 'PICK-ID';
+  const GOOGLE_SCRIPT_BACKEND = IS_TENNIS
+    ? 'https://script.google.com/macros/s/AKfycbxgBJiIWDho6w__NFXlSCtqw5eREbERk39joznTlAP6hW4Bb3tVgSvc6KYezID7c8Wc/exec'
+    : 'https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec';
+
+  const SAMPLE_TIMELINES = IS_TENNIS ? {
+    'TENN-8821-DL1': {
+      fullName: 'Hoài IC Đà Lạt',
+      records: [
+        { date: '10/09/2026', rating: 2.55, racketPrepScore: 68, kneeLoadScore: 71, sourceLabel: 'AI Passport Lần 1', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Mở vợt hơi trễ khi trả giao bóng nhanh, trọng tâm đứng cao.' },
+        { date: '15/10/2026', rating: 2.68, racketPrepScore: 76, kneeLoadScore: 79, sourceLabel: 'Sau 4 buổi Clinic HLV', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Cải thiện Unit-Turn sớm hơn 0.2s, kiểm soát bóng sâu cuối sân.' },
+        { date: '12/11/2026', rating: 2.77, racketPrepScore: 82, kneeLoadScore: 84, sourceLabel: 'Giải Mùa Thu Đà Lạt', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Thắng 3 trận vòng bảng, tỷ lệ giao bóng 1 đạt 72%.' },
+        { date: '08/12/2026', rating: 2.85, racketPrepScore: 88, kneeLoadScore: 89, sourceLabel: 'AI Kiểm Định Tháng 12', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Hạ thấp trọng tâm gối chuẩn Biomechanics, tăng +0.30 TPR sau 3 tháng!' }
+      ]
+    },
+    'TENN-8901-452': {
+      fullName: 'Nguyễn Minh Khôi',
+      records: [
+        { date: '01/10/2026', rating: 3.10, racketPrepScore: 79, kneeLoadScore: 80, sourceLabel: 'AI Passport Khởi Điểm', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Cú thuận tay Topspin tốt, trái tay cần thêm độ ổn định.' },
+        { date: '05/12/2026', rating: 3.35, racketPrepScore: 87, kneeLoadScore: 86, sourceLabel: 'Thang CLB Hoàng Thiên', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Chuỗi 5 trận bất bại, lên hạng #3 CLB Hoàng Thiên Q.7.' }
+      ]
+    }
+  } : {
+    'NMC83H': {
+      fullName: 'Hoài IC Đà Lạt',
+      records: [
+        { date: '08/09/2026', rating: 2.55, racketPrepScore: 69, kneeLoadScore: 72, sourceLabel: 'AI Passport Lần 1', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Vung vợt hơi rộng khi đánh Volley gần lưới, cần thu gọn biên độ.' },
+        { date: '14/10/2026', rating: 2.66, racketPrepScore: 78, kneeLoadScore: 81, sourceLabel: 'Sau 4 buổi Clinic Kitchen', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Third-Shot Drop rơi chuẩn vào vùng bếp, giảm 40% lỗi rúc lưới.' },
+        { date: '16/11/2026', rating: 2.74, racketPrepScore: 84, kneeLoadScore: 85, sourceLabel: 'Giải Pickleball Lâm Đồng', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Giữ vững Hạng #1 Thang CLB Đà Lạt với chuỗi 5 trận thắng.' },
+        { date: '08/12/2026', rating: 2.85, racketPrepScore: 89, kneeLoadScore: 90, sourceLabel: 'AI Kiểm Định Tháng 12', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Biên độ mở vợt gọn chuẩn xác, tải trọng gối ổn định suốt 3 set!' }
+      ]
+    },
+    'PICK-9439-BNM': {
+      fullName: 'Bùi Nguyễn Minh Quân',
+      records: [
+        { date: '20/09/2026', rating: 2.50, racketPrepScore: 72, kneeLoadScore: 74, sourceLabel: 'AI Passport Khởi Điểm', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Phản xạ lưới tốt, cần cải thiện bước tách chân Split-step.' },
+        { date: '04/12/2026', rating: 2.65, racketPrepScore: 82, kneeLoadScore: 84, sourceLabel: 'Kiểm Định Tháng 12', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', note: 'Tăng +0.15 PVR, đạt huy hiệu Vua Bếp Kitchen.' }
+      ]
+    }
+  };
+
+  function showToast(msg, isError = false) {
+    const el = document.getElementById('toast-msg');
+    el.innerText = msg;
+    el.style.background = isError ? '#ef4444' : '#16a34a';
+    el.style.display = 'block';
+    clearTimeout(window._tTimer);
+    window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+
+  function populateAthleteSelect() {
+    const sel = document.getElementById('athleteProfileSelect');
+    const keys = Object.keys(SAMPLE_TIMELINES);
+    sel.innerHTML = keys.map(k => `<option value="${k}">${SAMPLE_TIMELINES[k].fullName} (${k})</option>`).join('');
+  }
+
+  async function syncRemoteTimeline(athleteId) {
+    try {
+      const res = await fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getAthleteTimeline&id=${encodeURIComponent(athleteId)}`).then(r => r.json());
+      if (res && res.success && Array.isArray(res.history) && res.history.length > 0) {
+        if (!SAMPLE_TIMELINES[athleteId]) {
+          SAMPLE_TIMELINES[athleteId] = { fullName: res.history[0].fullName || athleteId, records: [] };
+        }
+        res.history.forEach(item => {
+          const exists = SAMPLE_TIMELINES[athleteId].records.some(r => r.date === item.date && r.rating === item.rating && r.sourceLabel === item.sourceLabel);
+          if (!exists) SAMPLE_TIMELINES[athleteId].records.push(item);
+        });
+        populateAthleteSelect();
+        document.getElementById('athleteProfileSelect').value = athleteId;
+      }
+    } catch (e) {}
+  }
+
+  window.lookupCustomAthlete = async function() {
+    const rawId = document.getElementById('customIdSearch').value.trim().toUpperCase();
+    if (!rawId) return;
+    await syncRemoteTimeline(rawId);
+    if (SAMPLE_TIMELINES[rawId]) {
+      document.getElementById('athleteProfileSelect').value = rawId;
+      renderAthleteTimeline();
+      showToast(`✅ Đã tải hồ sơ tiến bộ của ${SAMPLE_TIMELINES[rawId].fullName}!`);
+    } else {
+      showToast(`ℹ️ Chưa có lịch sử video cho mã ${rawId}. Bạn có thể bấm "Lưu Video Highlight" để tạo mốc đầu tiên!`);
+    }
+  };
+
+  window.renderAthleteTimeline = function() {
+    const id = document.getElementById('athleteProfileSelect').value;
+    const profile = SAMPLE_TIMELINES[id];
+    if (!profile || !profile.records.length) return;
+
+    const recs = profile.records;
+    const first = recs[0];
+    const latest = recs[recs.length - 1];
+    const peak = Math.max(...recs.map(r => r.rating));
+    const floor = Math.max(2.00, +(peak - 0.15).toFixed(2));
+    const delta = +(latest.rating - first.rating).toFixed(2);
+    const deltaSign = delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2);
+
+    document.getElementById('growthBadge').innerText = `Tăng trưởng: ${deltaSign} ${SPORT_LABEL} (${first.rating.toFixed(2)} → ${latest.rating.toFixed(2)})`;
+
+    // 1. KPI Cards
+    document.getElementById('kpiSummaryGrid').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Điểm Trình Hiện Tại</div>
+        <div class="kpi-val" style="color:#a3e635;">${latest.rating.toFixed(2)} ${SPORT_LABEL}</div>
+        <div class="kpi-sub">Khởi điểm: ${first.rating.toFixed(2)} (${first.date})</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mức Tăng Trưởng Tích Lũy</div>
+        <div class="kpi-val" style="color:#38bdf8;">${deltaSign} ${SPORT_LABEL}</div>
+        <div class="kpi-sub">Qua ${recs.length} lần kiểm định & thi đấu</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Đỉnh Cao & Khóa Sàn Bảo Vệ</div>
+        <div class="kpi-val" style="color:#facc15;">${peak.toFixed(2)} / ${floor.toFixed(2)}</div>
+        <div class="kpi-sub">Chống rửa điểm chuẩn quốc tế</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kho Video Highlight Đã Lưu</div>
+        <div class="kpi-val" style="color:#c084fc;">${recs.filter(r => r.videoUrl).length} Video</div>
+        <div class="kpi-sub">Đối chiếu kỹ thuật trực quan</div>
+      </div>
+    `;
+
+    // 2. SVG Line Chart
+    renderSvgProgressChart(recs, floor);
+
+    // 3. Biomechanics Progress Comparison
+    const racketDiff = latest.racketPrepScore - first.racketPrepScore;
+    const kneeDiff = latest.kneeLoadScore - first.kneeLoadScore;
+
+    document.getElementById('biomechanicsComparisonGrid').innerHTML = `
+      <div class="bio-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px; color:#fff;">🎾 Biên Độ Mở Vợt & Chuẩn Bị (Racket Prep)</strong>
+          <span style="font-size:12px; font-weight:800; color:#a3e635;">${first.racketPrepScore} → ${latest.racketPrepScore}/100 (${racketDiff >= 0 ? '+' : ''}${racketDiff}đ)</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:${latest.racketPrepScore}%; background:linear-gradient(90deg, #0284c7, #a3e635);"></div>
+        </div>
+        <div style="font-size:11.5px; color:#94a3b8;">
+          Đánh giá tốc độ xoay vai (Unit-turn) và độ gọn quỹ đạo vung vợt trước điểm tiếp xúc bóng.
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px; color:#fff;">🦵 Tải Trọng Gối & Hạ Trọng Tâm (Knee Load)</strong>
+          <span style="font-size:12px; font-weight:800; color:#38bdf8;">${first.kneeLoadScore} → ${latest.kneeLoadScore}/100 (${kneeDiff >= 0 ? '+' : ''}${kneeDiff}đ)</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:${latest.kneeLoadScore}%; background:linear-gradient(90deg, #8b5cf6, #38bdf8);"></div>
+        </div>
+        <div style="font-size:11.5px; color:#94a3b8;">
+          Đo góc khuỵu gối khi Split-step và khả năng dồn lực từ chân lên hông để giảm chấn thương khớp.
+        </div>
+      </div>
+    `;
+
+    // 4. Video Highlights Timeline
+    document.getElementById('videoHighlightsGrid').innerHTML = [...recs].reverse().map((r, idx) => `
+      <div class="vid-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="vid-badge">📅 ${r.date} • ${r.sourceLabel}</span>
+            <strong style="font-size:15px; color:#a3e635;">${r.rating.toFixed(2)} ${SPORT_LABEL}</strong>
+          </div>
+          <div style="font-size:12.5px; color:#e2e8f0; margin-bottom:8px;">"${r.note}"</div>
+          <div style="display:flex; gap:10px; font-size:11px; color:#94a3b8;">
+            <span>🎾 Mở vợt: <strong style="color:#fff;">${r.racketPrepScore}/100</strong></span>
+            <span>🦵 Tải trọng gối: <strong style="color:#fff;">${r.kneeLoadScore}/100</strong></span>
+          </div>
+        </div>
+        <div>
+          ${r.videoUrl
+            ? `<a href="${r.videoUrl}" target="_blank" class="btn-primary" style="width:100%; justify-content:center; background:linear-gradient(135deg, #2563eb, #7c3aed);">▶️ Xem Video Highlight & Phân Tích AI</a>`
+            : `<span style="font-size:11px; color:#64748b;">Chưa đính kèm liên kết video</span>`}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  function renderSvgProgressChart(recs, floorVal) {
+    const W = 860, H = 250, padL = 52, padR = 36, padT = 28, padB = 38;
+    const minVal = Math.min(floorVal - 0.1, ...recs.map(r => r.rating)) - 0.05;
+    const maxVal = Math.max(...recs.map(r => r.rating)) + 0.1;
+    const spanY = Math.max(0.2, maxVal - minVal);
+
+    const getX = (i) => recs.length === 1 ? W / 2 : padL + (i / (recs.length - 1)) * (W - padL - padR);
+    const getY = (v) => H - padB - ((v - minVal) / spanY) * (H - padT - padB);
+
+    const points = recs.map((r, i) => `${getX(i)},${getY(r.rating)}`).join(' ');
+    const floorY = getY(floorVal);
+
+    const circlesAndLabels = recs.map((r, i) => {
+      const cx = getX(i);
+      const cy = getY(r.rating);
+      return `
+        <circle cx="${cx}" cy="${cy}" r="6" fill="#a3e635" stroke="#0f172a" stroke-width="2.5"></circle>
+        <text x="${cx}" y="${cy - 12}" fill="#facc15" font-size="12" font-weight="800" text-anchor="middle">${r.rating.toFixed(2)}</text>
+        <text x="${cx}" y="${H - 12}" fill="#94a3b8" font-size="11" text-anchor="middle">${r.date}</text>
+      `;
+    }).join('');
+
+    document.getElementById('timelineChartWrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:560px; height:auto; display:block;">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#a3e635"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${floorY}" x2="${W - padR}" y2="${floorY}" stroke="#facc15" stroke-width="1.5" stroke-dasharray="6,5" />
+        <text x="${W - padR}" y="${floorY - 6}" fill="#facc15" font-size="10.5" font-weight="700" text-anchor="end">Khóa sàn: ${floorVal.toFixed(2)} ${SPORT_LABEL}</text>
+        <polyline fill="none" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
+        ${circlesAndLabels}
+      </svg>
+    `;
+  }
+
+  window.openAddCheckpointModal = function() {
+    const curId = document.getElementById('athleteProfileSelect').value;
+    const curProf = SAMPLE_TIMELINES[curId];
+    document.getElementById('lblModalId').innerText = `Mã ${ID_LABEL} *`;
+    document.getElementById('lblModalRating').innerText = `Điểm ${SPORT_LABEL} mới *`;
+    if (curProf) {
+      document.getElementById('cpAthleteId').value = curId;
+      document.getElementById('cpFullName').value = curProf.fullName;
+      const last = curProf.records[curProf.records.length - 1];
+      if (last) document.getElementById('cpRating').value = +(last.rating + 0.05).toFixed(2);
+    }
+    document.getElementById('checkpointModal').style.display = 'flex';
+  };
+
+  window.submitTimelineCheckpoint = function() {
+    const athleteId = document.getElementById('cpAthleteId').value.trim().toUpperCase();
+    const fullName = document.getElementById('cpFullName').value.trim();
+    const rating = parseFloat(document.getElementById('cpRating').value);
+    const racketPrepScore = parseInt(document.getElementById('cpRacket').value) || 85;
+    const kneeLoadScore = parseInt(document.getElementById('cpKnee').value) || 86;
+    const videoUrl = document.getElementById('cpVideoUrl').value.trim();
+    const note = document.getElementById('cpNote').value.trim() || 'Kiểm định tiến bộ kỹ thuật định kỳ';
+
+    if (!athleteId || !fullName || isNaN(rating)) {
+      showToast(`⚠️ Vui lòng nhập đầy đủ Mã ${ID_LABEL}, Họ tên và Điểm trình!`, true);
+      return;
+    }
+
+    const todayStr = new Date().toLocaleDateString('vi-VN');
+    if (!SAMPLE_TIMELINES[athleteId]) {
+      SAMPLE_TIMELINES[athleteId] = { fullName, records: [] };
+    }
+    SAMPLE_TIMELINES[athleteId].records.push({
+      date: todayStr,
+      rating,
+      racketPrepScore,
+      kneeLoadScore,
+      sourceLabel: 'Video Highlight Mới',
+      videoUrl,
+      note
+    });
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveTimelineCheckpoint',
+        athleteId,
+        fullName,
+        rating,
+        racketPrepScore,
+        kneeLoadScore,
+        sourceLabel: 'Video Highlight Mới',
+        videoUrl,
+        note
+      })
+    }).catch(() => {});
+
+    document.getElementById('checkpointModal').style.display = 'none';
+    populateAthleteSelect();
+    document.getElementById('athleteProfileSelect').value = athleteId;
+    renderAthleteTimeline();
+    showToast(`📈 Đã cập nhật biểu đồ tiến bộ & lưu video highlight cho ${fullName}!`);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    populateAthleteSelect();
+    renderAthleteTimeline();
+    const defaultId = document.getElementById('athleteProfileSelect').value;
+    if (defaultId) syncRemoteTimeline(defaultId).then(renderAthleteTimeline);
+  });
+</script>
+</body>
+</html>
