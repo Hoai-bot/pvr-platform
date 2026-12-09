@@ -343,7 +343,7 @@
     <div class="ladder-hero">
       <h1>⚔️ THANG THÁCH ĐẤU CLB & <span>HUY HIỆU THÀNH TÍCH PICKLEBALL</span></h1>
       <p>
-        Hệ thống leo hạng nội bộ hàng tuần dành cho các CLB & Cụm sân Pickleball. Người xếp dưới có quyền gửi lời <strong>Thách Đấu (Challenge)</strong> người xếp trên tối đa 3 bậc để hoán đổi vị trí và mở khóa bộ sưu tập huy hiệu độc quyền!
+        Hệ thống leo hạng nội bộ hàng tuần dành cho mọi CLB & Cụm sân Pickleball trên toàn quốc. Người xếp dưới có quyền gửi lời <strong>Thách Đấu (Challenge)</strong> người xếp trên tối đa 3 bậc để hoán đổi vị trí và mở khóa bộ sưu tập huy hiệu độc quyền!
       </p>
     </div>
 
@@ -358,21 +358,35 @@
     </div>
 
     <!-- =========================================================
-         TAB 1: BẢNG XẾP HẠNG THANG THÁCH ĐẤU CLB
+         TAB 1: BẢNG XẾP HẠNG THANG THÁCH ĐẤU CLB (ĐỘNG TOÀN QUỐC)
          ========================================================= -->
     <div id="viewLadder">
       <div class="toolbar-box">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
-          <label style="font-size:12px; font-weight:800; color:var(--accent-gold);">🏟️ Chọn CLB / Cụm Sân:</label>
-          <select id="clubLadderSelect" class="form-input" style="min-width:250px;" onchange="renderClubLadder()">
-            <option value="CLB_DA_LAT">CLB Pickleball Trung Tâm Đà Lạt (Lâm Đồng)</option>
-            <option value="CLB_DJOY_Q7">CLB Pickleball D-Joy Quận 7 (TP.HCM)</option>
-            <option value="CLB_MY_DINH">CLB Pickleball Mỹ Đình (Hà Nội)</option>
+          <select id="provinceFilterSelect" class="form-input" onchange="filterClubsByProvince()">
+            <option value="ALL">🌍 Tất cả Tỉnh/Thành</option>
+            <option value="Lâm Đồng">Lâm Đồng (Đà Lạt / Bảo Lộc)</option>
+            <option value="TP.HCM">TP. Hồ Chí Minh</option>
+            <option value="Hà Nội">Hà Nội</option>
+            <option value="Đà Nẵng">Đà Nẵng</option>
+            <option value="Khánh Hòa">Khánh Hòa (Nha Trang)</option>
+            <option value="Bình Dương">Bình Dương</option>
+            <option value="Đồng Nai">Đồng Nai</option>
           </select>
+
+          <input type="text" id="clubSearchInput" class="form-input" style="min-width:190px;" placeholder="🔍 Tìm tên CLB hoặc cụm sân..." oninput="filterClubsByProvince()">
+
+          <select id="clubLadderSelect" class="form-input" style="min-width:230px;" onchange="renderClubLadder()"></select>
         </div>
-        <button type="button" class="btn-primary" onclick="openJoinLadderModal()">
-          ➕ Ghi Danh Vào Thang CLB
-        </button>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" style="background:linear-gradient(135deg, #7c3aed, #db2777);" onclick="document.getElementById('createClubModal').style.display='flex'">
+            🏛️ Tạo CLB / Cụm Sân Mới
+          </button>
+          <button type="button" class="btn-primary" onclick="openJoinLadderModal()">
+            ➕ Ghi Danh Vào Thang
+          </button>
+        </div>
       </div>
 
       <!-- KÈO THÁCH ĐẤU ĐANG DIỄN RA -->
@@ -469,6 +483,45 @@
     </div>
   </div>
 
+  <!-- MODAL 3: TẠO CLB / CỤM SÂN MỚI -->
+  <div class="modal-overlay" id="createClubModal">
+    <div class="modal-box" style="border-color:#c084fc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">🏛️ KHỞI TẠO CLB / CỤM SÂN PICKLEBALL MỚI</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="document.getElementById('createClubModal').style.display='none'">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Tên CLB hoặc Cụm Sân *</label>
+        <input type="text" id="newClubName" class="form-input" style="width:100%;" placeholder="VD: CLB Pickleball Hồ Xuân Hương - Đà Lạt">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Tỉnh / Thành phố *</label>
+          <input type="text" id="newClubProvince" class="form-input" style="width:100%;" value="Lâm Đồng" placeholder="VD: Lâm Đồng, TP.HCM...">
+        </div>
+        <div class="form-group">
+          <label>Địa chỉ cụm sân</label>
+          <input type="text" id="newClubAddress" class="form-input" style="width:100%;" placeholder="VD: Số 1 Trần Quốc Toản, Đà Lạt">
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Chủ nhiệm CLB / Quản lý sân *</label>
+          <input type="text" id="newClubCaptain" class="form-input" style="width:100%;" placeholder="Họ tên trưởng nhóm">
+        </div>
+        <div class="form-group">
+          <label>SĐT Zalo liên hệ *</label>
+          <input type="tel" id="newClubPhone" class="form-input" style="width:100%;" placeholder="091xxxxxxx">
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="submitCreateClubVenue()">
+        🚀 LƯU CLB & MỞ BẢNG THANG THÁCH ĐẤU NGAY
+      </button>
+    </div>
+  </div>
+
 <script>
   const GOOGLE_SCRIPT_BACKEND = 'https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec';
 
@@ -479,6 +532,12 @@
     { id: 'GIANT_KILLER', icon: '🗡️', title: 'Kẻ Diệt Khổng Lồ', desc: 'Đánh bại đối thủ xếp trên mình từ 2 bậc trở lên trên Thang CLB' },
     { id: 'AI_MASTER', icon: '🤖', title: 'Chuẩn Kỹ Thuật AI', desc: 'Chỉ số Third-Shot Drop & Volley đạt chuẩn Biomechanics ≥ 85 điểm' },
     { id: 'COURT_KING', icon: '🏆', title: 'Đương Kim Vô Địch CLB', desc: 'Giữ vững vị trí Hạng #1 trên Bảng Thang Thách Đấu CLB' }
+  ];
+
+  let DYNAMIC_CLUBS_LIST = [
+    { clubKey: 'CLB_DA_LAT', clubName: 'CLB Pickleball Trung Tâm Đà Lạt', province: 'Lâm Đồng', courtAddress: 'Đà Lạt, Lâm Đồng' },
+    { clubKey: 'CLB_DJOY_Q7', clubName: 'CLB Pickleball D-Joy Quận 7', province: 'TP.HCM', courtAddress: 'Quận 7, TP.HCM' },
+    { clubKey: 'CLB_MY_DINH', clubName: 'CLB Pickleball Mỹ Đình', province: 'Hà Nội', courtAddress: 'Nam Từ Liêm, Hà Nội' }
   ];
 
   let CLUB_LADDERS = {
@@ -522,6 +581,107 @@
     window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
   }
 
+  async function syncDynamicClubsAndLadders() {
+    try {
+      const [clubRes, ladderRes] = await Promise.all([
+        fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getClubsList`).then(r => r.json()).catch(() => null),
+        fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getClubLadder`).then(r => r.json()).catch(() => null)
+      ]);
+
+      if (clubRes && clubRes.success && Array.isArray(clubRes.clubs)) {
+        clubRes.clubs.forEach(c => {
+          if (!DYNAMIC_CLUBS_LIST.some(x => x.clubKey === c.clubKey)) {
+            DYNAMIC_CLUBS_LIST.push(c);
+          }
+          if (!CLUB_LADDERS[c.clubKey]) CLUB_LADDERS[c.clubKey] = [];
+        });
+      }
+
+      if (ladderRes && ladderRes.success) {
+        if (Array.isArray(ladderRes.members)) {
+          ladderRes.members.forEach(m => {
+            if (!CLUB_LADDERS[m.clubKey]) CLUB_LADDERS[m.clubKey] = [];
+            const idVal = m.pickId || m.tennId;
+            if (!CLUB_LADDERS[m.clubKey].some(x => x.pickId === idVal)) {
+              CLUB_LADDERS[m.clubKey].push({
+                pickId: idVal,
+                name: m.name,
+                pvr: parseFloat(m.pvr || m.rating) || 2.55,
+                wins: parseInt(m.wins) || 0,
+                losses: parseInt(m.losses) || 0,
+                streak: parseInt(m.streak) || 0,
+                phone: m.phone || '',
+                badges: m.badges || ['IRON_MAN']
+              });
+            }
+          });
+        }
+        if (Array.isArray(ladderRes.challenges)) {
+          ladderRes.challenges.forEach(ch => {
+            if (!ACTIVE_CHALLENGES.some(x => x.id === ch.id)) {
+              ACTIVE_CHALLENGES.push(ch);
+            }
+          });
+        }
+      }
+    } catch (e) {}
+    filterClubsByProvince();
+  }
+
+  window.filterClubsByProvince = function() {
+    const prov = document.getElementById('provinceFilterSelect').value;
+    const kw = document.getElementById('clubSearchInput').value.trim().toLowerCase();
+    const sel = document.getElementById('clubLadderSelect');
+    const prevVal = sel.value;
+
+    const filtered = DYNAMIC_CLUBS_LIST.filter(c => {
+      const matchProv = (prov === 'ALL') || (c.province || '').toLowerCase().includes(prov.toLowerCase());
+      const matchKw = !kw || `${c.clubName} ${c.province} ${c.courtAddress || ''}`.toLowerCase().includes(kw);
+      return matchProv && matchKw;
+    });
+
+    if (filtered.length === 0) {
+      sel.innerHTML = `<option value="">-- Không tìm thấy CLB, bấm "Tạo CLB Mới" --</option>`;
+    } else {
+      sel.innerHTML = filtered.map(c => `<option value="${c.clubKey}">${c.clubName} (${c.province})</option>`).join('');
+      if (filtered.some(c => c.clubKey === prevVal)) sel.value = prevVal;
+    }
+    renderClubLadder();
+  };
+
+  window.submitCreateClubVenue = function() {
+    const clubName = document.getElementById('newClubName').value.trim();
+    const province = document.getElementById('newClubProvince').value.trim() || 'Lâm Đồng';
+    const courtAddress = document.getElementById('newClubAddress').value.trim();
+    const captainName = document.getElementById('newClubCaptain').value.trim();
+    const captainPhone = document.getElementById('newClubPhone').value.trim();
+
+    if (!clubName || !captainName || captainPhone.length < 9) {
+      showToast('⚠️ Vui lòng nhập Tên CLB, Chủ nhiệm và SĐT Zalo!', true);
+      return;
+    }
+
+    const clubKey = `CLB_${Date.now().toString().slice(-6)}`;
+    const newClub = { clubKey, clubName, province, courtAddress, captainName, captainPhone };
+
+    DYNAMIC_CLUBS_LIST.unshift(newClub);
+    CLUB_LADDERS[clubKey] = [];
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'createClubVenue', ...newClub })
+    }).catch(() => {});
+
+    document.getElementById('createClubModal').style.display = 'none';
+    document.getElementById('provinceFilterSelect').value = 'ALL';
+    document.getElementById('clubSearchInput').value = '';
+    filterClubsByProvince();
+    document.getElementById('clubLadderSelect').value = clubKey;
+    renderClubLadder();
+    showToast(`🏛️ Đã tạo "${clubName}"! Hãy bấm "Ghi Danh Vào Thang" để thêm thành viên đầu tiên.`);
+  };
+
   window.switchLadderTab = function(tab) {
     const isLadder = tab === 'ladder';
     document.getElementById('viewLadder').style.display = isLadder ? 'block' : 'none';
@@ -557,6 +717,15 @@
     }
 
     const container = document.getElementById('clubLadderList');
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div style="background:#1e293b; border:1px dashed #475569; border-radius:14px; padding:24px; text-align:center; color:#94a3b8; font-size:13px;">
+          CLB này chưa có VĐV nào ghi danh trên Bảng Thang. Hãy bấm nút <strong style="color:#38bdf8;">"➕ Ghi Danh Vào Thang"</strong> để trở thành Hạng #1 đầu tiên!
+        </div>
+      `;
+      return;
+    }
+
     container.innerHTML = list.map((p, idx) => {
       const rank = idx + 1;
       const topCls = rank === 1 ? 'top-1' : (rank === 2 ? 'top-2' : (rank === 3 ? 'top-3' : ''));
@@ -685,12 +854,27 @@
       list.splice(loseIdx, 0, winnerObj);
     }
 
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'resolveLadderChallenge',
+        id: ch.id,
+        challengerId: ch.challengerId,
+        defenderId: ch.defenderId
+      })
+    }).catch(() => {});
+
     ACTIVE_CHALLENGES.splice(cIndex, 1);
     renderClubLadder();
     showToast('🏆 Đã cập nhật kết quả! Người thách đấu đã chiếm vị trí mới trên Thang CLB.');
   };
 
   window.openJoinLadderModal = function() {
+    if (!document.getElementById('clubLadderSelect').value) {
+      showToast('⚠️ Vui lòng chọn hoặc tạo CLB trước khi ghi danh!', true);
+      return;
+    }
     document.getElementById('joinLadderModal').style.display = 'flex';
   };
 
@@ -701,11 +885,12 @@
     const pvr = parseFloat(document.getElementById('jnPvr').value) || 2.55;
     const phone = document.getElementById('jnPhone').value.trim();
 
-    if (!name || !pickId || phone.length < 9) {
+    if (!clubKey || !name || !pickId || phone.length < 9) {
       showToast('⚠️ Vui lòng nhập đầy đủ Tên, mã PICK-ID và SĐT Zalo!', true);
       return;
     }
 
+    if (!CLUB_LADDERS[clubKey]) CLUB_LADDERS[clubKey] = [];
     CLUB_LADDERS[clubKey].push({
       pickId,
       name,
@@ -716,6 +901,12 @@
       phone,
       badges: ['IRON_MAN']
     });
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'joinClubLadder', clubKey, pickId, name, pvr, phone })
+    }).catch(() => {});
 
     document.getElementById('joinLadderModal').style.display = 'none';
     renderClubLadder();
@@ -792,7 +983,8 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    renderClubLadder();
+    filterClubsByProvince();
+    syncDynamicClubsAndLadders();
   });
 </script>
 </body>

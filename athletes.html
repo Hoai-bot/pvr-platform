@@ -2155,6 +2155,45 @@
     run();
   }
 })();
+</script><script>
+(function injectCommunityNavButtons() {
+  function run() {
+    const navContainer = document.querySelector('.pvr-global-nav, .tpr-global-nav');
+    const refLink = navContainer
+      ? navContainer.querySelector('a[href="/athletes"], a[href="/doubles"], a[href="athletes.html"], a:last-child')
+      : document.querySelector('a[href="/athletes"], a[href="/doubles"], a[href="athletes.html"]');
+
+    if (!refLink || !refLink.parentElement) return;
+    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
+
+    // 1. Chèn nút 🎓 HLV & Lớp Tập (nếu trang chưa có)
+    if (!document.querySelector('a[href="/coaches"], a[href="coaches.html"]')) {
+      const coachLink = document.createElement('a');
+      coachLink.href = isHtmlExt ? 'coaches.html' : '/coaches';
+      coachLink.className = refLink.className;
+      coachLink.style.cssText = 'background:#0369a1; color:#e0f2fe !important; border:1px solid #38bdf8;';
+      coachLink.innerHTML = '🎓 HLV & Lớp Tập';
+      refLink.parentElement.insertBefore(coachLink, refLink.nextSibling);
+    }
+
+    // 2. Chèn nút ⚔️ Thang CLB & Huy Hiệu (nếu trang chưa có)
+    if (!document.querySelector('a[href="/ladder"], a[href="ladder.html"]')) {
+      const ladderLink = document.createElement('a');
+      ladderLink.href = isHtmlExt ? 'ladder.html' : '/ladder';
+      ladderLink.className = refLink.className;
+      ladderLink.style.cssText = 'background:#4c1d95; color:#f3e8ff !important; border:1px solid #c084fc;';
+      ladderLink.innerHTML = '⚔️ Thang CLB & Huy Hiệu';
+      const anchorNode = document.querySelector('a[href="/coaches"], a[href="coaches.html"]') || refLink;
+      anchorNode.parentElement.insertBefore(ladderLink, anchorNode.nextSibling);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
 </script>
 </body>
 </html>
