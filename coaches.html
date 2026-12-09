@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PVR Coach & Clinic - Mạng Lưới Huấn Luyện Viên & Đặt Lớp Tập Pickleball</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-gold: #facc15;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 16px;
+    }
+    a { text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    /* GLOBAL NAV */
+    .pvr-global-nav {
+      width: 100%;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+    .pvr-nav-pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .pvr-nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .nav-home { background: #0f172a; color: #38bdf8 !important; border: 1px solid #38bdf8; }
+    .nav-ai { background: #facc15; color: #000 !important; }
+    .nav-hub { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff !important; }
+    .nav-events { background: #1e1b4b; color: #c084fc !important; border: 1px solid #a855f7; }
+    .nav-doubles { background: #064e3b; color: #6ee7b7 !important; border: 1px solid #10b981; }
+    .nav-coach { background: #0369a1; color: #e0f2fe !important; border: 1px solid #38bdf8; box-shadow: 0 0 0 2px #fff; }
+    .nav-athlete { background: #1e293b; color: #facc15 !important; border: 1px solid #facc15; }
+    .nav-admin { background: #334155; color: #facc15 !important; border: 1px solid #64748b; }
+
+    /* HERO */
+    .coach-hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 55%, #064e3b 100%);
+      border: 2px solid var(--accent-blue);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .coach-hero h1 { font-size: 23px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .coach-hero h1 span { color: var(--accent-gold); }
+    .coach-hero p { font-size: 13px; color: #cbd5e1; max-width: 720px; margin: 0 auto 16px auto; }
+
+    /* AI DIAGNOSTIC BANNER */
+    .ai-advice-banner {
+      display: none;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: #fef08a;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-input:focus { border-color: var(--accent-blue); outline: none; }
+
+    /* CLINICS GRID */
+    .clinics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .clinic-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .clinic-card:hover { transform: translateY(-3px); border-color: var(--accent-blue); }
+
+    .coach-badge {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .skill-focus-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--accent-green);
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 6px 0;
+    }
+
+    .slot-meter {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 10px 0 12px 0;
+    }
+    .slot-bar { width: 100%; height: 6px; background: #1e293b; border-radius: 8px; overflow: hidden; margin-top: 5px; }
+    .slot-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #1e293b;
+      border: 2px solid var(--accent-blue);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px; }
+
+    #toast-msg {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 12px;
+      z-index: 999999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-msg"></div>
+
+  <datalist id="pvrCoachLocations">
+    <option value="TP. Hồ Chí Minh">
+    <option value="Quận 7 / Phú Mỹ Hưng, TP.HCM">
+    <option value="TP. Thủ Đức / Thảo Điền, TP.HCM">
+    <option value="Hà Nội">
+    <option value="Cầu Giấy / Mỹ Đình, Hà Nội">
+    <option value="Đà Lạt, Lâm Đồng">
+    <option value="Đà Nẵng">
+    <option value="Nha Trang, Khánh Hòa">
+  </datalist>
+
+  <datalist id="pvrSkillFocusList">
+    <option value="Kỹ thuật Dink bền & Kiểm soát khu vực Kitchen">
+    <option value="Third-Shot Drop & Reset bóng mềm chuyển trạng thái">
+    <option value="Phản xạ Volley trên lưới, Erne & ATP">
+    <option value="Giao bóng xoáy (Topspin/Slice Serve) & Trả giao bóng sâu">
+    <option value="Chiến thuật di chuyển Đánh Đôi & Phối hợp bọc lót">
+    <option value="Lớp nhập môn Pickleball cơ bản (Newbie 2.00 – 2.55 PVR)">
+  </datalist>
+
+  <div class="container">
+    <!-- GLOBAL NAV -->
+    <nav class="pvr-global-nav">
+      <a href="/" class="pvr-nav-pill nav-home">🏠 Trang Chủ</a>
+      <a href="/ai-passport" class="pvr-nav-pill nav-ai">🚀 AI Chấm Trình</a>
+      <a href="/live-hub" class="pvr-nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
+      <a href="/events" class="pvr-nav-pill nav-events">📅 Sự Kiện & Ảnh Giải</a>
+      <a href="/doubles" class="pvr-nav-pill nav-doubles">🤝 Ghép Cặp & Kèo Sân</a>
+      <a href="/athletes" class="pvr-nav-pill nav-athlete">🪪 Hồ Sơ & BXH VĐV</a>
+      <a href="/coaches" class="pvr-nav-pill nav-coach">🎓 HLV & Lớp Tập</a>
+      <a href="/admin" class="pvr-nav-pill nav-admin">🛡️ Quản Trị Mod</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="coach-hero">
+      <h1>🎓 MẠNG LƯỚI HUẤN LUYỆN VIÊN & <span>ĐẶT LỚP TẬP PICKLEBALL</span></h1>
+      <p>
+        Kết nối trực tiếp với các HLV đã xác thực trình độ <strong>PICK-ID Coach Certified</strong> (3.60 – 4.35+ PVR) để luyện chuyên sâu Dink, Third-Shot Drop, Volley và chiến thuật đánh đôi.
+      </p>
+      <button type="button" class="btn-gold" onclick="openCreateClinicModal()">
+        ➕ DÀNH CHO HLV: ĐĂNG LỊCH MỞ LỚP TẬP / CLINIC
+      </button>
+    </div>
+
+    <!-- BANNER GỢI Ý TỪ AI PASSPORT -->
+    <div id="aiAdviceBanner" class="ai-advice-banner"></div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div>
+        <label style="font-size:11px; color:var(--text-muted); font-weight:700;">Khu vực cụm sân (Tự điền)</label>
+        <input type="text" id="filterCoachArea" list="pvrCoachLocations" class="form-input" placeholder="Tất cả khu vực (VD: Q.7, Đà Lạt...)" oninput="renderClinicsGrid()">
+      </div>
+      <div>
+        <label style="font-size:11px; color:var(--text-muted); font-weight:700;">Chuyên đề kỹ thuật</label>
+        <input type="text" id="filterCoachSkill" list="pvrSkillFocusList" class="form-input" placeholder="Lọc theo kỹ thuật (Dink, Drop, Volley...)" oninput="renderClinicsGrid()">
+      </div>
+      <div>
+        <label style="font-size:11px; color:var(--text-muted); font-weight:700;">Trình độ học viên</label>
+        <select id="filterCoachLevel" class="form-input" onchange="renderClinicsGrid()">
+          <option value="ALL">Tất cả trình độ (2.00 – 3.50 PVR)</option>
+          <option value="NEWBIE">Newbie / Nhập môn (2.00 – 2.55 PVR)</option>
+          <option value="INTER">Trung cấp / Nâng cao (2.60 – 3.40 PVR)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CLINICS GRID -->
+    <div class="clinics-grid" id="clinicsGrid"></div>
+  </div>
+
+  <!-- MODAL 1: HỌC VIÊN ĐẶT LỊCH GIỮ CHỖ LỚP TẬP -->
+  <div class="modal-overlay" id="bookClinicModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <div>
+          <span class="coach-badge">PVR CLINIC BOOKING</span>
+          <h4 id="bkModalTitle" style="color:#fff; font-size:15px; margin-top:4px;">ĐĂNG KÝ THAM GIA LỚP TẬP</h4>
+        </div>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="closeBookModal()">✕</button>
+      </div>
+
+      <div id="bkClinicSummary" style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px; font-size:12px; color:#cbd5e1; margin-bottom:12px; line-height:1.6;"></div>
+
+      <div class="form-group">
+        <label>Họ và Tên Học Viên *</label>
+        <input type="text" id="bkStudentName" class="form-input" placeholder="VD: Hoài IC Đà Lạt">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Mã PICK-ID (Nếu có)</label>
+          <input type="text" id="bkStudentId" class="form-input" placeholder="VD: NMC83H hoặc PICK-3907">
+        </div>
+        <div class="form-group">
+          <label>SĐT / Zalo Liên Hệ *</label>
+          <input type="tel" id="bkStudentPhone" class="form-input" placeholder="090xxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Kỹ năng muốn HLV chỉnh sửa thêm</label>
+        <input type="text" id="bkStudentNote" class="form-input" placeholder="VD: Muốn luyện cú bỏ nhỏ Third-shot drop và chống bung bóng ở lưới...">
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; padding:12px;" onclick="submitClinicBooking()">
+        ✅ XÁC NHẬN ĐẶT CHỖ & NHẮN ZALO HLV
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HLV MỞ LỚP TẬP MỚI -->
+  <div class="modal-overlay" id="createClinicModal">
+    <div class="modal-box" style="border-color:var(--accent-gold);">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">🎓 HLV ĐĂNG LỊCH MỞ LỚP TẬP PICKLEBALL</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="closeCreateClinicModal()">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Tên Huấn Luyện Viên *</label>
+          <input type="text" id="clCoachName" class="form-input" placeholder="VD: HLV Trương Vinh Hiển">
+        </div>
+        <div class="form-group">
+          <label>Mã PICK-ID & Trình HLV *</label>
+          <input type="text" id="clCoachId" class="form-input" placeholder="VD: VN-PRO-002 (4.18 PVR)">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tên Lớp Tập / Chuyên Đề Kỹ Thuật *</label>
+        <input type="text" id="clTitle" list="pvrSkillFocusList" class="form-input" placeholder="Chọn hoặc tự nhập tên chuyên đề...">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Khu vực / Cụm sân *</label>
+          <input type="text" id="clLocation" list="pvrCoachLocations" class="form-input" placeholder="VD: Sân D-Joy Q.7">
+        </div>
+        <div class="form-group">
+          <label>Lịch học & Khung giờ *</label>
+          <input type="text" id="clSchedule" class="form-input" placeholder="VD: Tối T3 & T5 (19:00 - 21:00)">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Học phí / buổi</label>
+          <input type="text" id="clFee" class="form-input" value="220.000đ / buổi">
+        </div>
+        <div class="form-group">
+          <label>Sĩ số tối đa</label>
+          <input type="number" id="clMaxSlots" class="form-input" value="4" min="1" max="8">
+        </div>
+        <div class="form-group">
+          <label>Zalo HLV *</label>
+          <input type="tel" id="clPhone" class="form-input" placeholder="090xxxxxxx">
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; padding:12px;" onclick="submitNewClinic()">
+        🚀 ĐĂNG LỚP TẬP LÊN MẠNG LƯỚI PVR
+      </button>
+    </div>
+  </div>
+
+<script>
+  const GOOGLE_SCRIPT_BACKEND = 'https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec';
+
+  let selectedClinicObj = null;
+
+  let COACH_CLINICS = [
+    {
+      id: 'PK_CL_01',
+      coachName: 'HLV Trương Vinh Hiển',
+      coachCert: '🎓 COACH CERTIFIED • 4.18 PVR',
+      title: 'Third-Shot Drop & Reset bóng mềm chuyển trạng thái lên lưới',
+      skillTag: 'Kiểm soát Kitchen & Chống bung bóng',
+      level: 'INTER',
+      levelLabel: 'Trung cấp / Khá (2.60 – 3.40 PVR)',
+      location: 'Cụm Sân Pickleball D-Joy, Quận 7, TP.HCM',
+      schedule: 'Tối Thứ 3 & Thứ 5 • 19:00 – 21:00',
+      fee: '250.000đ / buổi (Đã gồm sân mái che + bóng X-40)',
+      enrolled: 3,
+      maxSlots: 4,
+      phone: '0901000102'
+    },
+    {
+      id: 'PK_CL_02',
+      coachName: 'HLV Đỗ Minh Quân',
+      coachCert: '🎓 COACH CERTIFIED • 4.05 PVR',
+      title: 'Lớp nhập môn Pickleball cơ bản & Kỹ thuật Dink bền',
+      skillTag: 'Luật chơi, Cầm vợt Continental & Dink chéo sân',
+      level: 'NEWBIE',
+      levelLabel: 'Newbie / Nhập môn (2.00 – 2.55 PVR)',
+      location: 'Sân Pickleball Trung Tâm Đà Lạt, Lâm Đồng',
+      schedule: 'Sáng Thứ 7 & CN • 08:00 – 10:00',
+      fee: '200.000đ / buổi (Có sẵn vợt tập cho người mới)',
+      enrolled: 2,
+      maxSlots: 4,
+      phone: '0901000106'
+    },
+    {
+      id: 'PK_CL_03',
+      coachName: 'HLV Trịnh Linh Giang',
+      coachCert: '🎓 COACH CERTIFIED • 4.08 PVR',
+      title: 'Phản xạ Volley trên lưới, Bắt bài & Chiến thuật Đánh Đôi',
+      skillTag: 'Fast Hands Volley, Erne & Di chuyển bọc lót',
+      level: 'INTER',
+      levelLabel: 'Nâng cao (2.80 – 3.50 PVR)',
+      location: 'Cụm Sân Pickleball Mỹ Đình, Hà Nội',
+      schedule: 'Tối Thứ 4 • 19:30 – 21:30',
+      fee: '280.000đ / buổi (Kèm phân tích video AI)',
+      enrolled: 2,
+      maxSlots: 4,
+      phone: '0901000105'
+    }
+  ];
+
+  function showToast(msg, isError = false) {
+    const el = document.getElementById('toast-msg');
+    el.innerText = msg;
+    el.style.background = isError ? '#ef4444' : '#10b981';
+    el.style.display = 'block';
+    clearTimeout(window._tTimer);
+    window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+
+  function normalizeText(str) {
+    return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+
+  window.renderClinicsGrid = function() {
+    const areaKw = normalizeText(document.getElementById('filterCoachArea').value);
+    const skillKw = normalizeText(document.getElementById('filterCoachSkill').value);
+    const lvl = document.getElementById('filterCoachLevel').value;
+
+    const filtered = COACH_CLINICS.filter(c => {
+      const matchArea = !areaKw || normalizeText(c.location).includes(areaKw);
+      const matchSkill = !skillKw || normalizeText(c.title).includes(skillKw) || normalizeText(c.skillTag).includes(skillKw);
+      const matchLvl = lvl === 'ALL' || c.level === lvl;
+      return matchArea && matchSkill && matchLvl;
+    });
+
+    const grid = document.getElementById('clinicsGrid');
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:#94a3b8; background:#1e293b; border-radius:14px;">Chưa tìm thấy lớp tập phù hợp với bộ lọc. Hãy thử xóa bớt điều kiện lọc!</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(c => {
+      const left = Math.max(0, c.maxSlots - c.enrolled);
+      const pct = Math.min(100, Math.round((c.enrolled / c.maxSlots) * 100));
+
+      return `
+        <div class="clinic-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <span class="coach-badge">${c.coachCert}</span>
+            </div>
+            <div style="font-size:13px; font-weight:800; color:var(--accent-gold);">${c.coachName}</div>
+            <h3 style="font-size:15.5px; color:#fff; margin:4px 0 6px 0;">${c.title}</h3>
+            <span class="skill-focus-pill">🎯 ${c.skillTag}</span>
+
+            <div style="font-size:12px; color:#cbd5e1; line-height:1.7; margin-top:6px;">
+              <div>📍 ${c.location}</div>
+              <div>⏰ ${c.schedule}</div>
+              <div>📊 Đối tượng: <strong>${c.levelLabel}</strong></div>
+              <div>💰 Học phí: <strong style="color:#38bdf8;">${c.fee}</strong></div>
+            </div>
+
+            <div class="slot-meter">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
+                <span style="color:#cbd5e1;">Sĩ số: <strong style="color:#fff;">${c.enrolled}/${c.maxSlots} học viên</strong></span>
+                <span style="color:${left > 0 ? '#10b981' : '#ef4444'};">${left > 0 ? `🟢 Còn ${left} suất` : '🔴 Đã đủ lớp'}</span>
+              </div>
+              <div class="slot-bar"><div class="slot-fill" style="width:${pct}%;"></div></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-primary" style="flex:1; ${left === 0 ? 'opacity:0.5;' : ''}" ${left === 0 ? 'disabled' : ''} onclick="openBookModal('${c.id}')">
+              📅 Đặt Lịch Giữ Chỗ
+            </button>
+            <a href="https://zalo.me/${c.phone}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#334155;">
+              💬 Zalo HLV
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.openBookModal = function(clinicId) {
+    selectedClinicObj = COACH_CLINICS.find(x => x.id === clinicId);
+    if (!selectedClinicObj) return;
+
+    document.getElementById('bkModalTitle').innerText = selectedClinicObj.title;
+    document.getElementById('bkClinicSummary').innerHTML = `
+      <div>👨‍🏫 <strong>Huấn luyện viên:</strong> ${selectedClinicObj.coachName}</div>
+      <div>📍 <strong>Địa điểm:</strong> ${selectedClinicObj.location}</div>
+      <div>⏰ <strong>Lịch tập:</strong> ${selectedClinicObj.schedule} • <strong>${selectedClinicObj.fee}</strong></div>
+    `;
+    document.getElementById('bookClinicModal').style.display = 'flex';
+  };
+
+  window.closeBookModal = function() {
+    document.getElementById('bookClinicModal').style.display = 'none';
+  };
+
+  window.submitClinicBooking = function() {
+    const name = document.getElementById('bkStudentName').value.trim();
+    const phone = document.getElementById('bkStudentPhone').value.trim();
+    const pickId = document.getElementById('bkStudentId').value.trim().toUpperCase();
+    const note = document.getElementById('bkStudentNote').value.trim();
+
+    if (!name || phone.length < 9) {
+      showToast('⚠️ Vui lòng nhập Họ Tên và SĐT Zalo học viên!', true);
+      return;
+    }
+
+    if (selectedClinicObj && selectedClinicObj.enrolled < selectedClinicObj.maxSlots) {
+      selectedClinicObj.enrolled++;
+    }
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'bookCoachClinic',
+        clinicId: selectedClinicObj ? selectedClinicObj.id : '',
+        clinicTitle: selectedClinicObj ? selectedClinicObj.title : '',
+        coachName: selectedClinicObj ? selectedClinicObj.coachName : '',
+        studentName: name,
+        studentPickId: pickId,
+        studentPhone: phone,
+        note: note
+      })
+    }).catch(() => {});
+
+    closeBookModal();
+    renderClinicsGrid();
+    showToast(`🎉 Đã giữ chỗ lớp tập với ${selectedClinicObj.coachName}! Hãy nhắn Zalo HLV để chốt sân.`);
+  };
+
+  window.openCreateClinicModal = function() {
+    document.getElementById('createClinicModal').style.display = 'flex';
+  };
+  window.closeCreateClinicModal = function() {
+    document.getElementById('createClinicModal').style.display = 'none';
+  };
+
+  window.submitNewClinic = function() {
+    const coachName = document.getElementById('clCoachName').value.trim();
+    const coachId = document.getElementById('clCoachId').value.trim();
+    const title = document.getElementById('clTitle').value.trim();
+    const location = document.getElementById('clLocation').value.trim();
+    const schedule = document.getElementById('clSchedule').value.trim();
+    const fee = document.getElementById('clFee').value.trim();
+    const maxSlots = parseInt(document.getElementById('clMaxSlots').value) || 4;
+    const phone = document.getElementById('clPhone').value.trim();
+
+    if (!coachName || !title || !location || !schedule || phone.length < 9) {
+      showToast('⚠️ Vui lòng điền đầy đủ thông tin lớp tập và SĐT Zalo HLV!', true);
+      return;
+    }
+
+    COACH_CLINICS.unshift({
+      id: `PK_CL_${Date.now()}`,
+      coachName,
+      coachCert: `🎓 COACH CERTIFIED • ${coachId || 'PICK-ID'}`,
+      title,
+      skillTag: title,
+      level: 'ALL',
+      levelLabel: 'Mọi trình độ (2.00 – 3.50 PVR)',
+      location,
+      schedule,
+      fee,
+      enrolled: 0,
+      maxSlots,
+      phone
+    });
+
+    closeCreateClinicModal();
+    renderClinicsGrid();
+    showToast('🎓 Đã đăng lịch lớp tập mới lên hệ thống PVR!');
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const focus = params.get('focus');
+    const knee = params.get('knee');
+    const elbow = params.get('elbow');
+
+    if (focus || knee || elbow) {
+      const banner = document.getElementById('aiAdviceBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        🤖 <strong>Gợi ý từ AI Biomechanics:</strong> Chỉ số đo được của bạn (Vung tay: <strong>${elbow || '---'}</strong>, Góc gối: <strong>${knee || '---'}</strong>). Hệ thống đã lọc sẵn các lớp tập chuyên sâu giúp bạn cải thiện kỹ thuật này!
+      `;
+      if (focus) {
+        document.getElementById('filterCoachSkill').value = focus;
+      }
+    }
+    renderClinicsGrid();
+  });
+</script>
+</body>
+</html>

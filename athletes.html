@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>PVR Athlete Hub • Bảng Xếp Hạng, Trận Đấu Live & Hồ Sơ Căn Cước PICK-ID</title>
+  <title>PVR Athlete Hub • BXH, Biểu Đồ Trình, Sổ Trận Giao Lưu & Hồ Sơ PICK-ID</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg-main: #0f172a;
@@ -107,7 +108,7 @@
     }
     .nav-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -115,9 +116,9 @@
       background: var(--bg-main);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s;
@@ -437,6 +438,25 @@
     .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; }
     .kpi-sub { font-size: 11px; color: #cbd5e1; }
 
+    /* CHART SECTION */
+    .chart-section-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-blue);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      margin-top: 10px;
+      background: var(--bg-deep);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
     .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -488,6 +508,26 @@
       border-radius: 8px;
       white-space: nowrap;
     }
+
+    /* FRIENDLY MATCH CARDS */
+    .friendly-card {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .st-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .st-pending { background: rgba(250, 204, 21, 0.18); border: 1px solid #facc15; color: #facc15; }
+    .st-confirmed { background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981; color: #6ee7b7; }
 
     /* THẺ TRẬN ĐẤU LIVE */
     .live-card {
@@ -542,7 +582,7 @@
       gap: 4px;
     }
 
-    /* MODAL PHÁT VIDEO REPLAY */
+    /* MODAL */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -592,7 +632,7 @@
       <a href="/ai-passport" class="pvr-nav-pill nav-ai">🚀 AI Chấm Trình</a>
       <a href="/live-hub" class="pvr-nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
       <a href="/events" class="pvr-nav-pill nav-events">📅 Sự Kiện & Ảnh Giải</a>
-      <a href="/doubles" class="pvr-nav-pill nav-doubles">🤝 Ghép Cặp Đôi</a>
+      <a href="/doubles" class="pvr-nav-pill nav-doubles">🤝 Ghép Cặp & Kèo Sân</a>
       <a href="/admin" class="pvr-nav-pill" style="background:#334155; color:#facc15 !important; border-color:#64748b;">🛡️ Quản Trị Mod</a>
     </nav>
 
@@ -606,7 +646,10 @@
 
       <div class="nav-tabs">
         <button type="button" class="tab-pill active" id="nav-players" onclick="switchView('players')">🏆 BXH NGƯỜI CHƠI</button>
-        <button type="button" class="tab-pill" id="nav-passport" onclick="switchView('passport')">🪪 THẺ CĂN CƯỚC VĐV</button>
+        <button type="button" class="tab-pill" id="nav-passport" onclick="switchView('passport')">🪪 THẺ CĂN CƯỚC & BIỂU ĐỒ</button>
+        <button type="button" class="tab-pill" id="nav-friendly" onclick="switchView('friendly')">
+          🏓 SỔ TRẬN GIAO LƯU (<span id="friendlyPendingBadge">1</span>)
+        </button>
         <button type="button" class="tab-pill" id="nav-events" onclick="switchView('events')">📅 SỰ KIỆN GIẢI</button>
         <button type="button" class="tab-pill" id="nav-live" onclick="switchView('live')">
           <span class="live-dot"></span> LIVE TRẬN ĐẤU
@@ -620,7 +663,7 @@
       </div>
     </div>
 
-    <!-- 1. TAB BẢNG XẾP HẠNG NGƯỜI CHƠI (BẤM VÀO THẺ ĐỂ XEM HỒ SƠ CHI TIẾT) -->
+    <!-- 1. TAB BẢNG XẾP HẠNG NGƯỜI CHƠI (BẤM VÀO THẺ ĐỂ XEM HỒ SƠ CHI TIẾT & BIỂU ĐỒ) -->
     <section id="view-players" class="view-section active">
       <div class="filter-bar">
         <input type="text" id="filter-player-q" class="input-pvr" placeholder="🔍 Tìm theo Tên, PICK-ID hoặc SĐT..." oninput="renderPlayers()">
@@ -695,12 +738,13 @@
           <option value="Nam">Nam</option>
           <option value="Nữ">Nữ</option>
         </select>
-        <button type="button" class="btn-gold" onclick="switchView('athlete-register')">+ Khai Báo Cấp PICK-ID</button>
+        <button type="button" class="btn-primary" onclick="openLogFriendlyModal()">✍️ Ghi Trận Giao Lưu</button>
+        <button type="button" class="btn-gold" onclick="switchView('athlete-register')">+ Cấp PICK-ID</button>
       </div>
       <div class="players-grid" id="players-grid"></div>
     </section>
 
-    <!-- 2. TAB THẺ CĂN CƯỚC VĐV CHI TIẾT (QR SEAL, BIOMECHANICS, HUY CHƯƠNG & VIDEO REPLAY) -->
+    <!-- 2. TAB THẺ CĂN CƯỚC VĐV CHI TIẾT (QR SEAL, BIỂU ĐỒ BIẾN THIÊN TRÌNH, BIOMECHANICS, HUY CHƯƠNG & VIDEO REPLAY) -->
     <section id="view-passport" class="view-section">
       <div class="filter-bar" style="justify-content:space-between;">
         <div style="display:flex; gap:8px; flex:1; flex-wrap:wrap;">
@@ -769,6 +813,24 @@
         </div>
       </div>
 
+      <!-- BIỂU ĐỒ LỊCH SỬ BIẾN THIÊN ĐIỂM TRÌNH PVR -->
+      <div class="chart-section-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="font-size:15px; font-weight:800; color:var(--accent-gold); margin:0;">
+              📈 BIỂU ĐỒ LỊCH SỬ BIẾN THIÊN ĐIỂM TRÌNH PVR & KHÓA SÀN
+            </h3>
+            <div style="font-size:11.5px; color:var(--text-muted);">
+              Theo dõi quá trình tăng trưởng trình độ qua các lần chấm AI Video, thi đấu giao lưu và giải đấu chính thức
+            </div>
+          </div>
+          <span id="profDeltaBadge" class="bonus-pill">+0.14 PVR tăng trưởng</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="pvrHistoryChart"></canvas>
+        </div>
+      </div>
+
       <div class="two-col-grid">
         <div class="section-card">
           <h3><i class="fa-solid fa-microchip" style="color:var(--accent-blue);"></i> CHỈ SỐ ĐỘNG HỌC AI BIOMECHANICS</h3>
@@ -818,7 +880,7 @@
         <table>
           <thead>
             <tr>
-              <th>Giải Đấu</th>
+              <th>Giải Đấu / Giao Lưu</th>
               <th>Nội Dung</th>
               <th>Đối Thủ</th>
               <th>Tỷ Số</th>
@@ -831,7 +893,22 @@
       </div>
     </section>
 
-    <!-- 3. TAB SỰ KIỆN & LỌC GIẢI -->
+    <!-- 3. TAB SỔ TRẬN GIAO LƯU CÓ XÁC NHẬN CỦA ĐỐI THỦ -->
+    <section id="view-friendly" class="view-section">
+      <div class="filter-bar" style="justify-content:space-between;">
+        <div>
+          <strong style="font-size:14.5px; color:var(--accent-gold);">🏓 SỔ TAY TRẬN ĐẤU GIAO LƯU (FRIENDLY MATCH LOG)</strong>
+          <div style="font-size:11.5px; color:var(--text-muted);">
+            Trận giao lưu sau khi được đối thủ bấm xác nhận sẽ cộng/trừ <strong>Mini-Elo (±0.02 PVR)</strong> và cập nhật trực tiếp lên biểu đồ tiến bộ.
+          </div>
+        </div>
+        <button type="button" class="btn-gold" onclick="openLogFriendlyModal()">✍️ Ghi Nhận Tỷ Số Mới</button>
+      </div>
+
+      <div class="players-grid" id="friendly-matches-grid"></div>
+    </section>
+
+    <!-- 4. TAB SỰ KIỆN & LỌC GIẢI -->
     <section id="view-events" class="view-section">
       <div class="filter-bar">
         <select id="filter-event-city" class="select-pvr" onchange="renderEvents()">
@@ -848,7 +925,7 @@
       <div class="players-grid" id="events-grid"></div>
     </section>
 
-    <!-- 4. TAB LIVE TRẬN ĐẤU -->
+    <!-- 5. TAB LIVE TRẬN ĐẤU -->
     <section id="view-live" class="view-section">
       <div class="filter-bar" style="justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:8px;">
@@ -861,7 +938,7 @@
       <div class="players-grid" id="live-matches-grid"></div>
     </section>
 
-    <!-- 5. TAB ĐĂNG NHẬP VĐV -->
+    <!-- 6. TAB ĐĂNG NHẬP VĐV -->
     <section id="view-athlete-login" class="view-section">
       <div class="auth-box">
         <div class="auth-title">🔑 Đăng Nhập Hồ Sơ VĐV</div>
@@ -882,7 +959,7 @@
       </div>
     </section>
 
-    <!-- 6. TAB ĐĂNG KÝ & CẤP THẺ PICK-ID -->
+    <!-- 7. TAB ĐĂNG KÝ & CẤP THẺ PICK-ID -->
     <section id="view-athlete-register" class="view-section">
       <div class="auth-box">
         <div class="auth-title">🪪 Khai Báo & Cấp Thẻ PICK-ID</div>
@@ -986,7 +1063,7 @@
       </div>
     </section>
 
-    <!-- 7. TAB CƠ CẤU & TIÊU CHÍ TUYỂN MOD -->
+    <!-- 8. TAB CƠ CẤU & TIÊU CHÍ TUYỂN MOD -->
     <section id="view-roles-info" class="view-section">
       <div class="section-card" style="margin-bottom:16px; overflow-x:auto;">
         <h3>📋 MÔ TẢ CÔNG VIỆC & PHÂN QUYỀN HỆ THỐNG PVR</h3>
@@ -1040,7 +1117,7 @@
     </section>
   </div>
 
-  <!-- MODAL PHÁT VIDEO REPLAY -->
+  <!-- MODAL 1: PHÁT VIDEO REPLAY -->
   <div class="modal-overlay" id="replayModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1050,6 +1127,60 @@
       <div class="video-wrap">
         <iframe id="replayModalIframe" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GHI NHẬN TỶ SỐ TRẬN GIAO LƯU MỚI -->
+  <div class="modal-overlay" id="logFriendlyModal">
+    <div class="modal-box" style="max-width:500px; border-color:var(--accent-gold);">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">✍️ GHI NHẬN TỶ SỐ TRẬN GIAO LƯU PICKLEBALL</h4>
+        <button type="button" onclick="document.getElementById('logFriendlyModal').style.display='none'" style="background:var(--accent-red); color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Thể thức thi đấu</label>
+          <select id="frFormat" class="select-pvr">
+            <option value="🏓 Đánh Đôi (Doubles)" selected>🏓 Đánh Đôi (Doubles)</option>
+            <option value="⚡ Đánh Đơn (Singles)">⚡ Đánh Đơn (Singles)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cụm sân giao lưu *</label>
+          <input type="text" id="frCourt" class="input-pvr" style="min-width:0;" placeholder="VD: Sân D-Joy Q.7">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Đội Thắng (Tên + PICK-ID) *</label>
+          <input type="text" id="frWinner" class="input-pvr" style="min-width:0;" placeholder="Hoài IC (NMC83H)">
+        </div>
+        <div class="form-group">
+          <label>Đội Thua (Tên + PICK-ID) *</label>
+          <input type="text" id="frLoser" class="input-pvr" style="min-width:0;" placeholder="Quang Dương (VN-PRO-001)">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Tỷ số trận đấu *</label>
+          <input type="text" id="frScore" class="input-pvr" style="min-width:0;" placeholder="VD: 11 - 8 hoặc 15 - 12">
+        </div>
+        <div class="form-group">
+          <label>SĐT Zalo đối thủ (Gửi xác nhận) *</label>
+          <input type="tel" id="frOpponentPhone" class="input-pvr" style="min-width:0;" placeholder="090xxxxxxx">
+        </div>
+      </div>
+
+      <div style="background:var(--bg-main); border:1px dashed var(--border-subtle); border-radius:8px; padding:9px 11px; font-size:11px; color:var(--text-muted); margin-bottom:12px;">
+        ℹ️ Khi đối thủ bấm xác nhận, Đội Thắng được cộng <strong>+0.02 PVR</strong> và Đội Thua trừ <strong>-0.02 PVR</strong> (không vượt qua mức khóa sàn <code>MIN</code>).
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="submitFriendlyMatchLog()">
+        🚀 LƯU TRẬN GIAO LƯU & CHỜ ĐỐI THỦ XÁC NHẬN
+      </button>
     </div>
   </div>
 
@@ -1065,8 +1196,8 @@
   );
 
   const TOP_VN_PLAYERS = [
-    { pickId: 'VN-PRO-001', fullName: 'Quang Dương', pvrCurrent: 4.35, pvrMax: 4.45, pvrMin: 4.30, winsDoubles: 42, lossesDoubles: 9, winsSingles: 38, lossesSingles: 7, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000101', province: 'Hồ Chí Minh', gender: 'Nam' },
-    { pickId: 'VN-PRO-002', fullName: 'Trương Vinh Hiển', pvrCurrent: 4.18, pvrMax: 4.25, pvrMin: 4.10, winsDoubles: 64, lossesDoubles: 14, winsSingles: 29, lossesSingles: 8, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000102', province: 'Hồ Chí Minh', gender: 'Nam' },
+    { pickId: 'VN-PRO-001', fullName: 'Quang Dương', pvrCurrent: 4.35, pvrMax: 4.45, pvrMin: 4.30, winsDoubles: 42, lossesDoubles: 9, winsSingles: 38, lossesSingles: 7, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000101', province: 'Hồ Chí Minh', gender: 'Nam', historyLabels: ['T7/26', 'T8/26', 'T9/26', 'T10/26', 'T11/26', 'Hiện tại'], historyPvr: [4.10, 4.18, 4.24, 4.30, 4.32, 4.35] },
+    { pickId: 'VN-PRO-002', fullName: 'Trương Vinh Hiển', pvrCurrent: 4.18, pvrMax: 4.25, pvrMin: 4.10, winsDoubles: 64, lossesDoubles: 14, winsSingles: 29, lossesSingles: 8, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000102', province: 'Hồ Chí Minh', gender: 'Nam', historyLabels: ['T7/26', 'T8/26', 'T9/26', 'T10/26', 'T11/26', 'Hiện tại'], historyPvr: [3.95, 4.02, 4.08, 4.12, 4.15, 4.18] },
     { pickId: 'VN-PRO-003', fullName: 'Lý Hoàng Nam', pvrCurrent: 4.15, pvrMax: 4.22, pvrMin: 4.07, winsDoubles: 58, lossesDoubles: 12, winsSingles: 34, lossesSingles: 6, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000103', province: 'Nghệ An', gender: 'Nam' },
     { pickId: 'VN-PRO-004', fullName: 'Phúc Huỳnh (Huỳnh Thiên Phúc)', pvrCurrent: 4.12, pvrMax: 4.20, pvrMin: 4.05, winsDoubles: 49, lossesDoubles: 13, winsSingles: 31, lossesSingles: 9, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000104', province: 'Hồ Chí Minh', gender: 'Nam' },
     { pickId: 'VN-PRO-005', fullName: 'Trịnh Linh Giang', pvrCurrent: 4.08, pvrMax: 4.15, pvrMin: 4.00, winsDoubles: 55, lossesDoubles: 15, winsSingles: 28, lossesSingles: 10, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000105', province: 'Hà Nội', gender: 'Nam' },
@@ -1085,9 +1216,41 @@
     { pickId: 'VN-PRO-018', fullName: 'Phan Diễm Quỳnh', pvrCurrent: 3.65, pvrMax: 3.72, pvrMin: 3.57, winsDoubles: 41, lossesDoubles: 13, winsSingles: 24, lossesSingles: 9, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000118', province: 'Hồ Chí Minh', gender: 'Nữ' },
     { pickId: 'VN-PRO-019', fullName: 'Nguyễn Văn Phương', pvrCurrent: 3.62, pvrMax: 3.70, pvrMin: 3.55, winsDoubles: 37, lossesDoubles: 15, winsSingles: 19, lossesSingles: 8, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000119', province: 'Đồng Nai', gender: 'Nam' },
     { pickId: 'VN-PRO-020', fullName: 'Trần Thụy Thanh Trúc', pvrCurrent: 3.58, pvrMax: 3.65, pvrMin: 3.50, winsDoubles: 44, lossesDoubles: 16, winsSingles: 22, lossesSingles: 9, updatedAt: '22/11/2026 09:00', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0901000120', province: 'Hồ Chí Minh', gender: 'Nữ' },
-    { pickId: 'NMC83H', fullName: 'Hoài IC Đà Lạt', pvrCurrent: 2.74, pvrMax: 2.77, pvrMin: 2.60, winsDoubles: 15, lossesDoubles: 11, winsSingles: 0, lossesSingles: 0, updatedAt: '20/11/2026 14:30', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0919853146', province: 'Lâm Đồng', gender: 'Nam' }
+    { pickId: 'NMC83H', fullName: 'Hoài IC Đà Lạt', pvrCurrent: 2.74, pvrMax: 2.77, pvrMin: 2.60, winsDoubles: 15, lossesDoubles: 11, winsSingles: 0, lossesSingles: 0, updatedAt: '20/11/2026 14:30', trust_tier: 'GOLD', expiryStatus: { expired: false }, avatarUrl: '', phone: '0919853146', province: 'Lâm Đồng', gender: 'Nam', historyLabels: ['AI Init', 'T8/26', 'T9/26', 'T10/26', 'Giao lưu', 'Hiện tại'], historyPvr: [2.55, 2.60, 2.64, 2.68, 2.72, 2.74] }
   ];
   let allPlayers = [...TOP_VN_PLAYERS];
+
+  // DỮ LIỆU SỔ TRẬN GIAO LƯU PICKLEBALL
+  let FRIENDLY_MATCHES = [
+    {
+      id: 'PK_FR_01',
+      date: 'Hôm nay • 20:30',
+      court: 'Cụm Sân Pickleball Trung Tâm Đà Lạt',
+      format: '🏓 Đánh Đôi (Doubles)',
+      winner: 'Hoài IC Đà Lạt (NMC83H)',
+      winnerId: 'NMC83H',
+      loser: 'Trần Ngọc Quốc Vinh (VN-PRO-012)',
+      loserId: 'VN-PRO-012',
+      score: '11 - 8',
+      eloDelta: 0.02,
+      opponentPhone: '0901000112',
+      status: 'PENDING'
+    },
+    {
+      id: 'PK_FR_00',
+      date: '07/12/2026 • 19:00',
+      court: 'Sân Pickleball D-Joy Quận 7, TP.HCM',
+      format: '⚡ Đánh Đơn (Singles)',
+      winner: 'Quang Dương (VN-PRO-001)',
+      winnerId: 'VN-PRO-001',
+      loser: 'Trương Vinh Hiển (VN-PRO-002)',
+      loserId: 'VN-PRO-002',
+      score: '11 - 9, 11 - 7',
+      eloDelta: 0.02,
+      opponentPhone: '0901000102',
+      status: 'CONFIRMED'
+    }
+  ];
 
   let allEvents = [
     { partnerId: 'PVR2026', name: 'PVR Đà Lạt Open Championship 2026', schedule: 'Chủ Nhật, 30/11/2026 • Đôi Nam Nữ 4.8 & Đôi Nam 5.3', courts: 6, fee: 300000, province: 'Lâm Đồng', eventDate: '2026-11-30' },
@@ -1102,6 +1265,7 @@
   let loggedInAthlete = null;
   let currentPassportAthlete = allPlayers[0];
   let liveTimer = null;
+  let pvrChartInstance = null;
 
   function showToast(msg, isErr) {
     const t = document.getElementById('toast');
@@ -1123,7 +1287,6 @@
       iconEl.classList.replace('fa-eye-slash', 'fa-eye');
     }
   }
-
 
   function toggleCustomCityInput(val) {
     const customInp = document.getElementById('ath-reg-city-custom');
@@ -1147,6 +1310,9 @@
 
     if (viewName === 'passport') {
       renderPassportCard(currentPassportAthlete);
+    }
+    if (viewName === 'friendly') {
+      renderFriendlyMatches();
     }
 
     if (viewName === 'live') {
@@ -1245,7 +1411,7 @@
 
           <div class="card-footer-cta">
             <span>🕒 ${p.updatedAt || 'Hiệu lực'}</span>
-            <span>🪪 Xem Thẻ Căn Cước ➔</span>
+            <span>🪪 Xem Thẻ & Biểu Đồ ➔</span>
           </div>
         </div>
       `;
@@ -1265,6 +1431,84 @@
     } else {
       badge.classList.add('tick-blue');
       badge.innerText = '🔵 TICK XANH • AI VERIFIED';
+    }
+  }
+
+  /* =========================================================
+     VẼ BIỂU ĐỒ LỊCH SỬ BIẾN THIÊN ĐIỂM PVR (CHART.JS)
+     ========================================================= */
+  function renderPvrHistoryChart(a) {
+    const cur = parseFloat(a.pvrCurrent) || 3.00;
+    const minV = parseFloat(a.pvrMin) || Math.max(2.00, +(cur - 0.15).toFixed(2));
+
+    const labels = a.historyLabels || ['Khởi tạo', 'AI Video', 'Đấu giải', 'Hiện tại'];
+    const pvrSeries = a.historyPvr || [
+      Math.max(2.00, +(cur - 0.16).toFixed(2)),
+      Math.max(2.00, +(cur - 0.10).toFixed(2)),
+      Math.max(2.00, +(cur - 0.04).toFixed(2)),
+      cur
+    ];
+    const floorSeries = pvrSeries.map(val => Math.max(2.00, +(val - 0.15).toFixed(2)));
+
+    const delta = +(pvrSeries[pvrSeries.length - 1] - pvrSeries[0]).toFixed(2);
+    const deltaEl = document.getElementById('profDeltaBadge');
+    deltaEl.innerText = `${delta >= 0 ? '+' : ''}${delta.toFixed(2)} PVR từ lúc khởi tạo`;
+    deltaEl.style.color = delta >= 0 ? '#10b981' : '#ef4444';
+
+    const ctx = document.getElementById('pvrHistoryChart').getContext('2d');
+    if (pvrChartInstance) {
+      pvrChartInstance.destroy();
+    }
+
+    if (typeof Chart !== 'undefined') {
+      pvrChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Điểm PVR Thực Tế',
+              data: pvrSeries,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.18)',
+              borderWidth: 3,
+              pointBackgroundColor: '#38bdf8',
+              pointRadius: 4,
+              tension: 0.3,
+              fill: true
+            },
+            {
+              label: 'Khóa Sàn Chống Rửa Điểm (MIN)',
+              data: floorSeries,
+              borderColor: '#facc15',
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              tension: 0.3,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#cbd5e1', font: { size: 11, family: 'Plus Jakarta Sans' } }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#94a3b8', font: { size: 10.5 } },
+              grid: { color: 'rgba(51, 65, 85, 0.4)' }
+            },
+            y: {
+              ticks: { color: '#38bdf8', font: { size: 10.5 } },
+              grid: { color: 'rgba(51, 65, 85, 0.4)' }
+            }
+          }
+        }
+      });
     }
   }
 
@@ -1301,11 +1545,12 @@
     document.getElementById('profWinRate').innerText = `${pct}%`;
     document.getElementById('profWinRecord').innerText = `${wins} Thắng / ${losses} Thua`;
 
-    // Hiển thị nút đổi Avatar nếu chính chủ VĐV đang đăng nhập
+    // Vẽ biểu đồ lịch sử điểm trình
+    renderPvrHistoryChart(a);
+
     const ownerCtrl = document.getElementById('ownerAvatarControls');
     ownerCtrl.style.display = (loggedInAthlete && loggedInAthlete.pickId === a.pickId) ? 'flex' : 'none';
 
-    // Tạo mã QR đối soát PICK-ID
     const qrBox = document.getElementById('profQrContainer');
     qrBox.innerHTML = '';
     const profileUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(a.pickId)}`;
@@ -1318,7 +1563,6 @@
       correctLevel: QRCode.CorrectLevel.M
     });
 
-    // Nhật ký trận đấu & Video Replay
     const sampleYt = 'https://www.youtube.com/watch?v=9No-FiEInLA';
     const matches = a.recentMatches || [
       { tournament: 'PVR Đà Lạt Open 2026', category: 'Đôi Nam 6.2', opponent: 'Trần Hùng / Lê Nam', score: '11 - 7 (Thắng)', won: true, delta: '+0.04 PVR', videoUrl: sampleYt },
@@ -1326,8 +1570,8 @@
     ];
 
     document.getElementById('profMatchRows').innerHTML = matches.map(m => {
-      const safeUrl = (m.videoUrl || '').replace(/'/g, "\'");
-      const safeTitle = `${a.fullName} vs ${m.opponent}`.replace(/'/g, "\'");
+      const safeUrl = (m.videoUrl || '').replace(/'/g, "\\'");
+      const safeTitle = `${a.fullName} vs ${m.opponent}`.replace(/'/g, "\\'");
       const btn = m.videoUrl
         ? `<button type="button" class="btn-replay" onclick="openReplayModal('${safeUrl}', '${safeTitle}')">▶️ Xem Lại</button>`
         : '<span style="color:#64748b;">---</span>';
@@ -1340,6 +1584,156 @@
         <td>${btn}</td>
       </tr>`;
     }).join('');
+  }
+
+  /* =========================================================
+     SỔ TRẬN GIAO LƯU CÓ XÁC NHẬN CỦA ĐỐI THỦ (MINI-ELO)
+     ========================================================= */
+  function renderFriendlyMatches() {
+    const pendingCount = FRIENDLY_MATCHES.filter(m => m.status === 'PENDING').length;
+    document.getElementById('friendlyPendingBadge').innerText = pendingCount;
+
+    const grid = document.getElementById('friendly-matches-grid');
+    grid.innerHTML = FRIENDLY_MATCHES.map(m => {
+      const isPending = m.status === 'PENDING';
+      const statusHtml = isPending
+        ? `<span class="st-pill st-pending">⏳ Chờ đối thủ xác nhận</span>`
+        : `<span class="st-pill st-confirmed">✅ Đã xác nhận (+${m.eloDelta.toFixed(2)} PVR)</span>`;
+
+      const actionHtml = isPending
+        ? `<div style="display:flex; gap:6px; margin-top:12px;">
+             <button type="button" class="btn-primary" style="flex:1; justify-content:center;" onclick="confirmFriendlyMatch('${m.id}')">
+               ✅ Đối Thủ Bấm Xác Nhận
+             </button>
+             <a href="https://zalo.me/${m.opponentPhone}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+               💬 Gửi Zalo
+             </a>
+           </div>`
+        : `<div style="margin-top:12px; font-size:11px; color:var(--accent-green); font-weight:700;">
+             📈 Đã cộng/trừ Mini-Elo vào hồ sơ & biểu đồ của 2 bên
+           </div>`;
+
+      return `
+        <div class="friendly-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">
+              <span style="font-size:11px; color:var(--text-muted); font-weight:700;">${m.date} • ${m.format}</span>
+              ${statusHtml}
+            </div>
+            <div style="font-size:12px; color:var(--accent-gold); font-weight:700; margin-bottom:8px;">📍 ${m.court}</div>
+            <div style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:10px; padding:10px; font-size:12.5px; line-height:1.7;">
+              <div>🏆 <strong style="color:var(--accent-green);">Thắng:</strong> ${m.winner}</div>
+              <div>🥈 <strong style="color:#cbd5e1;">Thua:</strong> ${m.loser}</div>
+              <div style="margin-top:4px; border-top:1px dashed var(--border-subtle); padding-top:4px; font-weight:800; color:var(--accent-blue);">
+                Tỷ số: ${m.score}
+              </div>
+            </div>
+          </div>
+          ${actionHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openLogFriendlyModal() {
+    document.getElementById('logFriendlyModal').style.display = 'flex';
+  }
+
+  function submitFriendlyMatchLog() {
+    const format = document.getElementById('frFormat').value;
+    const court = document.getElementById('frCourt').value.trim();
+    const winner = document.getElementById('frWinner').value.trim();
+    const loser = document.getElementById('frLoser').value.trim();
+    const score = document.getElementById('frScore').value.trim();
+    const phone = document.getElementById('frOpponentPhone').value.trim();
+
+    if (!court || !winner || !loser || !score || phone.length < 9) {
+      showToast('⚠️ Vui lòng nhập đầy đủ thông tin trận đấu và SĐT Zalo đối thủ!', true);
+      return;
+    }
+
+    const winIdMatch = winner.match(/(?:PICK-|VN-PRO-|NMC)[A-Z0-9-]+/i);
+    const loseIdMatch = loser.match(/(?:PICK-|VN-PRO-|NMC)[A-Z0-9-]+/i);
+
+    const newMatch = {
+      id: `PK_FR_${Date.now().toString().slice(-5)}`,
+      date: 'Vừa xong',
+      court,
+      format,
+      winner,
+      winnerId: winIdMatch ? winIdMatch[0].toUpperCase() : '',
+      loser,
+      loserId: loseIdMatch ? loseIdMatch[0].toUpperCase() : '',
+      score,
+      eloDelta: 0.02,
+      opponentPhone: phone,
+      status: 'PENDING'
+    };
+
+    FRIENDLY_MATCHES.unshift(newMatch);
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'logFriendlyMatch',
+        ...newMatch
+      })
+    }).catch(() => {});
+
+    document.getElementById('logFriendlyModal').style.display = 'none';
+    switchView('friendly');
+    showToast('✍️ Đã lưu trận giao lưu! Hãy gửi link Zalo cho đối thủ xác nhận.');
+  }
+
+  function confirmFriendlyMatch(matchId) {
+    const m = FRIENDLY_MATCHES.find(x => x.id === matchId);
+    if (!m || m.status === 'CONFIRMED') return;
+
+    m.status = 'CONFIRMED';
+
+    if (m.winnerId) {
+      const wAth = allPlayers.find(a => a.pickId.toUpperCase() === m.winnerId);
+      if (wAth) {
+        wAth.pvrCurrent = +(wAth.pvrCurrent + m.eloDelta).toFixed(2);
+        wAth.pvrMax = Math.max(wAth.pvrMax || wAth.pvrCurrent, wAth.pvrCurrent);
+        wAth.pvrMin = Math.max(wAth.pvrMin || 2.00, +(wAth.pvrMax - 0.15).toFixed(2));
+        wAth.winsDoubles = (wAth.winsDoubles || 0) + 1;
+        if (!wAth.historyLabels) wAth.historyLabels = ['Khởi tạo', 'Hiện tại'];
+        if (!wAth.historyPvr) wAth.historyPvr = [wAth.pvrMin, wAth.pvrCurrent];
+        wAth.historyLabels.push('Giao lưu');
+        wAth.historyPvr.push(wAth.pvrCurrent);
+      }
+    }
+
+    if (m.loserId) {
+      const lAth = allPlayers.find(a => a.pickId.toUpperCase() === m.loserId);
+      if (lAth) {
+        const floor = lAth.pvrMin || 2.00;
+        lAth.pvrCurrent = Math.max(floor, +(lAth.pvrCurrent - m.eloDelta).toFixed(2));
+        lAth.lossesDoubles = (lAth.lossesDoubles || 0) + 1;
+        if (!lAth.historyLabels) lAth.historyLabels = ['Khởi tạo', 'Hiện tại'];
+        if (!lAth.historyPvr) lAth.historyPvr = [floor, lAth.pvrCurrent];
+        lAth.historyLabels.push('Giao lưu');
+        lAth.historyPvr.push(lAth.pvrCurrent);
+      }
+    }
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'confirmFriendlyMatch',
+        matchId: m.id,
+        winnerId: m.winnerId,
+        loserId: m.loserId,
+        eloDelta: m.eloDelta
+      })
+    }).catch(() => {});
+
+    renderPlayers();
+    renderFriendlyMatches();
+    showToast('✅ Đối thủ đã xác nhận! Điểm Mini-Elo (±0.02 PVR) & biểu đồ đã được cập nhật.');
   }
 
   async function lookupPassportByInput() {
@@ -1588,7 +1982,8 @@
           pickId: data.pickId, fullName, pvrCurrent: initCur, pvrMax: initMax, pvrMin: initMin,
           winsDoubles: 0, lossesDoubles: 0, winsSingles: 0, lossesSingles: 0,
           updatedAt: 'Vừa tạo', trust_tier: 'GREY', expiryStatus: { expired: false }, avatarUrl: '',
-          phone: displayPhone, province, gender
+          phone: displayPhone, province, gender,
+          historyLabels: ['Khởi tạo'], historyPvr: [initCur]
         });
         renderPlayers();
         document.getElementById('ath-login-phone').value = displayPhone;
@@ -1660,6 +2055,7 @@
 
   (async function initUnifiedAthleteHub() {
     renderPlayers();
+    renderFriendlyMatches();
     renderEvents();
     renderLiveMatches();
 
@@ -1682,7 +2078,6 @@
         const mergedMap = new Map();
         TOP_VN_PLAYERS.forEach(p => mergedMap.set(p.pickId, p));
         dAth.athletes.forEach(p => {
-          // Đảm bảo điểm từ Google Sheet hiển thị đúng thực tế (cho phép điểm từ 2.00 - 2.60)
           const rawCur = parseFloat(p.pvrCurrent);
           const rawMax = parseFloat(p.pvrMax);
           const rawMin = parseFloat(p.pvrMin);
@@ -1702,6 +2097,33 @@
       }
     } catch (e) {}
   })();
+</script><!-- TỰ ĐỘNG TÍCH HỢP NÚT HLV & LỚP TẬP VÀO MENU ĐIỀU HƯỚNG -->
+<script>
+(function injectCoachNavButton() {
+  document.addEventListener('DOMContentLoaded', function() {
+    const navBar = document.querySelector('.tpr-global-nav, .pvr-global-nav');
+    if (!navBar || navBar.querySelector('a[href="/coaches"]')) return;
+
+    const isTpr = navBar.classList.contains('tpr-global-nav');
+    const coachLink = document.createElement('a');
+    coachLink.href = '/coaches';
+    coachLink.className = isTpr ? 'tpr-nav-pill' : 'pvr-nav-pill';
+    coachLink.style.cssText = 'background:#0369a1; color:#e0f2fe !important; border:1px solid #38bdf8;';
+    coachLink.innerHTML = '🎓 HLV & Lớp Tập';
+
+    if (window.location.pathname.includes('/coaches')) {
+      coachLink.style.boxShadow = '0 0 0 2px #fff';
+    }
+
+    // Chèn ngay trước nút "Quản Trị Mod" (/admin) để bố cục cân đối nhất
+    const adminLink = navBar.querySelector('a[href="/admin"]');
+    if (adminLink) {
+      navBar.insertBefore(coachLink, adminLink);
+    } else {
+      navBar.appendChild(coachLink);
+    }
+  });
+})();
 </script>
 </body>
 </html>
