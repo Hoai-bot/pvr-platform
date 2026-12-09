@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PVR Club Ladder & Badges - Thang Thách Đấu CLB & Huy Hiệu Thành Tích Pickleball</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-gold: #facc15;
+      --accent-purple: #c084fc;
+      --accent-red: #ef4444;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 16px;
+    }
+    a { text-decoration: none; }
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    /* GLOBAL NAV PVR */
+    .pvr-global-nav {
+      width: 100%;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+    .pvr-nav-pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .pvr-nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .nav-home { background: #0f172a; color: #38bdf8 !important; border: 1px solid #38bdf8; }
+    .nav-ai { background: #facc15; color: #000 !important; }
+    .nav-hub { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff !important; }
+    .nav-coach { background: #0369a1; color: #e0f2fe !important; border: 1px solid #38bdf8; }
+    .nav-doubles { background: #064e3b; color: #6ee7b7 !important; border: 1px solid #10b981; }
+    .nav-athlete { background: #1e293b; color: #facc15 !important; border: 1px solid #facc15; }
+    .nav-ladder { background: #4c1d95; color: #f3e8ff !important; border: 1px solid #c084fc; box-shadow: 0 0 0 2px #fff; }
+
+    /* HERO */
+    .ladder-hero {
+      background: linear-gradient(135deg, #3b0764 0%, #0f172a 55%, #064e3b 100%);
+      border: 2px solid var(--accent-purple);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .ladder-hero h1 { font-size: 23px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .ladder-hero h1 span { color: var(--accent-gold); }
+    .ladder-hero p { font-size: 13px; color: #cbd5e1; max-width: 720px; margin: 0 auto 14px auto; }
+
+    /* SUB TABS */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .sub-tab-btn {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 13px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+
+    /* TOOLBAR */
+    .toolbar-box {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-input {
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-input:focus { border-color: var(--accent-purple); outline: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-challenge {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s;
+    }
+    .btn-challenge:hover { transform: scale(1.04); }
+
+    /* LADDER ROWS */
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .ladder-item {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ladder-item.top-1 { border: 2px solid var(--accent-gold); background: linear-gradient(90deg, rgba(250,204,21,0.12), #1e293b 45%); }
+    .ladder-item.top-2 { border-color: #cbd5e1; }
+    .ladder-item.top-3 { border-color: #f97316; }
+
+    .pos-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 1.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .top-1 .pos-circle { background: var(--accent-gold); color: #000; border-color: #fff; }
+    .top-2 .pos-circle { background: #e2e8f0; color: #000; border-color: #fff; }
+    .top-3 .pos-circle { background: #f97316; color: #fff; border-color: #fff; }
+
+    .mini-badges-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .badge-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(192, 132, 252, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+    }
+
+    /* ACTIVE CHALLENGES PANEL */
+    .challenge-box {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+    .ch-card {
+      background: #0f172a;
+      border: 1px dashed var(--accent-gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* BADGES SHOWCASE & PASSPORT CARD GENERATOR */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .trophy-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .trophy-card.unlocked {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, rgba(250,204,21,0.12), #1e293b);
+    }
+    .trophy-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .trophy-status {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .st-unlocked { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+    .st-locked { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid #475569; }
+
+    /* SOCIAL FLEX PASSPORT CARD */
+    .flex-card {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 55%, #3b0764 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 520px;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #1e293b;
+      border: 2px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px; }
+
+    #toast-msg {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 12px;
+      z-index: 999999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-msg"></div>
+
+  <div class="container">
+    <!-- GLOBAL NAV PVR -->
+    <nav class="pvr-global-nav">
+      <a href="/" class="pvr-nav-pill nav-home">🏠 Trang Chủ</a>
+      <a href="/ai-passport" class="pvr-nav-pill nav-ai">🚀 AI Chấm Trình</a>
+      <a href="/live-hub" class="pvr-nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
+      <a href="/coaches" class="pvr-nav-pill nav-coach">🎓 HLV & Lớp Tập</a>
+      <a href="/doubles" class="pvr-nav-pill nav-doubles">🤝 Ghép Cặp & Kèo Sân</a>
+      <a href="/athletes" class="pvr-nav-pill nav-athlete">🪪 Hồ Sơ & BXH VĐV</a>
+      <a href="/ladder" class="pvr-nav-pill nav-ladder">⚔️ Thang CLB & Huy Hiệu</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="ladder-hero">
+      <h1>⚔️ THANG THÁCH ĐẤU CLB & <span>HUY HIỆU THÀNH TÍCH PICKLEBALL</span></h1>
+      <p>
+        Hệ thống leo hạng nội bộ hàng tuần dành cho các CLB & Cụm sân Pickleball. Người xếp dưới có quyền gửi lời <strong>Thách Đấu (Challenge)</strong> người xếp trên tối đa 3 bậc để hoán đổi vị trí và mở khóa bộ sưu tập huy hiệu độc quyền!
+      </p>
+    </div>
+
+    <!-- 2 SUB-TABS -->
+    <div class="sub-tabs">
+      <button type="button" class="sub-tab-btn active" id="btnTabLadder" onclick="switchLadderTab('ladder')">
+        ⚔️ Bảng Thang Thách Đấu CLB (Club Ladder)
+      </button>
+      <button type="button" class="sub-tab-btn" id="btnTabBadges" onclick="switchLadderTab('badges')">
+        🏅 Bộ Sưu Tập Huy Hiệu & Thẻ Khoe Thành Tích
+      </button>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: BẢNG XẾP HẠNG THANG THÁCH ĐẤU CLB
+         ========================================================= -->
+    <div id="viewLadder">
+      <div class="toolbar-box">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
+          <label style="font-size:12px; font-weight:800; color:var(--accent-gold);">🏟️ Chọn CLB / Cụm Sân:</label>
+          <select id="clubLadderSelect" class="form-input" style="min-width:250px;" onchange="renderClubLadder()">
+            <option value="CLB_DA_LAT">CLB Pickleball Trung Tâm Đà Lạt (Lâm Đồng)</option>
+            <option value="CLB_DJOY_Q7">CLB Pickleball D-Joy Quận 7 (TP.HCM)</option>
+            <option value="CLB_MY_DINH">CLB Pickleball Mỹ Đình (Hà Nội)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" onclick="openJoinLadderModal()">
+          ➕ Ghi Danh Vào Thang CLB
+        </button>
+      </div>
+
+      <!-- KÈO THÁCH ĐẤU ĐANG DIỄN RA -->
+      <div class="challenge-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:14.5px; color:var(--accent-gold); font-weight:800;">🔥 KÈO THÁCH ĐẤU HOÁN ĐỔI HẠNG ĐANG CHỜ KẾT QUẢ</h3>
+          <span style="font-size:11px; color:var(--text-muted);">Thắng trận = Chiếm ngay thứ hạng đối thủ!</span>
+        </div>
+        <div id="activeChallengesList"></div>
+      </div>
+
+      <!-- DANH SÁCH THỨ HẠNG THANG CLB -->
+      <div class="ladder-list" id="clubLadderList"></div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: BỘ SƯU TẬP HUY HIỆU & THẺ FLEX MẠNG XÃ HỘI
+         ========================================================= -->
+    <div id="viewBadges" style="display:none;">
+      <div class="toolbar-box">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label style="font-size:12px; font-weight:800; color:var(--accent-blue);">🪪 Xem bộ huy hiệu của VĐV:</label>
+          <select id="badgeAthleteSelect" class="form-input" style="min-width:250px;" onchange="renderBadgesShowcase()"></select>
+        </div>
+        <button type="button" class="btn-primary" onclick="copyShareBadgeText()">
+          📤 Sao Chép Thẻ Thành Tích Khoe Zalo / FB
+        </button>
+      </div>
+
+      <!-- THẺ PASSPORT HUY HIỆU -->
+      <div class="flex-card" id="socialFlexCard"></div>
+
+      <!-- LƯỚI 6 HUY HIỆU THÀNH TÍCH PICKLEBALL -->
+      <div class="badges-grid" id="badgesShowcaseGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: GỬI LỜI THÁCH ĐẤU NGƯỜI XẾP TRÊN -->
+  <div class="modal-overlay" id="challengeModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">⚔️ GỬI LỜI THÁCH ĐẤU LEO THANG CLB</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="document.getElementById('challengeModal').style.display='none'">✕</button>
+      </div>
+
+      <div id="chDefenderInfo" style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px; font-size:12.5px; color:#cbd5e1; margin-bottom:12px;"></div>
+
+      <div class="form-group">
+        <label>Chọn người thách đấu (Xếp dưới tối đa 3 bậc) *</label>
+        <select id="chChallengerSelect" class="form-input" style="width:100%;"></select>
+      </div>
+
+      <div class="form-group">
+        <label>Thời gian & Sân hẹn đấu *</label>
+        <input type="text" id="chSchedule" class="form-input" style="width:100%;" placeholder="VD: 19:30 Thứ 5 tuần này tại Sân số 2">
+      </div>
+
+      <button type="button" class="btn-challenge" style="width:100%; justify-content:center; padding:12px; font-size:13px;" onclick="submitLadderChallenge()">
+        🔥 GỬI LỜI THÁCH ĐẤU CHÍNH THỨC
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GHI DANH VÀO THANG CLB -->
+  <div class="modal-overlay" id="joinLadderModal">
+    <div class="modal-box" style="border-color:var(--accent-green);">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:10px; margin-bottom:12px;">
+        <h4 style="color:#fff; font-size:15px;">➕ GHI DANH THAM GIA THANG CLB PICKLEBALL</h4>
+        <button type="button" style="background:#ef4444; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="document.getElementById('joinLadderModal').style.display='none'">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Họ và Tên VĐV *</label>
+        <input type="text" id="jnName" class="form-input" style="width:100%;" placeholder="VD: Nguyễn Văn B">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Mã PICK-ID *</label>
+          <input type="text" id="jnPickId" class="form-input" style="width:100%;" placeholder="NMC83H hoặc PICK-3907">
+        </div>
+        <div class="form-group">
+          <label>Điểm trình PVR *</label>
+          <input type="number" step="0.05" id="jnPvr" class="form-input" style="width:100%;" value="2.75">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>SĐT Zalo nhận kèo thách đấu *</label>
+        <input type="tel" id="jnPhone" class="form-input" style="width:100%;" placeholder="090xxxxxxx">
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="submitJoinLadder()">
+        🚀 XÁC NHẬN GHI DANH VÀO BẢNG THANG
+      </button>
+    </div>
+  </div>
+
+<script>
+  const GOOGLE_SCRIPT_BACKEND = 'https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec';
+
+  const ALL_BADGES_CATALOG = [
+    { id: 'STREAK_5', icon: '🔥', title: 'Chuỗi 5 Trận Bất Bại', desc: 'Thắng liên tiếp 5 trận giải đấu hoặc giao lưu xác thực' },
+    { id: 'KITCHEN_KING', icon: '👑', title: 'Vua Bếp Kitchen (Dink Master)', desc: 'Thắng trên 75% các pha đấu Dink bền tại khu vực Non-Volley Zone' },
+    { id: 'IRON_MAN', icon: '⚡', title: 'Tay Vợt Chăm Chỉ', desc: 'Check-in thi đấu & giao lưu tối thiểu 10 buổi trong tháng' },
+    { id: 'GIANT_KILLER', icon: '🗡️', title: 'Kẻ Diệt Khổng Lồ', desc: 'Đánh bại đối thủ xếp trên mình từ 2 bậc trở lên trên Thang CLB' },
+    { id: 'AI_MASTER', icon: '🤖', title: 'Chuẩn Kỹ Thuật AI', desc: 'Chỉ số Third-Shot Drop & Volley đạt chuẩn Biomechanics ≥ 85 điểm' },
+    { id: 'COURT_KING', icon: '🏆', title: 'Đương Kim Vô Địch CLB', desc: 'Giữ vững vị trí Hạng #1 trên Bảng Thang Thách Đấu CLB' }
+  ];
+
+  let CLUB_LADDERS = {
+    CLB_DA_LAT: [
+      { pickId: 'NMC83H', name: 'Hoài IC Đà Lạt', pvr: 2.74, wins: 15, losses: 5, streak: 5, phone: '0919853146', badges: ['COURT_KING', 'STREAK_5', 'KITCHEN_KING', 'IRON_MAN'] },
+      { pickId: 'PICK-9439-BNM', name: 'Bùi Nguyễn Minh Quân', pvr: 2.65, wins: 11, losses: 4, streak: 3, phone: '0869953561', badges: ['KITCHEN_KING', 'IRON_MAN'] },
+      { pickId: 'PICK-3907-TDH', name: 'Trần Đình Hùng', pvr: 2.58, wins: 9, losses: 5, streak: 2, phone: '0986042117', badges: ['GIANT_KILLER', 'AI_MASTER'] },
+      { pickId: 'VN-PRO-012', name: 'Trần Ngọc Quốc Vinh', pvr: 3.82, wins: 14, losses: 3, streak: 4, phone: '0901000112', badges: ['AI_MASTER', 'IRON_MAN'] }
+    ],
+    CLB_DJOY_Q7: [
+      { pickId: 'VN-PRO-001', name: 'Quang Dương', pvr: 4.35, wins: 18, losses: 1, streak: 8, phone: '0901000101', badges: ['COURT_KING', 'STREAK_5', 'KITCHEN_KING', 'AI_MASTER'] },
+      { pickId: 'VN-PRO-002', name: 'Trương Vinh Hiển', pvr: 4.18, wins: 15, losses: 3, streak: 3, phone: '0901000102', badges: ['KITCHEN_KING', 'IRON_MAN', 'AI_MASTER'] },
+      { pickId: 'VN-PRO-004', name: 'Phúc Huỳnh', pvr: 4.12, wins: 12, losses: 4, streak: 5, phone: '0901000104', badges: ['STREAK_5', 'GIANT_KILLER'] }
+    ],
+    CLB_MY_DINH: [
+      { pickId: 'VN-PRO-005', name: 'Trịnh Linh Giang', pvr: 4.08, wins: 14, losses: 2, streak: 6, phone: '0901000105', badges: ['COURT_KING', 'STREAK_5', 'KITCHEN_KING'] },
+      { pickId: 'VN-PRO-009', name: 'Nguyễn Anh Thắng (Thắng Cò)', pvr: 3.92, wins: 11, losses: 4, streak: 2, phone: '0901000109', badges: ['IRON_MAN', 'AI_MASTER'] }
+    ]
+  };
+
+  let ACTIVE_CHALLENGES = [
+    {
+      id: 'PK_CH_01',
+      clubKey: 'CLB_DA_LAT',
+      challengerId: 'PICK-3907-TDH',
+      challengerName: 'Trần Đình Hùng (Hạng #3)',
+      defenderId: 'NMC83H',
+      defenderName: 'Hoài IC Đà Lạt (Hạng #1)',
+      schedule: '19:30 Thứ 5 • Sân Pickleball Trung Tâm Đà Lạt'
+    }
+  ];
+
+  let targetDefenderIndex = -1;
+
+  function showToast(msg, isError = false) {
+    const el = document.getElementById('toast-msg');
+    el.innerText = msg;
+    el.style.background = isError ? '#ef4444' : '#10b981';
+    el.style.display = 'block';
+    clearTimeout(window._tTimer);
+    window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+
+  window.switchLadderTab = function(tab) {
+    const isLadder = tab === 'ladder';
+    document.getElementById('viewLadder').style.display = isLadder ? 'block' : 'none';
+    document.getElementById('viewBadges').style.display = isLadder ? 'none' : 'block';
+    document.getElementById('btnTabLadder').classList.toggle('active', isLadder);
+    document.getElementById('btnTabBadges').classList.toggle('active', !isLadder);
+    if (!isLadder) {
+      populateBadgeAthleteSelect();
+      renderBadgesShowcase();
+    }
+  };
+
+  window.renderClubLadder = function() {
+    const clubKey = document.getElementById('clubLadderSelect').value;
+    const list = CLUB_LADDERS[clubKey] || [];
+
+    const chBox = document.getElementById('activeChallengesList');
+    const clubChallenges = ACTIVE_CHALLENGES.filter(c => c.clubKey === clubKey);
+    if (clubChallenges.length === 0) {
+      chBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; margin-top:8px;">Chưa có kèo thách đấu nào đang diễn ra. Hãy bấm nút "⚔️ Thách Đấu" ở người xếp trên bạn!</div>`;
+    } else {
+      chBox.innerHTML = clubChallenges.map(c => `
+        <div class="ch-card">
+          <div style="font-size:12.5px;">
+            <div>⚔️ <strong style="color:#38bdf8;">${c.challengerName}</strong> thách đấu <strong style="color:#facc15;">${c.defenderName}</strong></div>
+            <div style="font-size:11px; color:#94a3b8; margin-top:3px;">⏰ ${c.schedule}</div>
+          </div>
+          <button type="button" class="btn-primary" onclick="resolveChallengeWin('${c.id}')">
+            🏆 Xác Nhận Người Thách Đấu Thắng (Hoán Đổi Hạng)
+          </button>
+        </div>
+      `).join('');
+    }
+
+    const container = document.getElementById('clubLadderList');
+    container.innerHTML = list.map((p, idx) => {
+      const rank = idx + 1;
+      const topCls = rank === 1 ? 'top-1' : (rank === 2 ? 'top-2' : (rank === 3 ? 'top-3' : ''));
+      const badgeChips = (p.badges || []).map(bId => {
+        const bObj = ALL_BADGES_CATALOG.find(x => x.id === bId);
+        return bObj ? `<span class="badge-chip">${bObj.icon} ${bObj.title}</span>` : '';
+      }).join('');
+
+      const canBeChallenged = idx > 0;
+      return `
+        <div class="ladder-item ${topCls}">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <div class="pos-circle">#${rank}</div>
+            <div>
+              <div style="font-size:15px; font-weight:800; color:#fff;">
+                ${p.name} <span style="font-size:11px; color:#facc15;">(${p.pickId})</span>
+              </div>
+              <div style="font-size:11.5px; color:#94a3b8;">
+                Trình: <strong style="color:#10b981;">${p.pvr.toFixed(2)} PVR</strong> • Thành tích CLB: <strong>${p.wins}W - ${p.losses}L</strong> • Chuỗi thắng: <strong style="color:#38bdf8;">${p.streak} trận</strong>
+              </div>
+              <div class="mini-badges-row">${badgeChips}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center;">
+            ${canBeChallenged
+              ? `<button type="button" class="btn-challenge" onclick="openChallengeModal(${idx})">⚔️ Thách Đấu Hạng #${rank}</button>`
+              : `<span style="font-size:11px; font-weight:800; color:var(--accent-gold); padding:6px 10px; background:rgba(250,204,21,0.14); border-radius:8px;">👑 Đương Kim Số 1 CLB</span>`}
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.openChallengeModal = function(defenderIdx) {
+    const clubKey = document.getElementById('clubLadderSelect').value;
+    const list = CLUB_LADDERS[clubKey] || [];
+    const defender = list[defenderIdx];
+    if (!defender) return;
+
+    targetDefenderIndex = defenderIdx;
+    document.getElementById('chDefenderInfo').innerHTML = `
+      🎯 <strong>Mục tiêu thách đấu:</strong> Hạng #${defenderIdx + 1} — <strong style="color:#facc15;">${defender.name}</strong> (${defender.pvr.toFixed(2)} PVR)
+    `;
+
+    const eligibleChallengers = list.slice(defenderIdx + 1, defenderIdx + 4);
+    const sel = document.getElementById('chChallengerSelect');
+    if (eligibleChallengers.length === 0) {
+      sel.innerHTML = `<option value="">Không có VĐV nào xếp dưới trong phạm vi 3 bậc</option>`;
+    } else {
+      sel.innerHTML = eligibleChallengers.map((c, offset) => {
+        const cRank = defenderIdx + 2 + offset;
+        return `<option value="${c.pickId}">Hạng #${cRank} — ${c.name} (${c.pvr.toFixed(2)} PVR)</option>`;
+      }).join('');
+    }
+
+    document.getElementById('challengeModal').style.display = 'flex';
+  };
+
+  window.submitLadderChallenge = function() {
+    const clubKey = document.getElementById('clubLadderSelect').value;
+    const list = CLUB_LADDERS[clubKey] || [];
+    const defender = list[targetDefenderIndex];
+    const challengerId = document.getElementById('chChallengerSelect').value;
+    const schedule = document.getElementById('chSchedule').value.trim();
+
+    if (!defender || !challengerId || !schedule) {
+      showToast('⚠️ Vui lòng chọn người thách đấu và thời gian hẹn đấu!', true);
+      return;
+    }
+
+    const chIdx = list.findIndex(x => x.pickId === challengerId);
+    const challenger = list[chIdx];
+
+    const newChallenge = {
+      id: `PK_CH_${Date.now().toString().slice(-5)}`,
+      clubKey,
+      challengerId: challenger.pickId,
+      challengerName: `${challenger.name} (Hạng #${chIdx + 1})`,
+      defenderId: defender.pickId,
+      defenderName: `${defender.name} (Hạng #${targetDefenderIndex + 1})`,
+      schedule
+    };
+
+    ACTIVE_CHALLENGES.unshift(newChallenge);
+
+    fetch(GOOGLE_SCRIPT_BACKEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'createLadderChallenge', ...newChallenge })
+    }).catch(() => {});
+
+    document.getElementById('challengeModal').style.display = 'none';
+    renderClubLadder();
+    showToast(`⚔️ Đã phát lời thách đấu tới ${defender.name}!`);
+  };
+
+  window.resolveChallengeWin = function(challengeId) {
+    const cIndex = ACTIVE_CHALLENGES.findIndex(x => x.id === challengeId);
+    if (cIndex === -1) return;
+
+    const ch = ACTIVE_CHALLENGES[cIndex];
+    const list = CLUB_LADDERS[ch.clubKey] || [];
+    const winIdx = list.findIndex(x => x.pickId === ch.challengerId);
+    const loseIdx = list.findIndex(x => x.pickId === ch.defenderId);
+
+    if (winIdx > -1 && loseIdx > -1 && winIdx > loseIdx) {
+      const winnerObj = list[winIdx];
+      const loserObj = list[loseIdx];
+      const jump = winIdx - loseIdx;
+
+      winnerObj.wins += 1;
+      winnerObj.streak += 1;
+      winnerObj.pvr = +(winnerObj.pvr + 0.02).toFixed(2);
+      if (jump >= 2 && !winnerObj.badges.includes('GIANT_KILLER')) {
+        winnerObj.badges.push('GIANT_KILLER');
+      }
+      if (loseIdx === 0 && !winnerObj.badges.includes('COURT_KING')) {
+        winnerObj.badges.push('COURT_KING');
+      }
+
+      loserObj.losses += 1;
+      loserObj.streak = 0;
+
+      list.splice(winIdx, 1);
+      list.splice(loseIdx, 0, winnerObj);
+    }
+
+    ACTIVE_CHALLENGES.splice(cIndex, 1);
+    renderClubLadder();
+    showToast('🏆 Đã cập nhật kết quả! Người thách đấu đã chiếm vị trí mới trên Thang CLB.');
+  };
+
+  window.openJoinLadderModal = function() {
+    document.getElementById('joinLadderModal').style.display = 'flex';
+  };
+
+  window.submitJoinLadder = function() {
+    const clubKey = document.getElementById('clubLadderSelect').value;
+    const name = document.getElementById('jnName').value.trim();
+    const pickId = document.getElementById('jnPickId').value.trim().toUpperCase();
+    const pvr = parseFloat(document.getElementById('jnPvr').value) || 2.55;
+    const phone = document.getElementById('jnPhone').value.trim();
+
+    if (!name || !pickId || phone.length < 9) {
+      showToast('⚠️ Vui lòng nhập đầy đủ Tên, mã PICK-ID và SĐT Zalo!', true);
+      return;
+    }
+
+    CLUB_LADDERS[clubKey].push({
+      pickId,
+      name,
+      pvr,
+      wins: 0,
+      losses: 0,
+      streak: 0,
+      phone,
+      badges: ['IRON_MAN']
+    });
+
+    document.getElementById('joinLadderModal').style.display = 'none';
+    renderClubLadder();
+    showToast(`🎉 Chào mừng ${name} gia nhập Bảng Thang CLB Pickleball!`);
+  };
+
+  function populateBadgeAthleteSelect() {
+    const sel = document.getElementById('badgeAthleteSelect');
+    const allMembers = Object.values(CLUB_LADDERS).flat();
+    sel.innerHTML = allMembers.map(m => `<option value="${m.pickId}">${m.name} (${m.pickId}) • ${m.pvr.toFixed(2)} PVR</option>`).join('');
+  }
+
+  window.renderBadgesShowcase = function() {
+    const selectedId = document.getElementById('badgeAthleteSelect').value;
+    const allMembers = Object.values(CLUB_LADDERS).flat();
+    const ath = allMembers.find(m => m.pickId === selectedId) || allMembers[0];
+    if (!ath) return;
+
+    const unlockedList = ath.badges || [];
+    const unlockedBadgesHtml = unlockedList.map(bId => {
+      const b = ALL_BADGES_CATALOG.find(x => x.id === bId);
+      return b ? `<span style="background:rgba(250,204,21,0.2); border:1px solid #facc15; color:#facc15; font-size:11px; font-weight:800; padding:4px 10px; border-radius:12px;">${b.icon} ${b.title}</span>` : '';
+    }).join('');
+
+    document.getElementById('socialFlexCard').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="background:#facc15; color:#000; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:10px;">🪪 PVR PICKLEBALL PASSPORT</span>
+        <span style="font-size:11.5px; font-weight:800; color:#38bdf8;">${ath.pickId}</span>
+      </div>
+      <h2 style="font-size:21px; font-weight:800; color:#fff; margin-bottom:4px;">${ath.name}</h2>
+      <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
+        Trình độ xác thực: <strong style="color:#10b981; font-size:16px;">${ath.pvr.toFixed(2)} PVR</strong> • Thành tích: <strong>${ath.wins} Thắng / ${ath.losses} Thua</strong>
+      </div>
+      <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:6px;">🏅 HUY HIỆU ĐÃ MỞ KHÓA (${unlockedList.length}/${ALL_BADGES_CATALOG.length}):</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        ${unlockedBadgesHtml || '<span style="color:#94a3b8; font-size:12px;">Chưa mở khóa huy hiệu nào</span>'}
+      </div>
+    `;
+
+    document.getElementById('badgesShowcaseGrid').innerHTML = ALL_BADGES_CATALOG.map(b => {
+      const isUnlocked = unlockedList.includes(b.id);
+      return `
+        <div class="trophy-card ${isUnlocked ? 'unlocked' : ''}">
+          <div class="trophy-icon">${b.icon}</div>
+          <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:4px;">${b.title}</div>
+          <div style="font-size:11.5px; color:#94a3b8;">${b.desc}</div>
+          <div>
+            ${isUnlocked
+              ? `<span class="trophy-status st-unlocked">✅ Đã Sở Hữu</span>`
+              : `<span class="trophy-status st-locked">🔒 Chưa Mở Khóa</span>`}
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.copyShareBadgeText = function() {
+    const selectedId = document.getElementById('badgeAthleteSelect').value;
+    const allMembers = Object.values(CLUB_LADDERS).flat();
+    const ath = allMembers.find(m => m.pickId === selectedId) || allMembers[0];
+    if (!ath) return;
+
+    const badgeNames = (ath.badges || []).map(id => {
+      const b = ALL_BADGES_CATALOG.find(x => x.id === id);
+      return b ? `${b.icon} ${b.title}` : '';
+    }).filter(Boolean).join(', ');
+
+    const shareMsg = `🏓 HỒ SƠ VĐV PICKLEBALL PVR (${ath.pickId})\n👤 VĐV: ${ath.name} | Trình độ: ${ath.pvr.toFixed(2)} PVR\n🏅 Huy hiệu đạt được: ${badgeNames}\n👉 Xem BXH & Thách đấu CLB tại: ${window.location.origin}/ladder`;
+    navigator.clipboard.writeText(shareMsg).then(() => {
+      showToast('📋 Đã sao chép thẻ thành tích! Bạn có thể dán ngay lên Zalo hoặc Facebook.');
+    }).catch(() => {
+      showToast('⚠️ Trình duyệt chưa cho phép sao chép tự động.', true);
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderClubLadder();
+  });
+</script>
+</body>
+</html>
