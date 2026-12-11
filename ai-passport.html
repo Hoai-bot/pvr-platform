@@ -799,18 +799,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v17") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v18") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v17") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v18") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v17", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v18", JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -878,7 +878,7 @@
       // Công thức quy đổi chuẩn PVNA/DUPR (Đã hiệu chuẩn chính xác)
       const compNum = bioData.bioScore;
       const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0));
-      const curvedBio = Math.pow(normBio, 0.94);
+      const curvedBio = Math.pow(normBio, 1.18);
       const genderBase = selectedValues.gender === "Nữ" ? 2.10 : 2.55;
       let pvrRating = genderBase + curvedBio * 1.25;
 
