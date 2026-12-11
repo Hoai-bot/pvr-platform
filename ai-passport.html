@@ -1442,7 +1442,7 @@
         false
       );
 
-      clientMeasuredBio = await analyzeLocalVideoBiomechanics(uploadFile, selectedValues.court_pos);
+      const fKey = `pvr_bio_${uploadFile.name}_${uploadFile.size}_${uploadFile.lastModified}_${selectedValues.court_pos}`; const cachedBio = sessionStorage.getItem(fKey); if (cachedBio) { clientMeasuredBio = JSON.parse(cachedBio); } else { clientMeasuredBio = await analyzeLocalVideoBiomechanics(uploadFile, selectedValues.court_pos); if (clientMeasuredBio && clientMeasuredBio.measured) sessionStorage.setItem(fKey, JSON.stringify(clientMeasuredBio)); }
       if (clientMeasuredBio && clientMeasuredBio.error) {
         showInlineStatus(`⚠️ ${clientMeasuredBio.error}`, true);
         btn.disabled = false;
@@ -1620,15 +1620,15 @@
     // UNIVERSAL PVR RATING ENGINE V11 (CHẤM ĐỘC LẬP TỪ BIOMECHANICS + TRẬN THẬT)
     // Loại bỏ hoàn toàn hạng tự khai khỏi công thức tính điểm để chống tự thổi phồng
     // =========================================================================
-    const normBio = Math.max(0, Math.min(1, (compNum - 35.0) / 55.0));
+    const normBio = Math.max(0, Math.min(1, (compNum - 38.0) / 62.0));
     const curvedBio = Math.pow(normBio, 1.16);
     const skillPvr = isFemaleAi
       ? (2.10 + curvedBio * 1.45)
-      : (2.62 + curvedBio * 1.38);
+      : (2.55 + curvedBio * 1.25);
 
     let finalScore = skillPvr;
     if (totalInput > 0) {
-      const rateDelta = (winRate - 0.50) * 0.80;
+      const rateDelta = (winRate - 0.50) * 1.45;
       const expBonus = Math.min(0.06, (totalInput / 200) * 0.06);
       const matchWeight = Math.min(0.55, totalInput / (totalInput + 25));
       finalScore = skillPvr + (rateDelta + expBonus) * matchWeight;
@@ -1933,6 +1933,7 @@
 </script>
 </body>
 </html>
+
 
 
 
