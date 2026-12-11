@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PVR AI Passport • Pickleball Verified Rating Engine V12</title>
+  <title>PVR AI Passport • Pickleball Verified Rating Engine V13</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -96,6 +96,37 @@
       display: none; margin-top: 10px; border-radius: 10px; overflow: hidden;
       border: 1px solid var(--blue); background: #000;
     }
+    
+    .wardrobe-section {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .pill-custom-btn {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px dashed rgba(245, 158, 11, 0.65);
+      color: #fcd34d;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-custom-btn.active {
+      background: rgba(245, 158, 11, 0.28);
+      border-style: solid;
+      color: #fff;
+    }
+    .custom-input-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+    .custom-input-wrap.show {
+      display: block;
+    }
+
     .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill {
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
@@ -180,7 +211,7 @@
 <div class="container">
   <div class="topbar">
     <div class="brand">
-      <span class="brand-badge">PVR V12</span>
+      <span class="brand-badge">PVR V13</span>
       <div>
         <div class="brand-title">PICKLEBALL AI PASSPORT</div>
         <div class="brand-sub">Hệ thống kiểm định trình độ độc lập • Chuẩn PVNA / DUPR</div>
@@ -281,24 +312,87 @@
         </div>
       </div>
 
-      <div class="grid-3">
+
+      <div class="wardrobe-section">
         <div class="field-group">
-          <label class="field-label">Màu Áo</label>
-          <input type="text" id="shirtColor" value="Áo Trắng" />
+          <label class="field-label">3. Màu Áo Thi Đấu *</label>
+          <div class="pill-group" data-group="shirt">
+            <div class="pill active" data-val="Áo Trắng">Áo Trắng</div>
+            <div class="pill" data-val="Áo Đen">Áo Đen</div>
+            <div class="pill" data-val="Áo Xanh Dương">Áo Xanh Dương</div>
+            <div class="pill" data-val="Áo Đỏ / Cam">Áo Đỏ / Cam</div>
+            <div class="pill" data-val="Áo Vàng / Neon">Áo Vàng / Neon</div>
+            <button type="button" class="pill-custom-btn" onclick="toggleCustomPill('shirt', this)">✏️ + Tự Nhập Khác</button>
+          </div>
+          <div id="custom_shirt_wrap" class="custom-input-wrap">
+            <input type="text" id="custom_shirt_input" placeholder="Nhập chi tiết màu áo / họa tiết (VD: Áo đồng phục xanh sọc trắng số 12)..." oninput="syncCustomPillValue('shirt')" />
+          </div>
         </div>
+
         <div class="field-group">
-          <label class="field-label">Màu Quần / Váy</label>
-          <input type="text" id="pantsColor" value="Quần Đen" />
+          <label class="field-label">4. Màu Quần / Váy Thi Đấu *</label>
+          <div class="pill-group" data-group="pants">
+            <div class="pill active" data-val="Quần Đen">Quần Đen</div>
+            <div class="pill" data-val="Quần Trắng">Quần Trắng</div>
+            <div class="pill" data-val="Quần Xanh">Quần Xanh</div>
+            <div class="pill" data-val="Váy Trắng">Váy Trắng</div>
+            <div class="pill" data-val="Váy Đen">Váy Đen</div>
+            <button type="button" class="pill-custom-btn" onclick="toggleCustomPill('pants', this)">✏️ + Tự Nhập Khác</button>
+          </div>
+          <div id="custom_pants_wrap" class="custom-input-wrap">
+            <input type="text" id="custom_pants_input" placeholder="Nhập chi tiết màu quần / váy..." oninput="syncCustomPillValue('pants')" />
+          </div>
         </div>
+
         <div class="field-group">
-          <label class="field-label">Thể Hình</label>
-          <select id="bodyType">
-            <option value="Thể Thao / Cân Đối">Thể Thao / Cân Đối</option>
-            <option value="Thon Gọn / Cao">Thon Gọn / Cao</option>
-            <option value="Đậm Người / Đầy Đặn">Đậm Người / Đầy Đặn</option>
-          </select>
+          <label class="field-label">5. Màu Giày Thi Đấu *</label>
+          <div class="pill-group" data-group="shoes">
+            <div class="pill active" data-val="Giày Trắng">Giày Trắng</div>
+            <div class="pill" data-val="Giày Đen">Giày Đen</div>
+            <div class="pill" data-val="Giày Đỏ / Cam">Giày Đỏ / Cam</div>
+            <div class="pill" data-val="Giày Xanh / Neon">Giày Xanh / Neon</div>
+            <button type="button" class="pill-custom-btn" onclick="toggleCustomPill('shoes', this)">✏️ + Tự Nhập Khác</button>
+          </div>
+          <div id="custom_shoes_wrap" class="custom-input-wrap">
+            <input type="text" id="custom_shoes_input" placeholder="Nhập màu giày / tất nổi bật (VD: Giày trắng đế hồng, tất cao cổ đen)..." oninput="syncCustomPillValue('shoes')" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">6. Mũ / Nón / Phụ Kiện Phân Biệt Đồng Phục *</label>
+          <div class="pill-group" data-group="accessory">
+            <div class="pill active" data-val="Không Đội Mũ">Không Đội Mũ</div>
+            <div class="pill" data-val="Mũ Lưỡi Trai Trắng">Mũ Lưỡi Trai Trắng</div>
+            <div class="pill" data-val="Mũ Lưỡi Trai Đen">Mũ Lưỡi Trai Đen</div>
+            <div class="pill" data-val="Mũ Nửa Đầu (Visor)">Mũ Nửa Đầu (Visor)</div>
+            <div class="pill" data-val="Băng Đô / Băng Cổ Tay">Băng Đô / Băng Cổ Tay</div>
+            <button type="button" class="pill-custom-btn" onclick="toggleCustomPill('accessory', this)">✏️ + Tự Nhập Khác</button>
+          </div>
+          <div id="custom_accessory_wrap" class="custom-input-wrap">
+            <input type="text" id="custom_accessory_input" placeholder="Nhập phụ kiện riêng (VD: Đeo kính cận, băng đầu gối trái, bọc cổ tay đỏ)..." oninput="syncCustomPillValue('accessory')" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">7. Thể Hình / Dáng Người (Body Type) *</label>
+          <div class="pill-group" data-group="body_type">
+            <div class="pill active" data-val="Thể Thao / Cân Đối">Thể Thao / Cân Đối</div>
+            <div class="pill" data-val="Thon Gọn / Cao">Thon Gọn / Cao</div>
+            <div class="pill" data-val="Trung Bình">Trung Bình</div>
+            <div class="pill" data-val="Đậm Người / Đầy Đặn">Đậm Người / Đầy Đặn</div>
+            <button type="button" class="pill-custom-btn" onclick="toggleCustomPill('body_type', this)">✏️ + Tự Nhập Khác</button>
+          </div>
+          <div id="custom_body_type_wrap" class="custom-input-wrap">
+            <input type="text" id="custom_body_type_input" placeholder="Nhập mô tả vóc dáng (VD: Cao 1m78, tóc buộc đuôi ngựa)..." oninput="syncCustomPillValue('body_type')" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">8. Dấu Hiệu Phân Biệt Riêng (Khi Mặc Đồng Phục Đồng Đội Giống Nhau)</label>
+          <input type="text" id="teamDistinctionInput" placeholder="VD: Áo số 09, đeo kính trắng, cầm vợt viền đỏ, đứng giao bóng đầu tiên..." />
         </div>
       </div>
+
 
       <div class="dropzone" onclick="document.getElementById('videoFileInput').click()">
         <div style="font-size:24px;margin-bottom:6px;">🎬</div>
@@ -341,7 +435,7 @@
     <!-- THẺ PASSPORT KẾT QUẢ -->
     <div id="passportCard">
       <div id="resBadgeTier" class="badge-tier badge-blue">🔵 TICK XANH • AI VERIFIED</div>
-      <div id="resSubHeadline" style="font-size:12px;color:#cbd5e1;margin-bottom:4px;">Xác thực sinh học AI Độc Lập V12</div>
+      <div id="resSubHeadline" style="font-size:12px;color:#cbd5e1;margin-bottom:4px;">Xác thực sinh học AI Độc Lập V13</div>
 
       <div class="score-hero">
         <div>
@@ -427,14 +521,41 @@
   const selectedValues = {
     gender: "Nam",
     handedness: "Tay Phải",
-    court_pos: "Sân Gần - Bên Trái"
+    court_pos: "Sân Gần - Bên Trái",
+    shirt: "Áo Trắng",
+    pants: "Quần Đen",
+    shoes: "Giày Trắng",
+    accessory: "Không Đội Mũ",
+    body_type: "Thể Thao / Cân Đối"
   };
+  function toggleCustomPill(groupKey, btnEl) {
+    const group = document.querySelector(`.pill-group[data-group="${groupKey}"]`);
+    if (group) {
+      group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${key}_wrap`); if (cw) cw.classList.remove("show");
+    }
+    btnEl.classList.add("active");
+    const wrap = document.getElementById(`custom_${groupKey}_wrap`);
+    const inp = document.getElementById(`custom_${groupKey}_input`);
+    if (wrap) wrap.classList.add("show");
+    if (inp) {
+      inp.focus();
+      if (inp.value.trim()) selectedValues[groupKey] = inp.value.trim();
+    }
+  }
+
+  function syncCustomPillValue(groupKey) {
+    const inp = document.getElementById(`custom_${groupKey}_input`);
+    if (inp && inp.value.trim()) {
+      selectedValues[groupKey] = inp.value.trim();
+    }
+  }
+
 
   document.querySelectorAll(".pill-group").forEach(group => {
     const key = group.dataset.group;
     group.querySelectorAll(".pill").forEach(pill => {
       pill.addEventListener("click", () => {
-        group.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${key}_wrap`); if (cw) cw.classList.remove("show");
         pill.classList.add("active");
         selectedValues[key] = pill.dataset.val;
       });
@@ -834,8 +955,10 @@
       const maskedPhone = phone ? `${phone.slice(0,4)}***${phone.slice(-3)}` : "Chưa liên kết SĐT";
       const maskedCccd = `${cccd.slice(0,4)}****${cccd.slice(-4)}`;
       document.getElementById("resAthleteName").innerText = `${name} (${maskedCccd})`;
+      const extraNote = document.getElementById("teamDistinctionInput").value.trim();
       document.getElementById("resAthleteDesc").innerText =
-        `${selectedValues.gender} | ${selectedValues.handedness} | ${selectedValues.court_pos} | ${document.getElementById("shirtColor").value} | ${document.getElementById("pantsColor").value} | ${document.getElementById("bodyType").value}` +
+        `${selectedValues.gender} | ${selectedValues.handedness} | ${selectedValues.court_pos} | ${selectedValues.shirt} | ${selectedValues.pants} | ${selectedValues.shoes} | ${selectedValues.accessory} | ${selectedValues.body_type}` +
+        (extraNote ? ` | Ghi chú: ${extraNote}` : "") +
         (birthYear ? ` | Năm sinh: ${birthYear}` : "") +
         ` | Zalo: ${maskedPhone}`;
 
