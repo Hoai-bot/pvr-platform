@@ -531,7 +531,7 @@
   function toggleCustomPill(groupKey, btnEl) {
     const group = document.querySelector(`.pill-group[data-group="${groupKey}"]`);
     if (group) {
-      group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${key}_wrap`); if (cw) cw.classList.remove("show");
+      group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${groupKey}_wrap`); if (cw) cw.classList.remove("show");
     }
     btnEl.classList.add("active");
     const wrap = document.getElementById(`custom_${groupKey}_wrap`);
@@ -555,7 +555,7 @@
     const key = group.dataset.group;
     group.querySelectorAll(".pill").forEach(pill => {
       pill.addEventListener("click", () => {
-        group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${key}_wrap`); if (cw) cw.classList.remove("show");
+        group.querySelectorAll(".pill, .pill-custom-btn").forEach(p => p.classList.remove("active")); const cw = document.getElementById(`custom_${groupKey}_wrap`); if (cw) cw.classList.remove("show");
         pill.classList.add("active");
         selectedValues[key] = pill.dataset.val;
       });
