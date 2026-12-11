@@ -484,7 +484,7 @@
 
     .pvr-global-nav {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto 16px auto;
       display: flex;
       justify-content: center;
@@ -498,7 +498,7 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.25);
     }
     .pvr-nav-pill {
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 20px;
       font-size: 11.5px;
       font-weight: 800;
@@ -522,9 +522,13 @@
   <nav class="pvr-global-nav">
     <a href="/" class="pvr-nav-pill nav-home">🏠 Trang Chủ</a>
     <a href="/live-hub" class="pvr-nav-pill nav-hub">🏟️ Sân Đấu & VAR</a>
+    <a href="/coaches" class="pvr-nav-pill" style="background:#0369a1; color:#e0f2fe !important; border-color:#38bdf8;">🎓 HLV & Lớp Tập</a>
     <a href="/events" class="pvr-nav-pill nav-events">📅 Sự Kiện & Ảnh Giải</a>
     <a href="/doubles" class="pvr-nav-pill nav-doubles">🤝 Ghép Cặp Đôi</a>
     <a href="/athletes" class="pvr-nav-pill" style="background:#1e293b; color:#facc15 !important; border-color:#facc15;">🪪 Hồ Sơ & BXH VĐV</a>
+    <a href="/ladder" class="pvr-nav-pill" style="background:#4c1d95; color:#f3e8ff !important; border-color:#c084fc;">⚔️ Thang CLB & Huy Hiệu</a>
+    <a href="/timeline" class="pvr-nav-pill" style="background:linear-gradient(135deg, #059669, #0284c7); color:#fff !important; border-color:#a3e635;">📈 Tiến Độ & Highlight</a>
+    <a href="/gear" class="pvr-nav-pill" style="background:linear-gradient(135deg, #ea580c, #eab308); color:#000 !important; border-color:#fff;">🛍️ Chợ Dụng Cụ</a>
     <a href="/admin" class="pvr-nav-pill nav-admin">🛡️ Quản Trị Mod</a>
   </nav>
 
@@ -565,8 +569,8 @@
           ✔ PVR PARTNER VERIFIED
         </span>
       </div>
-      <div class="card-subtitle" data-vi="AI phân tích động học cơ thể (Biomechanics) từng khung hình và đồng bộ trực tiếp vào hồ sơ căn cước SHA-256 PICK-ID." data-en="AI analyzes frame-by-frame biomechanics and syncs directly to your SHA-256 encrypted PICK-ID profile.">
-        AI phân tích động học cơ thể (Biomechanics) từng khung hình và đồng bộ trực tiếp vào hồ sơ căn cước SHA-256 PICK-ID.
+      <div class="card-subtitle" data-vi="AI phân tích động học cơ thể (Biomechanics) độc lập từng khung hình, đồng bộ vào Athletes_Master và biểu đồ tiến bộ Rating_Timeline." data-en="AI independently analyzes frame-by-frame biomechanics, syncing to Athletes_Master and Rating_Timeline.">
+        AI phân tích động học cơ thể (Biomechanics) độc lập từng khung hình, đồng bộ vào Athletes_Master và biểu đồ tiến bộ Rating_Timeline.
       </div>
 
       <button type="button" class="guide-banner-btn" onclick="openRecordingGuideModal()">
@@ -715,16 +719,16 @@
           </div>
         </div>
 
-        <!-- 8. Hạng & Tỷ lệ thắng -->
+        <!-- 8. Hạng dự kiến & Tỷ lệ thắng -->
         <div class="form-group grid-2">
           <div>
-            <label id="tierSelectLabel" data-vi="Hạng Đăng Ký Giải (Chuẩn Nam):" data-en="Register Tier (Male Standard):">Hạng Đăng Ký Giải (Chuẩn Nam):</label>
+            <label id="tierSelectLabel" data-vi="Hạng Dự Kiến Đăng Ký Giải (Đối soát vượt trình):" data-en="Target Tier (Eligibility Check):">Hạng Dự Kiến Đăng Ký Giải (Đối soát vượt trình):</label>
             <select id="player_tier" class="form-control">
-              <option value="beginner" data-vi="Newbie Nam (2.50 – 2.65 PVR • DUPR 3.15 – 3.45)" data-en="Male Newbie (2.50 – 2.65 PVR • DUPR 3.15 – 3.45)">Newbie Nam (2.50 – 2.65 PVR • DUPR 3.15 – 3.45)</option>
-              <option value="social" data-vi="Trung bình / Khá Nam (2.70 – 2.99 PVR • DUPR 3.55 – 4.05)" data-en="Male Intermediate (2.70 – 2.99 PVR • DUPR 3.55 – 4.05)">Trung bình / Khá Nam (2.70 – 2.99 PVR • DUPR 3.55 – 4.05)</option>
-              <option value="intermediate" selected data-vi="Nâng cao / Trình cao (3.00 – 3.25 PVR • DUPR 4.25 – 4.65)" data-en="Advanced (3.00 – 3.25 PVR • DUPR 4.25 – 4.65)">Nâng cao / Trình cao (3.00 – 3.25 PVR • DUPR 4.25 – 4.65)</option>
-              <option value="semi_pro" data-vi="Bán chuyên / Top Amateur (3.26 – 3.55 PVR • DUPR 4.70 – 5.25)" data-en="Top Amateur (3.26 – 3.55 PVR • DUPR 4.70 – 5.25)">Bán chuyên / Top Amateur (3.26 – 3.55 PVR • DUPR 4.70 – 5.25)</option>
-              <option value="pro" data-vi="Chuyên nghiệp VN / Pro (3.56+ PVR • DUPR 5.30+)" data-en="VN Pro (3.56+ PVR • DUPR 5.30+)">Chuyên nghiệp VN / Pro (3.56+ PVR • DUPR 5.30+)</option>
+              <option value="beginner" data-vi="Newbie Nam (Trần ≤ 2.65 PVR)" data-en="Male Newbie (Cap ≤ 2.65 PVR)">Newbie Nam (Trần ≤ 2.65 PVR)</option>
+              <option value="social" data-vi="Trung bình / Khá Nam (Trần ≤ 2.99 PVR)" data-en="Male Intermediate (Cap ≤ 2.99 PVR)">Trung bình / Khá Nam (Trần ≤ 2.99 PVR)</option>
+              <option value="intermediate" selected data-vi="Nâng cao / Trình cao (Trần ≤ 3.25 PVR)" data-en="Advanced (Cap ≤ 3.25 PVR)">Nâng cao / Trình cao (Trần ≤ 3.25 PVR)</option>
+              <option value="semi_pro" data-vi="Bán chuyên / Top Amateur (Trần ≤ 3.55 PVR)" data-en="Top Amateur (Cap ≤ 3.55 PVR)">Bán chuyên / Top Amateur (Trần ≤ 3.55 PVR)</option>
+              <option value="pro" data-vi="Chuyên nghiệp VN / Pro (Không giới hạn)" data-en="VN Pro (Uncapped)">Chuyên nghiệp VN / Pro (Không giới hạn)</option>
             </select>
           </div>
           <div>
@@ -736,8 +740,8 @@
           </div>
         </div>
 
-        <button type="button" class="btn-submit" id="btnSubmit" data-vi="🚀 KIỂM ĐỊNH RATING PVR & CẤP PICK-ID" data-en="🚀 VERIFY PVR RATING & ISSUE PICK-ID">
-          🚀 KIỂM ĐỊNH RATING PVR & CẤP PICK-ID
+        <button type="button" class="btn-submit" id="btnSubmit" data-vi="🚀 KIỂM ĐỊNH ĐỘC LẬP RATING PVR & CẤP PICK-ID" data-en="🚀 INDEPENDENT PVR AUDIT & ISSUE PICK-ID">
+          🚀 KIỂM ĐỊNH ĐỘC LẬP RATING PVR & CẤP PICK-ID
         </button>
       </div>
     </div>
@@ -760,7 +764,7 @@
           </div>
           <div style="display:flex; align-items:center; margin-top:6px; flex-wrap:wrap; gap:4px;">
             <h3 style="margin:0; color:var(--accent-gold); font-size:24px;" id="resRating">3.10 PVR</h3>
-            <span class="dupr-badge" id="resDupr">DUPR 4.15</span><span class="dupr-badge" id="resSc" style="background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid #38bdf8;">SC 2.90</span>
+            <span class="dupr-badge" id="resDupr">DUPR 4.15</span><span class="dupr-badge" id="resSc" style="background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid #38bdf8;">SC 3.00</span>
           </div>
           <div style="font-size:11px; color:#10b981; font-weight:700; margin-top:4px;" id="resFloorLock">
             🛡️ Khóa sàn chống rửa điểm: 2.95 PVR • Hiệu lực 90 ngày
@@ -811,16 +815,19 @@
         <div class="qr-container" id="qrContainer"></div>
         <div>
           <div style="font-weight:800; color:var(--accent-gold); font-size:13px;" id="resPlayerId">PICK-ID: PICK-VERIFIED</div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:4px; line-height:1.4;" data-vi="Chữ ký số niêm phong kiểm định PVR (Pickleball Verified Rating). Quét mã QR để đối soát thực địa tại giải." data-en="Digitally sealed by PVR (Pickleball Verified Rating). Scan QR to verify on court.">
-            Chữ ký số niêm phong kiểm định PVR (Pickleball Verified Rating). Quét mã QR để đối soát thực địa tại giải.
+          <div style="font-size:11px; color:#cbd5e1; margin-top:4px; line-height:1.4;" data-vi="Chữ ký số niêm phong kiểm định PVR (Pickleball Verified Rating) & đồng bộ Progress Timeline." data-en="Digitally sealed by PVR & synced to Progress Timeline.">
+            Chữ ký số niêm phong kiểm định PVR (Pickleball Verified Rating) & đồng bộ Progress Timeline.
           </div>
         </div>
       </div>
 
       <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" id="btnDownloadPassportPng" onclick="downloadPassportAsImage()" style="flex: 1; padding: 12px 16px; background: linear-gradient(135deg, #facc15, #eab308); color: #000; border: none; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(250, 204, 21, 0.3);" data-vi="📥 TẢI ẢNH THẺ (.PNG) VỀ ĐIỆN THOẠI" data-en="📥 DOWNLOAD PASSPORT CARD (.PNG)">
-          📥 TẢI ẢNH THẺ (.PNG) VỀ ĐIỆN THOẠI
+        <button type="button" id="btnDownloadPassportPng" onclick="downloadPassportAsImage()" style="flex: 1; padding: 12px 16px; background: linear-gradient(135deg, #facc15, #eab308); color: #000; border: none; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(250, 204, 21, 0.3);" data-vi="📥 TẢI ẢNH THẺ (.PNG)" data-en="📥 DOWNLOAD CARD (.PNG)">
+          📥 TẢI ẢNH THẺ (.PNG)
         </button>
+        <a href="/timeline" style="flex: 1; padding: 12px 16px; background: linear-gradient(135deg, #059669, #0284c7); color: #fff; border-radius: 12px; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+          📈 XEM BIỂU ĐỒ TIẾN ĐỘ
+        </a>
       </div>
     </div>
 
@@ -895,18 +902,18 @@
 
   const GENDER_TIERS = {
     Nam: [
-      { value: 'beginner', maxPvr: 2.65, vi: 'Newbie Nam (2.50 – 2.65 PVR • DUPR 3.15 – 3.45)', en: 'Male Newbie (2.50 – 2.65 PVR • DUPR 3.15 – 3.45)' },
-      { value: 'social', maxPvr: 2.99, vi: 'Trung bình / Khá Nam (2.70 – 2.99 PVR • DUPR 3.55 – 4.05)', en: 'Male Intermediate (2.70 – 2.99 PVR • DUPR 3.55 – 4.05)' },
-      { value: 'intermediate', maxPvr: 3.25, vi: 'Nâng cao / Trình cao (3.00 – 3.25 PVR • DUPR 4.25 – 4.65)', en: 'Advanced (3.00 – 3.25 PVR • DUPR 4.25 – 4.65)' },
-      { value: 'semi_pro', maxPvr: 3.55, vi: 'Bán chuyên / Top Amateur (3.26 – 3.55 PVR • DUPR 4.70 – 5.25)', en: 'Top Amateur (3.26 – 3.55 PVR • DUPR 4.70 – 5.25)' },
-      { value: 'pro', maxPvr: 5.50, vi: 'Chuyên nghiệp VN / Pro (3.56+ PVR • DUPR 5.30+)', en: 'VN Pro (3.56+ PVR • DUPR 5.30+)' }
+      { value: 'beginner', maxPvr: 2.65, vi: 'Newbie Nam (Trần ≤ 2.65 PVR)', en: 'Male Newbie (Cap ≤ 2.65 PVR)' },
+      { value: 'social', maxPvr: 2.99, vi: 'Trung bình / Khá Nam (Trần ≤ 2.99 PVR)', en: 'Male Intermediate (Cap ≤ 2.99 PVR)' },
+      { value: 'intermediate', maxPvr: 3.25, vi: 'Nâng cao / Trình cao (Trần ≤ 3.25 PVR)', en: 'Advanced (Cap ≤ 3.25 PVR)' },
+      { value: 'semi_pro', maxPvr: 3.55, vi: 'Bán chuyên / Top Amateur (Trần ≤ 3.55 PVR)', en: 'Top Amateur (Cap ≤ 3.55 PVR)' },
+      { value: 'pro', maxPvr: 5.50, vi: 'Chuyên nghiệp VN / Pro (Không giới hạn)', en: 'VN Pro (Uncapped)' }
     ],
     Nữ: [
-      { value: 'beginner', maxPvr: 2.20, vi: 'Newbie Nữ (2.05 – 2.20 PVR • DUPR 2.10 – 2.45)', en: 'Female Newbie (2.05 – 2.20 PVR • DUPR 2.10 – 2.45)' },
-      { value: 'newbie_plus', maxPvr: 2.39, vi: 'Newbie Nâng Cao Nữ (2.21 – 2.39 PVR • DUPR 2.46 – 2.85)', en: 'Female Advanced Newbie (2.21 – 2.39 PVR • DUPR 2.46 – 2.85)' },
-      { value: 'social', maxPvr: 2.69, vi: 'Trung bình Nữ (2.40 – 2.69 PVR • DUPR 2.90 – 3.45)', en: 'Female Intermediate (2.40 – 2.69 PVR • DUPR 2.90 – 3.45)' },
-      { value: 'intermediate', maxPvr: 3.19, vi: 'Khá / Nâng cao Nữ (2.70 – 3.19 PVR • DUPR 3.55 – 4.55)', en: 'Female Advanced (2.70 – 3.19 PVR • DUPR 3.55 – 4.55)' },
-      { value: 'semi_pro', maxPvr: 5.50, vi: 'Bán chuyên / Pro Nữ (3.20+ PVR • DUPR 4.70+)', en: 'Female Top Amateur / Pro (3.20+ PVR • DUPR 4.70+)' }
+      { value: 'beginner', maxPvr: 2.20, vi: 'Newbie Nữ (Trần ≤ 2.20 PVR)', en: 'Female Newbie (Cap ≤ 2.20 PVR)' },
+      { value: 'newbie_plus', maxPvr: 2.39, vi: 'Newbie Nâng Cao Nữ (Trần ≤ 2.39 PVR)', en: 'Female Advanced Newbie (Cap ≤ 2.39 PVR)' },
+      { value: 'social', maxPvr: 2.69, vi: 'Trung bình Nữ (Trần ≤ 2.69 PVR)', en: 'Female Intermediate (Cap ≤ 2.69 PVR)' },
+      { value: 'intermediate', maxPvr: 3.19, vi: 'Khá / Nâng cao Nữ (Trần ≤ 3.19 PVR)', en: 'Female Advanced (Cap ≤ 3.19 PVR)' },
+      { value: 'semi_pro', maxPvr: 5.50, vi: 'Bán chuyên / Pro Nữ (Không giới hạn)', en: 'Female Top Amateur / Pro (Uncapped)' }
     ]
   };
 
@@ -918,8 +925,8 @@
     const sel = document.getElementById('player_tier');
     const lbl = document.getElementById('tierSelectLabel');
     if (lbl) {
-      const viTxt = genderVal === 'Nữ' ? 'Hạng Đăng Ký Giải (Chuẩn Nữ):' : 'Hạng Đăng Ký Giải (Chuẩn Nam):';
-      const enTxt = genderVal === 'Nữ' ? 'Register Tier (Female Standard):' : 'Register Tier (Male Standard):';
+      const viTxt = genderVal === 'Nữ' ? 'Hạng Dự Kiến Đăng Ký Giải (Chuẩn Nữ):' : 'Hạng Dự Kiến Đăng Ký Giải (Chuẩn Nam):';
+      const enTxt = genderVal === 'Nữ' ? 'Target Tier (Female Standard):' : 'Target Tier (Male Standard):';
       lbl.setAttribute('data-vi', viTxt);
       lbl.setAttribute('data-en', enTxt);
       lbl.innerText = currentLang === 'vi' ? viTxt : enTxt;
@@ -995,7 +1002,7 @@
     }
 
     try {
-      const res = await fetch(`${GOOGLE_SCRIPT_BACKEND}?action=verifyAccessCode&code=${encodeURIComponent(inputVal)}`);
+      const res = await fetch(`${GOOGLE_SCRIPT_BACKEND}?action=verifyPartnerCode&code=${encodeURIComponent(inputVal)}`);
       const data = await res.json();
       if (data && data.valid) {
         try { sessionStorage.setItem('pvr_passport_unlocked', inputVal); } catch (e) {}
@@ -1204,7 +1211,7 @@
 
         video.onloadedmetadata = async () => {
           const duration = Math.min(35, video.duration || 10);
-          const sampleCount = 18;
+          const sampleCount = 20;
           const w = Math.min(720, video.videoWidth || 720);
           const h = Math.round((w / (video.videoWidth || 720)) * (video.videoHeight || 405));
           canvas.width = w;
@@ -1314,7 +1321,7 @@
             ? topMotions.reduce((a, b) => a + b, 0) / topMotions.length
             : 8.5;
 
-          if (activeElbows.length >= 2 && activeKnees.length >= 2) {
+          if (activeElbows.length >= 4 && activeKnees.length >= 4) {
             activeElbows.sort((a, b) => a - b);
             activeKnees.sort((a, b) => a - b);
             const medElbow = activeElbows[Math.floor(activeElbows.length / 2)];
@@ -1327,23 +1334,24 @@
             const elbowScore = Math.max(14, Math.min(35, 35 - Math.abs(medElbow - 114) * 0.50));
             const agilityScore = Math.max(12, Math.min(25, avgSpeed * 125 + peakMotion * 0.75));
 
+            const racketPrepPct = Math.round((elbowScore / 35) * 100);
+            const kneeLoadPct = Math.round((kneeScore / 40) * 100);
             const totalBio = Math.max(45.0, Math.min(95.0, kneeScore + elbowScore + agilityScore));
+
             resolve({
               measured: true,
               elbow: `${medElbow.toFixed(1)}°`,
               knee: `${medKnee.toFixed(1)}°`,
+              racketPrep: racketPrepPct,
+              kneeLoad: kneeLoadPct,
               score100: totalBio.toFixed(1)
             });
           } else {
-            const motionNorm = Math.max(2.0, Math.min(16.0, peakMotion));
-            const dynamicBio = 48.0 + ((motionNorm - 2.0) / 14.0) * 42.0;
-            const estKnee = 152.0 - ((dynamicBio - 48.0) / 42.0) * 24.0;
-            const estElbow = 142.0 - ((dynamicBio - 48.0) / 42.0) * 28.0;
             resolve({
-              measured: true,
-              elbow: `${estElbow.toFixed(1)}°`,
-              knee: `${estKnee.toFixed(1)}°`,
-              score100: dynamicBio.toFixed(1)
+              measured: false,
+              error: currentLang === 'vi'
+                ? 'Video chưa nhận diện đủ khớp xương VĐV (cần tối thiểu 4 khung hình rõ toàn thân). Hãy quay ngang 16:9 rõ nét hơn!'
+                : 'Not enough clear full-body frames detected (min 4 frames required). Please record a clearer 16:9 landscape clip!'
             });
           }
         };
@@ -1406,11 +1414,16 @@
       );
 
       clientMeasuredBio = await analyzeLocalVideoBiomechanics(uploadFile, selectedValues.court_pos);
+      if (clientMeasuredBio && clientMeasuredBio.error) {
+        showInlineStatus(`⚠️ ${clientMeasuredBio.error}`, true);
+        btn.disabled = false;
+        return;
+      }
 
       showInlineStatus(
         currentLang === 'vi'
-          ? `⏳ Đang đồng bộ kết quả lên máy chủ PVR & cấp thẻ PICK-ID...`
-          : `⏳ Syncing results to PVR Cloud & issuing PICK-ID...`,
+          ? `⏳ Đang đồng bộ kết quả lên máy chủ PVR, cấp thẻ PICK-ID & lưu Progress Timeline...`
+          : `⏳ Syncing results to PVR Cloud, issuing PICK-ID & saving Progress Timeline...`,
         false
       );
       formData.append('file', uploadFile);
@@ -1532,8 +1545,8 @@
       cssClass: 'badge-certified tick-badge-blue',
       badgeText: currentLang === 'vi' ? '🔵 TICK XANH • AI VERIFIED' : '🔵 BLUE TICK • AI VERIFIED',
       descText: currentLang === 'vi'
-        ? 'Xác thực sinh học AI V10 • Đạt ≥ 5 trận giải hoặc Mod duyệt sẽ lên Tick Vàng'
-        : 'AI V10 Biomechanics Verified • Upgrades to Gold Tick at ≥ 5 matches or Mod check'
+        ? 'Xác thực sinh học AI Độc Lập • Đạt ≥ 5 trận giải hoặc Mod duyệt sẽ lên Tick Vàng'
+        : 'Independent AI Biomechanics Verified • Upgrades to Gold Tick at ≥ 5 matches or Mod check'
     };
   }
 
@@ -1575,36 +1588,22 @@
     const genderFloor = isFemaleAi ? 2.10 : 2.55;
 
     // =========================================================================
-    // UNIVERSAL PVR RATING ENGINE V10 (CHUẨN HÓA ĐA TẦNG NAM & NỮ MỌI TRÌNH)
+    // UNIVERSAL PVR RATING ENGINE V11 (CHẤM ĐỘC LẬP TỪ BIOMECHANICS + TRẬN THẬT)
+    // Loại bỏ hoàn toàn hạng tự khai khỏi công thức tính điểm để chống tự thổi phồng
     // =========================================================================
-    // 1. Ánh xạ phi tuyến từ Điểm Biomechanics thực đo (compNum: 35 -> 100) sang PVR kỹ thuật
-    //    - Nam: 40 -> 2.55 | 60 -> 2.78 | 76.5 -> 3.00 | 90 -> 3.35 | 98 -> 3.65
-    //    - Nữ:  40 -> 2.10 | 60 -> 2.36 | 76.5 -> 2.62 | 90 -> 3.00 | 98 -> 3.35
-    const normBio = Math.max(0, Math.min(1, (compNum - 40.0) / 58.0));
-    const curvedBio = Math.pow(normBio, 1.18);
+    const normBio = Math.max(0, Math.min(1, (compNum - 38.0) / 59.0));
+    const curvedBio = Math.pow(normBio, 1.16);
     const skillPvr = isFemaleAi
-      ? (2.10 + curvedBio * 1.25)
-      : (2.55 + curvedBio * 1.12);
+      ? (2.10 + curvedBio * 1.45)
+      : (2.55 + curvedBio * 1.40);
 
-    // 2. Điểm neo theo Hạng Đấu thực tế mà VĐV đã thi đấu (ngăn tình trạng thắng giải thấp bị thổi phồng lên Pro)
-    const tierAnchorMap = {
-      beginner: isFemaleAi ? 2.15 : 2.58,
-      newbie_plus: 2.32,
-      social: isFemaleAi ? 2.55 : 2.85,
-      intermediate: isFemaleAi ? 2.95 : 3.12,
-      semi_pro: isFemaleAi ? 3.35 : 3.42,
-      pro: isFemaleAi ? 3.65 : 3.75
-    };
-    const tierAnchor = tierAnchorMap[selectedTierKey] || skillPvr;
-
-    // 3. Điểm thực chiến từ tỷ lệ thắng/thua & bề dày kinh nghiệm trận đấu
-    const rateDelta = (winRate - 0.50) * 0.70;
-    const expBonus = Math.min(0.06, (totalInput / 250) * 0.06);
-    const matchPvr = tierAnchor + rateDelta + expBonus;
-
-    // 4. Trọng số tin cậy động w = N / (N + 40), tối đa 65% cho dữ liệu trận đấu
-    const matchWeight = totalInput > 0 ? Math.min(0.65, totalInput / (totalInput + 40)) : 0;
-    const finalScore = skillPvr * (1 - matchWeight) + matchPvr * matchWeight;
+    let finalScore = skillPvr;
+    if (totalInput > 0) {
+      const rateDelta = (winRate - 0.50) * 0.80;
+      const expBonus = Math.min(0.06, (totalInput / 200) * 0.06);
+      const matchWeight = Math.min(0.55, totalInput / (totalInput + 25));
+      finalScore = skillPvr + (rateDelta + expBonus) * matchWeight;
+    }
 
     let numericScore = parseFloat(Math.max(genderFloor, Math.min(5.50, finalScore)).toFixed(2));
     const ratingVal = `${numericScore.toFixed(2)} PVR`;
@@ -1641,8 +1640,12 @@
     let eligibilityWarn = '';
     if (numericScore > tierCap + 0.02) {
       eligibilityWarn = currentLang === 'vi'
-        ? `<br><span style="color:#f87171;">⚠️ VƯỢT TRÌNH HẠNG ĐĂNG KÝ (Giới hạn hạng này ≤ ${tierCap.toFixed(2)} PVR)</span>`
-        : `<br><span style="color:#f87171;">⚠️ EXCEEDS SELECTED TIER CAP (Limit ≤ ${tierCap.toFixed(2)} PVR)</span>`;
+        ? `<br><span style="color:#f87171;">⚠️ VƯỢT TRÌNH HẠNG DỰ KIẾN (Giới hạn hạng này ≤ ${tierCap.toFixed(2)} PVR)</span>`
+        : `<br><span style="color:#f87171;">⚠️ EXCEEDS TARGET TIER CAP (Limit ≤ ${tierCap.toFixed(2)} PVR)</span>`;
+    } else {
+      eligibilityWarn = currentLang === 'vi'
+        ? `<br><span style="color:#38bdf8;">✅ HỢP LỆ HẠNG ĐẤU (Trần hạng ≤ ${tierCap.toFixed(2)} PVR)</span>`
+        : `<br><span style="color:#38bdf8;">✅ ELIGIBLE FOR TARGET TIER (Cap ≤ ${tierCap.toFixed(2)} PVR)</span>`;
     }
 
     document.getElementById('resTargetIdentity').innerHTML = `${identityHeader}${visualText}`;
@@ -1663,21 +1666,43 @@
     document.getElementById('resComposite').innerText = `${compNum.toFixed(1)}/100`;
     document.getElementById('resPlayerId').innerText = `PICK-ID: ${pickIdVal}`;
 
+    // =========================================================================
+    // ĐỒNG BỘ TRỰC TIẾP SANG GOOGLE SHEETS (Athletes_Master + Rating_Timeline + Video_Ref)
+    // =========================================================================
+    const submittedVideoUrl = activeVideoMode === 'url'
+      ? (document.getElementById('video_url')?.value.trim() || '')
+      : 'LOCAL_AI_PASSPORT_VIDEO';
+
+    const racketPrepVal = (clientMeasuredBio && clientMeasuredBio.racketPrep)
+      ? clientMeasuredBio.racketPrep
+      : Math.round(Math.min(98, Math.max(55, compNum + 3)));
+
+    const kneeLoadVal = (clientMeasuredBio && clientMeasuredBio.kneeLoad)
+      ? clientMeasuredBio.kneeLoad
+      : Math.round(Math.min(98, Math.max(55, compNum + 4)));
+
     if (vdvName) {
       fetch(GOOGLE_SCRIPT_BACKEND, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          action: 'syncAIAudit',
-          pick_id: pickIdVal,
-          cccd_masked: maskedCccd,
-          full_name: vdvName,
-          pvr_score: numericScore.toFixed(2),
+          action: 'saveAiPassportRating',
+          pickId: pickIdVal,
+          maskedCccd: maskedCccd,
+          fullName: vdvName,
+          pvrRating: numericScore.toFixed(2),
+          floorPvr: floorLockVal.toFixed(2),
           gender: activeGender,
-          recommended_tier: tierVal,
+          tier: tierVal,
           trust_tier: trustInfo.tier,
-          wins: document.getElementById('match_wins').value || '0',
-          total: document.getElementById('total_matches').value || '0'
+          biomechanics: {
+            racketPrep: racketPrepVal,
+            kneeLoad: kneeLoadVal,
+            elbowAngle: elbowVal,
+            kneeAngle: kneeVal,
+            composite: compNum.toFixed(1)
+          },
+          videoRef: submittedVideoUrl
         })
       }).catch(() => {});
     }
@@ -1792,24 +1817,22 @@
             pick_id: qrPickId
           });
           if (qrPickId && qrPickId !== 'PICK-VERIFIED') {
-            fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getAthleteByPickId&pick_id=${encodeURIComponent(qrPickId)}`)
+            fetch(`${GOOGLE_SCRIPT_BACKEND}?action=getAthleteProfile&q=${encodeURIComponent(qrPickId)}`)
               .then(res => res.json())
               .then(liveData => {
-                if (liveData && liveData.success && liveData.athlete) {
-                  const a = liveData.athlete;
+                if (liveData && liveData.success && liveData.exists) {
                   renderPassportCard({
-                    pvr_score: parseFloat(a.cur_score || r),
-                    peak_floor_lock: parseFloat(a.min_floor || (parseFloat(r) - 0.15)),
+                    pvr_score: parseFloat(liveData.currentPvr || r),
+                    peak_floor_lock: parseFloat(liveData.floorPvr || (parseFloat(r) - 0.15)),
                     biomechanics_score_100: c,
                     avg_elbow_angle: `${e}°`,
                     avg_knee_angle: `${k}°`,
                     tierKey: tierKey,
-                    t: a.tier || getTierLabel(tierKey, currentLang),
                     vp: decodedVp,
-                    trust_tier: a.trust_tier || qrTrustTier,
-                    verified_matches: a.matches || 0,
-                    pick_id: a.pick_id
-                  }, a.name || '');
+                    trust_tier: liveData.trust_tier || qrTrustTier,
+                    verified_matches: liveData.matchesPlayed || 0,
+                    pick_id: liveData.pickId
+                  }, liveData.registeredName || '');
                 }
               }).catch(() => {});
           }
@@ -1878,147 +1901,6 @@
   } else {
     initAppEvents();
   }
-</script><!-- TỰ ĐỘNG TÍCH HỢP NÚT HLV & LỚP TẬP VÀO MENU ĐIỀU HƯỚNG -->
-<script>
-(function injectCoachNavButton() {
-  document.addEventListener('DOMContentLoaded', function() {
-    const navBar = document.querySelector('.tpr-global-nav, .pvr-global-nav');
-    if (!navBar || navBar.querySelector('a[href="/coaches"]')) return;
-
-    const isTpr = navBar.classList.contains('tpr-global-nav');
-    const coachLink = document.createElement('a');
-    coachLink.href = '/coaches';
-    coachLink.className = isTpr ? 'tpr-nav-pill' : 'pvr-nav-pill';
-    coachLink.style.cssText = 'background:#0369a1; color:#e0f2fe !important; border:1px solid #38bdf8;';
-    coachLink.innerHTML = '🎓 HLV & Lớp Tập';
-
-    if (window.location.pathname.includes('/coaches')) {
-      coachLink.style.boxShadow = '0 0 0 2px #fff';
-    }
-
-    // Chèn ngay trước nút "Quản Trị Mod" (/admin) để bố cục cân đối nhất
-    const adminLink = navBar.querySelector('a[href="/admin"]');
-    if (adminLink) {
-      navBar.insertBefore(coachLink, adminLink);
-    } else {
-      navBar.appendChild(coachLink);
-    }
-  });
-})();
-</script><script>
-(function injectCommunityNavButtons() {
-  function run() {
-    const refLink = document.querySelector('a[href="/doubles"], a[href="/athletes"], a[href="athletes.html"]');
-    if (!refLink || !refLink.parentElement) return;
-    const isHtmlExt = refLink.getAttribute('href').endsWith('.html');
-
-    if (!document.querySelector('a[href="/coaches"], a[href="coaches.html"]')) {
-      const coachLink = document.createElement('a');
-      coachLink.href = isHtmlExt ? 'coaches.html' : '/coaches';
-      coachLink.className = refLink.className;
-      coachLink.style.cssText = 'background:#0369a1; color:#e0f2fe !important; border:1px solid #38bdf8;';
-      coachLink.innerHTML = '🎓 HLV & Lớp Tập';
-      refLink.parentElement.insertBefore(coachLink, refLink.nextSibling);
-    }
-
-    if (!document.querySelector('a[href="/ladder"], a[href="ladder.html"]')) {
-      const ladderLink = document.createElement('a');
-      ladderLink.href = isHtmlExt ? 'ladder.html' : '/ladder';
-      ladderLink.className = refLink.className;
-      ladderLink.style.cssText = 'background:#4c1d95; color:#f3e8ff !important; border:1px solid #c084fc;';
-      ladderLink.innerHTML = '⚔️ Thang CLB & Huy Hiệu';
-      refLink.parentElement.insertBefore(ladderLink, refLink.nextSibling);
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
-  } else {
-    run();
-  }
-})();
-</script><script>
-(function injectCommunityNavButtons() {
-  function run() {
-    const navContainer = document.querySelector('.pvr-global-nav, .tpr-global-nav');
-    const refLink = navContainer
-      ? navContainer.querySelector('a[href="/athletes"], a[href="/doubles"], a[href="athletes.html"], a:last-child')
-      : document.querySelector('a[href="/athletes"], a[href="/doubles"], a[href="athletes.html"]');
-
-    if (!refLink || !refLink.parentElement) return;
-    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
-
-    // 1. Chèn nút 🎓 HLV & Lớp Tập (nếu trang chưa có)
-    if (!document.querySelector('a[href="/coaches"], a[href="coaches.html"]')) {
-      const coachLink = document.createElement('a');
-      coachLink.href = isHtmlExt ? 'coaches.html' : '/coaches';
-      coachLink.className = refLink.className;
-      coachLink.style.cssText = 'background:#0369a1; color:#e0f2fe !important; border:1px solid #38bdf8;';
-      coachLink.innerHTML = '🎓 HLV & Lớp Tập';
-      refLink.parentElement.insertBefore(coachLink, refLink.nextSibling);
-    }
-
-    // 2. Chèn nút ⚔️ Thang CLB & Huy Hiệu (nếu trang chưa có)
-    if (!document.querySelector('a[href="/ladder"], a[href="ladder.html"]')) {
-      const ladderLink = document.createElement('a');
-      ladderLink.href = isHtmlExt ? 'ladder.html' : '/ladder';
-      ladderLink.className = refLink.className;
-      ladderLink.style.cssText = 'background:#4c1d95; color:#f3e8ff !important; border:1px solid #c084fc;';
-      ladderLink.innerHTML = '⚔️ Thang CLB & Huy Hiệu';
-      const anchorNode = document.querySelector('a[href="/coaches"], a[href="coaches.html"]') || refLink;
-      anchorNode.parentElement.insertBefore(ladderLink, anchorNode.nextSibling);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
-  } else {
-    run();
-  }
-})();
-</script><script>
-(function injectTimelineNavButton() {
-  function run() {
-    if (document.querySelector('a[href="/timeline"], a[href="timeline.html"]')) return;
-    const refLink = document.querySelector('a[href="/ladder"], a[href="ladder.html"], a[href="/athletes"], a[href="athletes.html"]');
-    if (!refLink || !refLink.parentElement) return;
-
-    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
-    const tlLink = document.createElement('a');
-    tlLink.href = isHtmlExt ? 'timeline.html' : '/timeline';
-    tlLink.className = refLink.className;
-    tlLink.style.cssText = 'background:linear-gradient(135deg, #059669, #0284c7); color:#fff !important; border:1px solid #a3e635;';
-    tlLink.innerHTML = '📈 Tiến Độ & Highlight';
-
-    refLink.parentElement.insertBefore(tlLink, refLink.nextSibling);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
-  } else {
-    run();
-  }
-})();
-</script><script>
-(function injectGearNavButton() {
-  function run() {
-    if (document.querySelector('a[href="/gear"], a[href="gear.html"]')) return;
-    const refLink = document.querySelector('a[href="/timeline"], a[href="timeline.html"], a[href="/ladder"], a[href="ladder.html"], a[href="/athletes"]');
-    if (!refLink || !refLink.parentElement) return;
-
-    const isHtmlExt = (refLink.getAttribute('href') || '').endsWith('.html');
-    const gearLink = document.createElement('a');
-    gearLink.href = isHtmlExt ? 'gear.html' : '/gear';
-    gearLink.className = refLink.className;
-    gearLink.style.cssText = 'background:linear-gradient(135deg, #ea580c, #eab308); color:#000 !important; border:1px solid #fff;';
-    gearLink.innerHTML = '🛍️ Chợ Dụng Cụ';
-
-    refLink.parentElement.insertBefore(gearLink, refLink.nextSibling);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
-  } else {
-    run();
-  }
-})();
 </script>
 </body>
 </html>
