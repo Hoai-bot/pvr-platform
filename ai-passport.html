@@ -1628,8 +1628,8 @@
 
     let finalScore = skillPvr;
     if (totalInput > 0) {
-      const rateDelta = (winRate - 0.50) * 1.45;
-      const expBonus = Math.min(0.06, (totalInput / 200) * 0.06);
+      const rateDelta = (winRate - 0.38) * 1.15;
+      const expBonus = Math.min(0.10, (totalInput / 150) * 0.10);
       const matchWeight = Math.min(0.55, totalInput / (totalInput + 25));
       finalScore = skillPvr + (rateDelta + expBonus) * matchWeight;
     }
@@ -1933,6 +1933,7 @@
 </script>
 </body>
 </html>
+
 
 
 
