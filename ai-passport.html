@@ -1254,6 +1254,9 @@
           let prevWrist = null;
           let prevGray = null;
           const pixelMotions = [];
+          let detectedFrames = 0;
+          let tooFarFrames = 0;
+          let badLightFrames = 0;
 
           for (let i = 1; i <= sampleCount; i++) {
             const targetTime = (duration * i) / (sampleCount + 1);
@@ -1274,6 +1277,14 @@
               curGray[g] = lum;
               if (prevGray) diffSum += Math.abs(lum - prevGray[g]);
             }
+            let lumaTotal = 0;
+            for (let g = 0; g < curGray.length; g += 8) lumaTotal += curGray[g];
+            const meanLuma = lumaTotal / (curGray.length / 8);
+            if (meanLuma < 32 || meanLuma > 238) {
+              badLightFrames++;
+              prevGray = curGray;
+              continue;
+            }
             if (prevGray) pixelMotions.push(diffSum / (roiW * roiH));
             prevGray = curGray;
 
@@ -1283,6 +1294,15 @@
                 await poseDetector.send({ image: roiCanvas });
                 if (latestLandmarks && latestLandmarks.length >= 29) {
                   const lm = latestLandmarks;
+                  const headY = Math.min(lm[0].y, lm[11].y, lm[12].y);
+                  const footY = Math.max(lm[27].y, lm[28].y, (lm[23].y + lm[24].y) / 2);
+                  const fullFrameSkeletonHeight = (Math.abs(footY - headY) * roiH) / h;
+
+                  if (fullFrameSkeletonHeight < 0.18 || lm[0].visibility < 0.35) {
+                    tooFarFrames++;
+                    continue;
+                  }
+                  detectedFrames++;
                   const rElbow = calcJointAngleDeg(lm[12], lm[14], lm[16]);
                   const lElbow = calcJointAngleDeg(lm[11], lm[13], lm[15]);
                   const activeElbow = (lm[16].visibility > lm[15].visibility) ? rElbow : lElbow;
@@ -1321,7 +1341,7 @@
             ? topMotions.reduce((a, b) => a + b, 0) / topMotions.length
             : 8.5;
 
-          if (activeElbows.length >= 4 && activeKnees.length >= 4) {
+          if (detectedFrames >= 6 && activeElbows.length >= 4 && activeKnees.length >= 4) {
             activeElbows.sort((a, b) => a - b);
             activeKnees.sort((a, b) => a - b);
             const medElbow = activeElbows[Math.floor(activeElbows.length / 2)];
@@ -1347,11 +1367,20 @@
               score100: totalBio.toFixed(1)
             });
           } else {
+            let reasonVi = 'Không phát hiện đủ khớp xương VĐV đánh bóng hợp lệ (cần tối thiểu 6 khung hình rõ toàn thân).';
+            let reasonEn = 'Insufficient valid full-body athlete skeleton frames detected (minimum 6 frames required).';
+            if (tooFarFrames >= 4) {
+              reasonVi = 'VĐV đứng quá xa máy quay (chiều cao khung xương < 18% khung hình).';
+              reasonEn = 'Athlete is too far from camera (skeleton height < 18% of frame).';
+            } else if (badLightFrames >= 6) {
+              reasonVi = 'Video quá tối, mờ hoặc quay ngược sáng gắt khiến AI không thể định vị khớp.';
+              reasonEn = 'Video is too dark, blurry, or severely backlit for accurate pose tracking.';
+            }
             resolve({
               measured: false,
               error: currentLang === 'vi'
-                ? 'Video chưa nhận diện đủ khớp xương VĐV (cần tối thiểu 4 khung hình rõ toàn thân). Hãy quay ngang 16:9 rõ nét hơn!'
-                : 'Not enough clear full-body frames detected (min 4 frames required). Please record a clearer 16:9 landscape clip!'
+                ? `🚫 TỪ CHỐI CẤP TICK XANH (VIDEO QUALITY GATE): ${reasonVi} Vui lòng đặt Tripod sau vạch cuối sân góc 45°, quay ngang 16:9 và thử lại!`
+                : `🚫 BLUE TICK REJECTED (VIDEO QUALITY GATE): ${reasonEn} Please place a tripod behind the baseline at a 45° angle in 16:9 landscape and retry!`
             });
           }
         };
