@@ -1298,7 +1298,7 @@
                   const footY = Math.max(lm[27].y, lm[28].y, (lm[23].y + lm[24].y) / 2);
                   const fullFrameSkeletonHeight = (Math.abs(footY - headY) * roiH) / h;
 
-                  if (fullFrameSkeletonHeight < 0.18 || lm[0].visibility < 0.35) {
+                  if (fullFrameSkeletonHeight < 0.10 || lm[0].visibility < 0.35) {
                     tooFarFrames++;
                     continue;
                   }
@@ -1370,8 +1370,8 @@
             let reasonVi = 'Không phát hiện đủ khớp xương VĐV đánh bóng hợp lệ (cần tối thiểu 6 khung hình rõ toàn thân).';
             let reasonEn = 'Insufficient valid full-body athlete skeleton frames detected (minimum 6 frames required).';
             if (tooFarFrames >= 4) {
-              reasonVi = 'VĐV đứng quá xa máy quay (chiều cao khung xương < 18% khung hình).';
-              reasonEn = 'Athlete is too far from camera (skeleton height < 18% of frame).';
+              reasonVi = 'VĐV đứng quá xa máy quay (chiều cao khung xương < 10% khung hình).';
+              reasonEn = 'Athlete is too far from camera (skeleton height < 10% of frame).';
             } else if (badLightFrames >= 6) {
               reasonVi = 'Video quá tối, mờ hoặc quay ngược sáng gắt khiến AI không thể định vị khớp.';
               reasonEn = 'Video is too dark, blurry, or severely backlit for accurate pose tracking.';
@@ -1933,5 +1933,6 @@
 </script>
 </body>
 </html>
+
 
 
