@@ -735,7 +735,7 @@
             setTimeout(finish, 1200);
           });
 
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          let sx = 0, sy = 0, sw = video.videoWidth || 1280, sh = video.videoHeight || 720; if (courtPos.includes("Bên Trái")) { sw = sw * 0.58; } else if (courtPos.includes("Bên Phải")) { sx = sw * 0.42; sw = sw * 0.58; } if (courtPos.includes("Sân Gần")) { sy = sh * 0.35; sh = sh * 0.65; } else if (courtPos.includes("Sân Xa")) { sh = sh * 0.65; } ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
           latestLandmarks = null;
           await pose.send({ image: canvas });
 
@@ -780,8 +780,8 @@
         const kneeMed = activeKnees[Math.floor(activeKnees.length * 0.45)];
 
         // Tính điểm Biomechanics chuẩn hóa khớp PVNA/DUPR
-        const elbowScore = Math.max(35, Math.min(95, 100 - Math.abs(elbowMed - 125) * 1.1));
-        const kneeScore = Math.max(35, Math.min(95, 100 - Math.abs(kneeMed - 138) * 1.15));
+        const swingSpread = activeElbows.length > 2 ? (activeElbows[activeElbows.length - 1] - activeElbows[0]) : 10; const spreadBonus = Math.min(14, Math.max(-10, (swingSpread - 18) * 0.45)); const elbowScore = Math.max(22, Math.min(96, 94 - Math.abs(elbowMed - 118) * 1.38 + spreadBonus));
+        const kneeScore = Math.max(22, Math.min(96, 95 - Math.abs(kneeMed - 132) * 1.32));
         const bioComposite = Number(((elbowScore * 0.52 + kneeScore * 0.48)).toFixed(1));
 
         resolve({
@@ -799,18 +799,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v12") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v16") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v12") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v16") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v12", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v16", JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -877,7 +877,7 @@
 
       // Công thức quy đổi chuẩn PVNA/DUPR (Đã hiệu chuẩn chính xác)
       const compNum = bioData.bioScore;
-      const normBio = Math.max(0, Math.min(1, (compNum - 38.0) / 62.0));
+      const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0));
       const curvedBio = Math.pow(normBio, 0.94);
       const genderBase = selectedValues.gender === "Nữ" ? 2.10 : 2.55;
       let pvrRating = genderBase + curvedBio * 1.25;
