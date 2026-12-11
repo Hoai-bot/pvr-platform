@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -1263,7 +1263,7 @@
             await new Promise((r) => {
               video.onseeked = r;
               video.currentTime = targetTime;
-              setTimeout(r, 450);
+              setTimeout(r, 1200);
             });
 
             ctx.drawImage(video, 0, 0, w, h);
@@ -1311,7 +1311,7 @@
                   const lKnee = calcJointAngleDeg(lm[23], lm[25], lm[27]);
                   const avgK = (rKnee + lKnee) / 2;
 
-                  const isReadyStance = avgK < 164 || activeElbow < 158;
+                  const isReadyStance = avgK < 156 && activeElbow < 156;
                   if (isReadyStance && activeElbow > 45 && activeElbow < 176) {
                     activeElbows.push(activeElbow);
                   }
@@ -1620,11 +1620,11 @@
     // UNIVERSAL PVR RATING ENGINE V11 (CHẤM ĐỘC LẬP TỪ BIOMECHANICS + TRẬN THẬT)
     // Loại bỏ hoàn toàn hạng tự khai khỏi công thức tính điểm để chống tự thổi phồng
     // =========================================================================
-    const normBio = Math.max(0, Math.min(1, (compNum - 38.0) / 59.0));
+    const normBio = Math.max(0, Math.min(1, (compNum - 35.0) / 55.0));
     const curvedBio = Math.pow(normBio, 1.16);
     const skillPvr = isFemaleAi
       ? (2.10 + curvedBio * 1.45)
-      : (2.55 + curvedBio * 1.40);
+      : (2.62 + curvedBio * 1.38);
 
     let finalScore = skillPvr;
     if (totalInput > 0) {
@@ -1933,3 +1933,4 @@
 </script>
 </body>
 </html>
+
