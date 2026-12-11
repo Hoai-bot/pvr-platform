@@ -1211,7 +1211,7 @@
 
         video.onloadedmetadata = async () => {
           const duration = Math.min(35, video.duration || 10);
-          const sampleCount = 20;
+          const sampleCount = 32;
           const w = Math.min(720, video.videoWidth || 720);
           const h = Math.round((w / (video.videoWidth || 720)) * (video.videoHeight || 405));
           canvas.width = w;
@@ -1311,7 +1311,7 @@
                   const lKnee = calcJointAngleDeg(lm[23], lm[25], lm[27]);
                   const avgK = (rKnee + lKnee) / 2;
 
-                  const isReadyStance = avgK < 156 && activeElbow < 156;
+                  const isReadyStance = avgK < 162 || activeElbow < 154;
                   if (isReadyStance && activeElbow > 45 && activeElbow < 176) {
                     activeElbows.push(activeElbow);
                   }
@@ -1933,4 +1933,5 @@
 </script>
 </body>
 </html>
+
 
