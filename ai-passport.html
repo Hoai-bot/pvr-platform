@@ -752,11 +752,7 @@
             const lKnee = calcAngle(latestLandmarks[23], latestLandmarks[25], latestLandmarks[27]);
             const avgK = (rKnee + lKnee) / 2;
 
-            const isReadyStance = avgK < 162 || activeElbow < 154;
-            if (isReadyStance) {
-              activeElbows.push(activeElbow);
-              activeKnees.push(avgK);
-            }
+            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const isStandingPlay = (kneeY - hipY) > 0.11 && (hipY - shoulderY) > 0.12 && activeElbow > 98 && avgK > 128; if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
           }
         }
 
@@ -776,8 +772,7 @@
 
         activeElbows.sort((a, b) => a - b);
         activeKnees.sort((a, b) => a - b);
-        const elbowMed = activeElbows[Math.floor(activeElbows.length * 0.45)];
-        const kneeMed = activeKnees[Math.floor(activeKnees.length * 0.45)];
+        const elbowMed = activeElbows[Math.floor(activeElbows.length * 0.58)]; const kneeMed = activeKnees[Math.floor(activeKnees.length * 0.58)];
 
         // Tính điểm Biomechanics chuẩn hóa khớp PVNA/DUPR
         const swingSpread = activeElbows.length > 2 ? (activeElbows[activeElbows.length - 1] - activeElbows[0]) : 15; const spreadBonus = Math.min(8, Math.max(-10, (swingSpread - 24) * 0.35)); const elbowScore = Math.max(22, Math.min(95, 92 - Math.abs(elbowMed - 110) * 1.35 + spreadBonus));
@@ -799,18 +794,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v21") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v22") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v21") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v22") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v21", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v22", JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -877,7 +872,7 @@
 
       // Công thức quy đổi chuẩn PVNA/DUPR (Đã hiệu chuẩn chính xác)
       const compNum = bioData.bioScore;
-      const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0)); const curvedBio = Math.pow(normBio, 1.22); const genderBase = selectedValues.gender === "Nữ" ? 2.00 : 2.35; let pvrRating = genderBase + curvedBio * 1.18; const winsInput = parseInt(document.getElementById("matchWins").value || "0", 10); const totalInput = parseInt(document.getElementById("totalMatches").value || "0", 10); if (totalInput > 0 && winsInput >= 0 && winsInput <= totalInput) { const winRate = winsInput / totalInput; const rateDelta = (winRate - 0.50) * 0.65; const expBonus = Math.min(0.06, (totalInput / 150) * 0.05); pvrRating += rateDelta + expBonus; } pvrRating = Number(Math.max(2.00, Math.min(4.20, pvrRating)).toFixed(2));
+      const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0)); const curvedBio = Math.pow(normBio, 1.22); const genderBase = selectedValues.gender === "Nữ" ? 1.95 : 2.35; let pvrRating = genderBase + curvedBio * 1.18; const winsInput = parseInt(document.getElementById("matchWins").value || "0", 10); const totalInput = parseInt(document.getElementById("totalMatches").value || "0", 10); if (totalInput > 0 && winsInput >= 0 && winsInput <= totalInput) { const winRate = winsInput / totalInput; const rateDelta = (winRate - 0.50) * 0.65; const expBonus = Math.min(0.06, (totalInput / 150) * 0.05); pvrRating += rateDelta + expBonus; } pvrRating = Number(Math.max(2.00, Math.min(4.20, pvrRating)).toFixed(2));
       const floorPvr = Number((pvrRating - 0.15).toFixed(2));
       const duprEquiv = Number((1.65 + (pvrRating - 2.0) * 2.50).toFixed(2));
       const scEquiv = Number((pvrRating - 0.10).toFixed(2));
