@@ -752,7 +752,7 @@
             const lKnee = calcAngle(latestLandmarks[23], latestLandmarks[25], latestLandmarks[27]);
             const avgK = (rKnee + lKnee) / 2;
 
-            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const torsoLen = Math.max(0.03, hipY - shoulderY); const thighLen = kneeY - hipY; const isStandingPlay = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122; if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
+            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const torsoLen = Math.max(0.03, hipY - shoulderY); const thighLen = kneeY - hipY; const isStandingPlay = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122 && (avgK < 160 || activeElbow < 152); if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
           }
         }
 
@@ -794,18 +794,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v24") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v25") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v24") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v25") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v24", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v25", JSON.stringify(store));
     } catch (e) {}
   }
 
