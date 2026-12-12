@@ -799,18 +799,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v20") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v21") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v20") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v21") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v20", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v21", JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -877,7 +877,7 @@
 
       // Công thức quy đổi chuẩn PVNA/DUPR (Đã hiệu chuẩn chính xác)
       const compNum = bioData.bioScore;
-      const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0)); const curvedBio = Math.pow(normBio, 1.22); const genderBase = selectedValues.gender === "Nữ" ? 2.00 : 2.35; let pvrRating = genderBase + curvedBio * 1.36; const winsInput = parseInt(document.getElementById("matchWins").value || "0", 10); const totalInput = parseInt(document.getElementById("totalMatches").value || "0", 10); if (totalInput > 0 && winsInput >= 0 && winsInput <= totalInput) { const winRate = winsInput / totalInput; const rateDelta = (winRate - 0.50) * 0.65; const expBonus = Math.min(0.06, (totalInput / 150) * 0.05); pvrRating += rateDelta + expBonus; } pvrRating = Number(Math.max(2.00, Math.min(4.20, pvrRating)).toFixed(2));
+      const normBio = Math.max(0, Math.min(1, (compNum - 25.0) / 70.0)); const curvedBio = Math.pow(normBio, 1.22); const genderBase = selectedValues.gender === "Nữ" ? 2.00 : 2.35; let pvrRating = genderBase + curvedBio * 1.18; const winsInput = parseInt(document.getElementById("matchWins").value || "0", 10); const totalInput = parseInt(document.getElementById("totalMatches").value || "0", 10); if (totalInput > 0 && winsInput >= 0 && winsInput <= totalInput) { const winRate = winsInput / totalInput; const rateDelta = (winRate - 0.50) * 0.65; const expBonus = Math.min(0.06, (totalInput / 150) * 0.05); pvrRating += rateDelta + expBonus; } pvrRating = Number(Math.max(2.00, Math.min(4.20, pvrRating)).toFixed(2));
       const floorPvr = Number((pvrRating - 0.15).toFixed(2));
       const duprEquiv = Number((1.65 + (pvrRating - 2.0) * 2.50).toFixed(2));
       const scEquiv = Number((pvrRating - 0.10).toFixed(2));
