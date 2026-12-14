@@ -781,18 +781,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v34") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v35") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v34") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v35") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v34", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v35", JSON.stringify(store));
     } catch (e) {}
   }
 
