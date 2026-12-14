@@ -579,7 +579,7 @@
       const isSold = item.status === 'SOLD';
       const cleanPhone = String(item.sellerPhone || '').replace(/[^0-9]/g, '');
       const zaloMsg = encodeURIComponent(`Chào ${item.sellerName} (${item.sellerId}), mình thấy tin đăng "${item.title}" (${formatVnd(item.priceVnd)}) trên Chợ Dụng Cụ Xác Thực ${SPORT_LABEL}. Mình muốn hẹn xem & giao dịch trực tiếp tại ${item.meetupVenue}!`);
-      const zaloLink = cleanPhone ? `https://zalo.me/${cleanPhone}?text=${zaloMsg}` : '#';
+      const zaloLink = cleanPhone ? `https://zalo.me/${(cleanPhone || "").toString().replace(/[^0-9]/g, "").replace(/^84/, "0")}?text=${zaloMsg}` : '#';
 
       return `
         <div class="gear-card ${isSold ? 'is-sold' : ''}">

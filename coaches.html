@@ -521,7 +521,7 @@
             <button type="button" class="btn-primary" style="flex:1; ${left === 0 ? 'opacity:0.5;' : ''}" ${left === 0 ? 'disabled' : ''} onclick="openBookModal('${c.id}')">
               📅 Đặt Lịch Giữ Chỗ
             </button>
-            <a href="https://zalo.me/${c.phone}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#334155;">
+            <a href="https://zalo.me/${(c.phone || "").toString().replace(/[^0-9]/g, "").replace(/^84/, "0")}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#334155;">
               💬 Zalo HLV
             </a>
           </div>

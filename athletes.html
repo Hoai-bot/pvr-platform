@@ -1605,7 +1605,7 @@
              <button type="button" class="btn-primary" style="flex:1; justify-content:center;" onclick="confirmFriendlyMatch('${m.id}')">
                ✅ Đối Thủ Bấm Xác Nhận
              </button>
-             <a href="https://zalo.me/${m.opponentPhone}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+             <a href="https://zalo.me/${(m.opponentPhone || "").toString().replace(/[^0-9]/g, "").replace(/^84/, "0")}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
                💬 Gửi Zalo
              </a>
            </div>`

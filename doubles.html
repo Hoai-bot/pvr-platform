@@ -1178,7 +1178,7 @@
           </div>
 
           <div style="display:flex; gap:8px; margin-top:6px;">
-            <a href="https://zalo.me/${p.phone}" target="_blank" rel="noopener noreferrer" class="btn-lookup" style="flex:1; text-align:center;">
+            <a href="https://zalo.me/${(p.phone || "").toString().replace(/[^0-9]/g, "").replace(/^84/, "0")}" target="_blank" rel="noopener noreferrer" class="btn-lookup" style="flex:1; text-align:center;">
               💬 Nhắn Zalo (${p.phone.slice(0, 4)}***)
             </a>
             <button type="button" class="btn-lookup" style="background:#16a34a; border-color:#4ade80; color:#fff;" onclick="applyPartnerToValidator('${p.pickId}', '${p.name}', ${p.pvr}, '${p.tick}')">
@@ -1270,7 +1270,7 @@
             <button type="button" class="btn-lookup" style="flex:1; background:#0284c7; color:#fff; ${slotsLeft === 0 ? 'opacity:0.5; cursor:not-allowed;' : ''}" ${slotsLeft === 0 ? 'disabled' : ''} onclick="joinSocialHit('${h.id}')">
               ✋ Xin Vào Kèo (${slotsLeft > 0 ? '+1 Slot' : 'Full'})
             </button>
-            <a href="https://zalo.me/${h.phone}" target="_blank" rel="noopener noreferrer" class="btn-lookup">
+            <a href="https://zalo.me/${(h.phone || "").toString().replace(/[^0-9]/g, "").replace(/^84/, "0")}" target="_blank" rel="noopener noreferrer" class="btn-lookup">
               💬 Zalo
             </a>
           </div>
