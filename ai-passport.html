@@ -512,7 +512,7 @@
 <div id="toast" class="toast"></div>
 
 <script>window.PVR_BTC_REGISTRY = { "PVR2026": { label: "IC-ADMIN-2026", expires: "2027-12-31" }, "DALAT2026": { label: "BTC-DALAT-2026", expires: "2026-12-31" }, "ICOPEN26": { label: "GIAI-IC-OPEN-2026", expires: "2026-12-31" } }; window.verifySmartBTCCode = function(rawCode) { const code = (rawCode || "").trim().toUpperCase(); const item = window.PVR_BTC_REGISTRY[code]; if (!item) return { valid: false, reason: "Mã BTC không tồn tại hoặc đã bị thu hồi!" }; const today = new Date().toISOString().slice(0, 10); if (item.expires && today > item.expires) return { valid: false, reason: "Mã giải đấu " + code + " đã hết hạn vào ngày " + item.expires + "!" }; return { valid: true, label: item.label, expires: item.expires }; };
-  const GAS_SYNC_URL = "https://script.google.com/macros/s/AKfycbz-placeholder-pvr-sync/exec";
+  const GAS_SYNC_URL = "https://script.google.com/macros/s/AKfycbzd5fvXcY61jf1MmcTY1r-9xZOCJs58hBGV66K8ghGG-ZH7_kTuU18AxV2oHL1HWWe7LA/exec";
   let auditMode = "SELF"; // "BTC" or "SELF"
   let activePartnerCode = "";
   let html5QrScanner = null;
@@ -568,18 +568,7 @@
     setTimeout(() => { t.style.display = "none"; }, 3500);
   }
 
-  function unlockWithPartnerCode() {
-    const code = document.getElementById("accessCodeInput").value.trim().toUpperCase();
-    if (code.length < 4) {
-      showToast("⚠️ Vui lòng nhập mã giải đấu / đối tác hợp lệ!");
-      return;
-    }
-    auditMode = "BTC";
-    activePartnerCode = code;
-    document.getElementById("accessGateCard").style.display = "none";
-    document.getElementById("mainFormWrapper").style.display = "block";
-    showToast(`✅ Đã mở khóa cổng BTC (${code})`);
-  }
+  function unlockWithPartnerCode() { const raw = document.getElementById("accessCodeInput").value.trim().toUpperCase(); const check = window.verifySmartBTCCode(raw); if (!check.valid) { showToast("🚫 " + check.reason); return; } auditMode = "BTC"; activePartnerCode = check.label; document.getElementById("accessGateCard").style.display = "none"; document.getElementById("mainFormWrapper").style.display = "block"; showToast(`✅ Đã mở khóa cổng BTC: ${check.label} (Hạn: ${check.expires})`); }
 
   function unlockSelfTestMode() {
     auditMode = "SELF";
@@ -722,8 +711,7 @@
         const sampleCount = 32;
         let detectedFrames = 0;
         const skeletonHeights = [];
-        const activeElbows = [];
-        const activeKnees = [];
+        const activeElbows = []; const activeKnees = []; const allValidElbows = []; const allValidKnees = [];
 
         for (let i = 0; i < sampleCount; i++) {
           const targetTime = Math.min(duration - 0.1, (duration / (sampleCount + 1)) * (i + 1));
@@ -752,14 +740,13 @@
             const lKnee = calcAngle(latestLandmarks[23], latestLandmarks[25], latestLandmarks[27]);
             const avgK = (rKnee + lKnee) / 2;
 
-            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const torsoLen = Math.max(0.03, hipY - shoulderY); const thighLen = kneeY - hipY; const isStandingValid = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122; if (isStandingValid) { if (!window._allValidElbows) { window._allValidElbows = []; window._allValidKnees = []; } window._allValidElbows.push(activeElbow); window._allValidKnees.push(avgK); } const isStandingPlay = isStandingValid && (avgK < 160 || activeElbow < 152); if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
+            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const torsoLen = Math.max(0.03, hipY - shoulderY); const thighLen = kneeY - hipY; const isStandingValid = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122; if (isStandingValid) { allValidElbows.push(activeElbow); allValidKnees.push(avgK); } const isStandingPlay = isStandingValid && (avgK < 160 || activeElbow < 152); if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
           }
         }
 
         URL.revokeObjectURL(video.src);
 
-        // VIDEO QUALITY GATE
-        if (detectedFrames < 6 || activeElbows.length < 4) {
+        if (activeElbows.length < 5 && allValidElbows.length >= 4) { activeElbows.length = 0; activeKnees.length = 0; activeElbows.push(...allValidElbows); activeKnees.push(...allValidKnees); } if (detectedFrames < 6 || activeElbows.length < 4) {
           reject("🚫 TỪ CHỐI CẤP TICK XANH (VIDEO QUALITY GATE): Không phát hiện đủ khớp xương VĐV đánh bóng hợp lệ (cần tối thiểu 6 khung hình rõ toàn thân). Vui lòng đặt Tripod sau vạch cuối sân góc 45°, quay ngang 16:9 và thử lại!");
           return;
         }
@@ -794,18 +781,18 @@
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v26") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v27") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v26") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v27") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v26", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v27", JSON.stringify(store));
     } catch (e) {}
   }
 
