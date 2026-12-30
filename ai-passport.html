@@ -680,20 +680,26 @@
     return (Math.acos(cosVal) * 180) / Math.PI;
   }
 
-  // ==================== PHÂN TÍCH VIDEO & VIDEO QUALITY GATE ====================
+  /// ==================== PHÂN TÍCH VIDEO & VIDEO QUALITY GATE ====================
   async function analyzeLocalVideoBiomechanics(file, courtPos) {
     return new Promise((resolve, reject) => {
       const video = document.createElement("video");
+      video.preload = "auto";
       video.muted = true;
       video.playsInline = true;
-      video.src = URL.createObjectURL(file);
+      video.crossOrigin = "anonymous";
+      const objectUrl = URL.createObjectURL(file);
+      video.src = objectUrl;
 
       video.onloadedmetadata = async () => {
-        const duration = video.duration || 10;
+        // 1. Làm tròn duration đến 0.1s để đồng nhất mốc thời gian giữa điện thoại và laptop
+        const duration = Math.round((video.duration || 10) * 10) / 10;
         const canvas = document.createElement("canvas");
+
+        // 2. Cố định tuyệt đối kích thước canvas đầu ra (không phụ thuộc màn hình thiết bị)
         canvas.width = 640;
-        canvas.height = Math.round(640 * (video.videoHeight / (video.videoWidth || 1280))) || 360;
-        const ctx = canvas.getContext("2d");
+        canvas.height = 360;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
         const pose = new Pose({
           locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}`
@@ -711,19 +717,49 @@
         const sampleCount = 32;
         let detectedFrames = 0;
         const skeletonHeights = [];
-        const activeElbows = []; const activeKnees = []; const allValidElbows = []; const allValidKnees = [];
+        const activeElbows = [];
+        const activeKnees = [];
+        const allValidElbows = [];
+        const allValidKnees = [];
 
         for (let i = 0; i < sampleCount; i++) {
-          const targetTime = Math.min(duration - 0.1, (duration / (sampleCount + 1)) * (i + 1));
+          // 3. Làm tròn mốc thời gian seek đến 0.01s để tránh lệch frame trên iOS/Android
+          const rawTime = (duration / (sampleCount + 1)) * (i + 1);
+          const targetTime = Math.min(duration - 0.1, Math.round(rawTime * 100) / 100);
+
           await new Promise((r) => {
             let done = false;
-            const finish = () => { if (!done) { done = true; requestAnimationFrame(() => r()); } };
+            const finish = () => {
+              if (!done) {
+                done = true;
+                // Tăng nhẹ độ trễ chờ decode frame trên điện thoại
+                requestAnimationFrame(() => r());
+              }
+            };
             video.onseeked = finish;
             video.currentTime = targetTime;
-            setTimeout(finish, 1200);
+            setTimeout(finish, 1500);
           });
 
-          let sx = 0, sy = 0, sw = video.videoWidth || 1280, sh = video.videoHeight || 720; if (courtPos.includes("Bên Trái")) { sw = sw * 0.58; } else if (courtPos.includes("Bên Phải")) { sx = sw * 0.42; sw = sw * 0.58; } if (courtPos.includes("Sân Gần")) { sy = sh * 0.35; sh = sh * 0.65; } else if (courtPos.includes("Sân Xa")) { sh = sh * 0.65; } ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+          // 4. Tính vùng cắt (crop) theo courtPos trên kích thước gốc thực tế
+          const vw = video.videoWidth || 1280;
+          const vh = video.videoHeight || 720;
+          let sx = 0, sy = 0, sw = vw, sh = vh;
+          if (courtPos.includes("Bên Trái")) {
+            sw = sw * 0.58;
+          } else if (courtPos.includes("Bên Phải")) {
+            sx = sw * 0.42;
+            sw = sw * 0.58;
+          }
+          if (courtPos.includes("Sân Gần")) {
+            sy = sh * 0.35;
+            sh = sh * 0.65;
+          } else if (courtPos.includes("Sân Xa")) {
+            sh = sh * 0.65;
+          }
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
           latestLandmarks = null;
           await pose.send({ image: canvas });
 
@@ -740,13 +776,35 @@
             const lKnee = calcAngle(latestLandmarks[23], latestLandmarks[25], latestLandmarks[27]);
             const avgK = (rKnee + lKnee) / 2;
 
-            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2; const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2; const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2; const torsoLen = Math.max(0.03, hipY - shoulderY); const thighLen = kneeY - hipY; const isStandingValid = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122; if (isStandingValid) { allValidElbows.push(activeElbow); allValidKnees.push(avgK); } const isStandingPlay = isStandingValid && (avgK < 160 || activeElbow < 152); if (isStandingPlay) { activeElbows.push(activeElbow); activeKnees.push(avgK); }
+            const hipY = (latestLandmarks[23].y + latestLandmarks[24].y) / 2;
+            const kneeY = (latestLandmarks[25].y + latestLandmarks[26].y) / 2;
+            const shoulderY = (latestLandmarks[11].y + latestLandmarks[12].y) / 2;
+            const torsoLen = Math.max(0.03, hipY - shoulderY);
+            const thighLen = kneeY - hipY;
+            const isStandingValid = thighLen > torsoLen * 0.28 && activeElbow > 102 && avgK > 122;
+
+            if (isStandingValid) {
+              allValidElbows.push(activeElbow);
+              allValidKnees.push(avgK);
+            }
+            const isStandingPlay = isStandingValid && (avgK < 160 || activeElbow < 152);
+            if (isStandingPlay) {
+              activeElbows.push(activeElbow);
+              activeKnees.push(avgK);
+            }
           }
         }
 
-        URL.revokeObjectURL(video.src);
+        URL.revokeObjectURL(objectUrl);
 
-        if (activeElbows.length < 5 && allValidElbows.length >= 4) { activeElbows.length = 0; activeKnees.length = 0; activeElbows.push(...allValidElbows); activeKnees.push(...allValidKnees); } if (detectedFrames < 6 || activeElbows.length < 4) {
+        if (activeElbows.length < 5 && allValidElbows.length >= 4) {
+          activeElbows.length = 0;
+          activeKnees.length = 0;
+          activeElbows.push(...allValidElbows);
+          activeKnees.push(...allValidKnees);
+        }
+
+        if (detectedFrames < 6 || activeElbows.length < 4) {
           reject("🚫 TỪ CHỐI CẤP TICK XANH (VIDEO QUALITY GATE): Không phát hiện đủ khớp xương VĐV đánh bóng hợp lệ (cần tối thiểu 6 khung hình rõ toàn thân). Vui lòng đặt Tripod sau vạch cuối sân góc 45°, quay ngang 16:9 và thử lại!");
           return;
         }
@@ -759,10 +817,13 @@
 
         activeElbows.sort((a, b) => a - b);
         activeKnees.sort((a, b) => a - b);
-        const elbowMed = activeElbows[Math.floor(activeElbows.length * 0.38)]; const kneeMed = activeKnees[Math.floor(activeKnees.length * 0.38)];
+        const elbowMed = activeElbows[Math.floor(activeElbows.length * 0.38)];
+        const kneeMed = activeKnees[Math.floor(activeKnees.length * 0.38)];
 
         // Tính điểm Biomechanics chuẩn hóa khớp PVNA/DUPR
-        const swingSpread = activeElbows.length > 2 ? (activeElbows[activeElbows.length - 1] - activeElbows[0]) : 15; const spreadBonus = Math.min(8, Math.max(-10, (swingSpread - 24) * 0.35)); const elbowScore = Math.max(22, Math.min(95, 92 - Math.abs(elbowMed - 110) * 1.35 + spreadBonus));
+        const swingSpread = activeElbows.length > 2 ? (activeElbows[activeElbows.length - 1] - activeElbows[0]) : 15;
+        const spreadBonus = Math.min(8, Math.max(-10, (swingSpread - 24) * 0.35));
+        const elbowScore = Math.max(22, Math.min(95, 92 - Math.abs(elbowMed - 110) * 1.35 + spreadBonus));
         const kneeScore = Math.max(22, Math.min(95, 94 - Math.abs(kneeMed - 125) * 1.25));
         const bioComposite = Number(((elbowScore * 0.52 + kneeScore * 0.48)).toFixed(1));
 
@@ -774,25 +835,28 @@
         });
       };
 
-      video.onerror = () => reject("⚠️ Không thể giải mã tệp video. Vui lòng chọn video định dạng MP4 hoặc MOV.");
+      video.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject("⚠️ Không thể giải mã tệp video. Vui lòng chọn video định dạng MP4 hoặc MOV.");
+      };
     });
   }
 
   // ==================== LƯU CACHE BỀN VỮNG TRONG LOCALSTORAGE ====================
   function getCachedBioFromLocal(fKey) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v37") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v38") || "{}");
       return store[fKey] || null;
     } catch (e) { return null; }
   }
 
   function saveCachedBioToLocal(fKey, data) {
     try {
-      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v37") || "{}");
+      const store = JSON.parse(localStorage.getItem("pvr_bio_cache_v38") || "{}");
       const keys = Object.keys(store);
       if (keys.length > 50) delete store[keys[0]];
       store[fKey] = data;
-      localStorage.setItem("pvr_bio_cache_v37", JSON.stringify(store));
+      localStorage.setItem("pvr_bio_cache_v38", JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -987,6 +1051,68 @@
     link.click();
     showToast("📸 Đã tải ảnh thẻ Passport PVR xuống máy!");
   }
+  // --- 1. Tạo mã băm SHA-256 duy nhất cho file video ---
+async function getVideoHash(file) {
+  const buffer = await file.arrayBuffer();
+  const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// --- 2. Cắt khung hình cố định 1280x720 (đồng nhất giữa điện thoại và laptop) ---
+function extractConsistentFrames(videoFile, numFrames = 10) {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true; // Bắt buộc để chạy trên iPhone (Safari)
+
+    const objectUrl = URL.createObjectURL(videoFile);
+    video.src = objectUrl;
+
+    video.onloadedmetadata = async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+
+      const frames = [];
+      const interval = video.duration / (numFrames + 1);
+
+      for (let i = 1; i <= numFrames; i++) {
+        // Làm tròn mốc thời gian đến 0.1s để tránh lệch khung hình
+        const targetTime = Math.round(interval * i * 10) / 10;
+
+        await new Promise((resSeek) => {
+          video.currentTime = targetTime;
+          video.onseeked = () => {
+            ctx.drawImage(video, 0, 0, 1280, 720);
+            frames.push(canvas.toDataURL('image/jpeg', 0.8));
+            resSeek();
+          };
+        });
+      }
+
+      URL.revokeObjectURL(objectUrl);
+      resolve(frames);
+    };
+
+    video.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Không thể đọc file video'));
+    };
+  });
+}
+
+// --- 3. Lưu tạm kết quả theo videoHash trên trình duyệt (chống nhảy số khi bấm lại) ---
+function getCachedScore(videoHash) {
+  const raw = localStorage.getItem('pvr_score_' + videoHash);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function saveCachedScore(videoHash, result) {
+  localStorage.setItem('pvr_score_' + videoHash, JSON.stringify(result));
+}
 </script>
 <footer style="margin-top:44px;padding:26px 16px;border-top:1px solid rgba(56,189,248,0.22);background:linear-gradient(180deg,rgba(15,23,42,0.85),rgba(2,6,23,0.96));text-align:center;font-size:13px;line-height:1.75;color:#94a3b8;"><div style="font-weight:700;color:#f8fafc;letter-spacing:0.6px;margin-bottom:4px;">PVR VIETNAM - HỆ THỐNG ĐỊNH DANH & KIỂM ĐỊNH TRÌNH ĐỘ PICKLEBALL AI</div><div style="color:#e2e8f0;">Phát triển & Vận hành bởi: <strong style="color:#38bdf8;">CÔNG TY IC - ĐƯỜNG VÀO TƯƠNG LAI CỦA BẠN</strong> <span style="color:#94a3b8;">(Thành lập từ năm 2013)</span></div><div style="font-size:12px;color:#94a3b8;margin-top:2px;">Lĩnh vực: Đào tạo các khóa học ngắn hạn • Tổ chức sự kiện giáo dục & Giải đấu thể thao</div><div style="font-size:11.5px;color:#64748b;margin-top:6px;">Dữ liệu sinh trắc học & định danh VĐV được bảo mật chuẩn SHA-256 • Cổng cấp mã BTC giải đấu độc lập</div></footer></body>
 </html>
